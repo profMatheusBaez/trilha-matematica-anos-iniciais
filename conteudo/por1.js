@@ -212,4 +212,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const fh1p=ortografia('fh1p', 'H no começo', 6, [["he-li-cóp-te-ro","he",["e","re"]],["hi-po-pó-ta-mo","hi",["i","ri"]],["hi-e-na","hi",["i","li"]]], "Em HELICÓPTERO, o H inicial não tem som.");
   
 
+
+  /* M6 · CFP1 B11 p.52–56. */
+  const cc1p=ortografia('cc1p', 'CE, CI e cedilha', 6, [["ce-nou-ra","ce",["se","çe"]],["ci-da-de","ci",["si","çi"]],["la-ço","ço",["so","co"]],["po-ço","ço",["so","co"]],["a-çú-car","çú",["sú","cú"]]], "CENOURA começa com CE. LAÇO tem Ç.");
+  
+
 });
