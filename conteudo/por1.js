@@ -242,4 +242,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const dg1p=ortografia('dg1p', 'CH, NH e LH', 7, [["cha-ve","ch",["x","c"]],["chi-ne-lo","ch",["x","c"]],["ni-nho","nh",["n","lh"]],["fo-lha","lh",["l","nh"]],["co-e-lho","lh",["l","nh"]]], "CHAVE, NINHO e FOLHA têm CH, NH e LH.");
   MOD(1,'Módulo 7 · Dois sons, duas letras',[gg1p,rr1p,ss1p,dg1p],'por');
 
+
+  /* M8 · CFP1 B19 p.83–87. */
+  const nas1p=ortografia('nas1p', 'Sons nasais', 8, [["lâm-pa-da","âm",["ân","ã"]],["tam-pa","am",["an","ã"]],["pen-te","en",["em","e"]],["tin-ta","in",["im","i"]],["con-cha","on",["om","o"]]], "Antes de P e B, usamos M: TAMPA.");
+  
+
 });
