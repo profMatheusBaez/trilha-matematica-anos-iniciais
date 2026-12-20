@@ -189,4 +189,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const fx1p=familia('fx1p', 'Família X', 5, ["xa","xe","xi","xo","xu"], ["xa-drez","xí-ca-ra","xa-ro-pe"], 'B7');
   
 
+
+  /* M5 · CFP1 B7. */
+  const fz1p=familia('fz1p', 'Família Z', 5, ["za","ze","zi","zo","zu"], ["ze-bra","zí-per","zan-gão"], 'B7');
+  MOD(1,'Módulo 5 · Famílias S, T, V, X, Z',[fs1p,ft1p,fx1p,fz1p],'por');
+
 });
