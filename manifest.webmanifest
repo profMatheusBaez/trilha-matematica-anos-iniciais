@@ -1,0 +1,10 @@
+{
+  "name": "Trilha de Matemática · Anos iniciais",
+  "short_name": "Trilha Mat",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#e5f5ff",
+  "theme_color": "#0097a7",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

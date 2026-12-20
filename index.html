@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trilha de Matemática 1º ano</title>
+<meta name="claude:search" content="Protótipo de app de matemática para crianças do 1º ano no estilo Duolingo: uma trilha de fases com narração em voz. A criança compara pratos de frutas (tem mais, tem menos, tem igual) ligando uma fruta à outra e resolve contas de juntar num teclado numérico grande, terminando com uma mini-corrida de kart. Visual claro em azul-petróleo, com mascote, para PC e celular.">
+<meta name="theme-color" content="#0097a7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--teal:#0097a7;--teal2:#00727e;--bg:#e5f5ff;--ink:#163040;--muted:#5b7486;--card:#fff;--ok:#2e9e4f;--okbg:#dff5e4;--warn:#e8780c;--warnbg:#fff0e0;--line:#cfe3ee;--a:#e53935;--b:#1e88e5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.4 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #ffb300;outline-offset:3px}
+svg{display:block}
+[hidden]{display:none!important}
+
+/* ---------- HOME ---------- */
+.home{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--teal);color:#fff;margin:0 -16px;padding:22px 24px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;border-radius:0 0 28px 28px}
+.hero .mascot{width:clamp(90px,14vw,150px)}
+.hero h1{margin:0;font-size:clamp(28px,4vw,46px);line-height:1.05;font-weight:900}
+.hero p{margin:6px 0 14px;font-size:18px;opacity:.95}
+.stats{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.xpbar{flex:1 1 220px;max-width:380px;height:16px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}
+.xpbar i{display:block;height:100%;background:#ffd54f;border-radius:9px;transition:width .6s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 26px;border-radius:18px;font-weight:900;font-size:20px;letter-spacing:.3px;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn.go{background:#ffd54f;color:#3d2c00}
+.btn.green{background:var(--ok);color:#fff}
+.btn.orange{background:var(--warn);color:#fff}
+.btn.white{background:#fff;color:var(--teal2)}
+.btn .k{font-size:12px;font-weight:800;opacity:.75;border:2px solid currentColor;border-radius:6px;padding:0 5px;display:none}
+@media (hover:hover) and (pointer:fine){.btn .k{display:inline-block}}
+h2.sec{font-size:22px;margin:28px 4px 12px;font-weight:900}
+.unit{background:var(--card);border-radius:24px;padding:18px 20px 24px;margin-bottom:18px;box-shadow:0 3px 0 var(--line)}
+.unit .mod{font-size:14px;color:var(--muted);font-weight:800}
+.unit h3{margin:2px 0 6px;font-size:24px;font-weight:900;display:flex;align-items:center;gap:12px}
+.unit h3 .dot{width:18px;height:18px;border-radius:6px;flex:none}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px;position:relative}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px}
+.node:nth-child(even){transform:translateY(26px)}
+.node .c{width:clamp(58px,9vw,84px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#e3ecf1;color:#9bb0bd;box-shadow:0 6px 0 #c9d8e0;transition:transform .1s}
+.node .c svg{width:46%}
+.node.open .c{background:var(--uc);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.node.done .c{background:#ffc107;color:#5a3d00;box-shadow:0 6px 0 #d39a00}
+.node.next .c{animation:pulse 1.4s infinite}
+.node .t{font-size:14px;font-weight:800;text-align:center;color:var(--muted)}
+.node.open .t,.node.done .t{color:var(--ink)}
+.node:active .c{transform:translateY(4px)}
+.node[disabled]{cursor:not-allowed}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.soon div{background:#f4f9fc;border:2px dashed var(--line);border-radius:18px;padding:14px;color:var(--muted);font-size:15px}
+.soon b{display:block;color:var(--ink);font-size:16px}
+.prof{margin-top:26px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:15px}
+.sw{width:54px;height:32px;border-radius:16px;background:#c5d5de;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true]{background:var(--teal)}
+.sw[aria-checked=true]::after{left:26px}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* ---------- LESSON ---------- */
+.lesson{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--bg)}
+.top{display:flex;align-items:center;gap:14px;padding:12px 16px}
+.icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 var(--line);flex:none}
+.icon svg{width:28px}
+.prog{flex:1;height:20px;border-radius:10px;background:#d4e6ef;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:10px;transition:width .4s}
+.phase-name{font-size:14px;color:var(--muted);font-weight:800;white-space:nowrap}
+.prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:2px 16px 8px;text-align:center;font-size:clamp(22px,3.2vw,38px);font-weight:900;line-height:1.15}
+.prompt .mini{width:clamp(44px,5vw,64px);flex:none}
+.prompt em{font-style:normal;color:var(--warn)}
+.prompt .step{font-size:14px;background:#fff;border-radius:10px;padding:3px 10px;color:var(--muted);font-weight:800;white-space:nowrap}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;padding:6px 20px 14px;min-height:0}
+.stage.full{grid-template-columns:minmax(0,1fr)}
+.scene{position:relative;background:#fff;border-radius:26px;box-shadow:0 4px 0 var(--line);min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
+@media (orientation:portrait),(max-width:820px){
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:4px 12px 10px;gap:10px}
+  .top{padding:10px 12px;gap:10px}.icon{width:46px;height:46px}
+  .phase-name{display:none}
+}
+
+/* comparar */
+.plates{position:relative;display:flex;gap:4%;justify-content:center;align-items:flex-start;width:100%;flex:1;min-height:0}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:10px;width:46%;height:100%;justify-content:center}
+.plate{position:relative;width:100%;max-width:min(100%,52vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0 56%,#eef4f7 57% 66%,#dde8ee 67%);box-shadow:0 6px 0 #cbdbe4}
+.fruit{position:absolute;transform:translate(-50%,-50%);padding:0;border-radius:50%;transition:transform .15s,filter .15s}
+.fruit svg{width:100%;height:100%;pointer-events:none}
+.fruit.sel{transform:translate(-50%,-50%) scale(1.25);filter:drop-shadow(0 0 6px #ffb300)}
+.fruit.paired{filter:saturate(.55) opacity(.75)}
+.fruit.left{animation:glow 1s infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #ffb300)}50%{filter:drop-shadow(0 0 10px #ffb300)}}
+svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.lines line{stroke:#ffb300;stroke-width:5;stroke-linecap:round;stroke-dasharray:2000;animation:draw .5s ease-out}
+@keyframes draw{from{stroke-dashoffset:2000}to{stroke-dashoffset:0}}
+.who{display:flex;align-items:center;gap:10px;min-height:64px;padding:6px 20px 6px 8px;border-radius:40px;background:#f0f6fa;border:4px solid transparent;font-size:clamp(18px,2.2vw,24px);font-weight:900}
+.who svg{width:50px;height:50px}
+.who.pick{background:#fff;border-color:var(--teal);box-shadow:0 5px 0 #8fcbd3}
+.who.pick:active{transform:translateY(3px);box-shadow:0 2px 0 #8fcbd3}
+.who.right{border-color:var(--ok);background:var(--okbg)}
+.eqbtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);min-height:64px;padding:8px 22px;border-radius:40px;background:#fff;border:4px solid var(--teal);box-shadow:0 5px 0 #8fcbd3;font-size:clamp(18px,2.2vw,24px);font-weight:900;display:flex;gap:8px;align-items:center;z-index:3}
+.eqbtn b{font-size:30px;line-height:1;color:var(--teal)}
+.cnt{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);background:var(--ink);color:#fff;border-radius:12px;padding:2px 12px;font-size:20px}
+@media (orientation:portrait),(max-width:820px){
+  .plates{flex-direction:column;gap:12px;padding-bottom:78px}
+  .pcol{flex-direction:row;width:100%;height:auto;flex:1 1 0;min-height:0;gap:10px}
+  .plate{height:min(100%,64vw);width:auto;max-width:none}
+  .pcol{justify-content:center}
+  .who{flex-direction:column;gap:2px;padding:8px 10px;border-radius:24px;font-size:18px;min-width:82px}
+  .cnt{top:4px;transform:translate(-50%,0)}
+}
+
+/* juntar */
+.addscene{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;height:100%}
+.groups{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,34px);flex-wrap:wrap}
+.basket{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:14px;border-radius:24px;background:#fff6e5;border:4px solid #f3d9a6;max-width:min(48vw,460px)}
+.basket.b{background:#e8f3ff;border-color:#a9cdf2}
+.obj{position:relative;width:clamp(44px,6.5vw,88px);aspect-ratio:1}
+.obj svg{width:100%;height:100%}
+.obj .n{position:absolute;inset:auto 0 -6px auto;background:var(--ink);color:#fff;border-radius:10px;font-size:15px;padding:0 7px;line-height:1.5}
+.plus{font-size:clamp(36px,5vw,60px);font-weight:900;color:var(--teal)}
+.eq{font-size:clamp(40px,6vw,78px);font-weight:900;display:flex;align-items:center;gap:.25em;line-height:1}
+.box{min-width:1.6em;height:1.25em;border-radius:16px;border:5px dashed var(--teal);display:inline-grid;place-items:center;color:var(--teal2);padding:0 .15em}
+.box.full{border-style:solid;background:#e0f5f7}
+.box.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.box.bad{border-color:var(--warn);background:var(--warnbg);color:var(--warn);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.frame{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px;background:#f3f8fb;border-radius:18px;border:3px solid var(--line);width:min(100%,420px)}
+.frame span{aspect-ratio:1;border-radius:12px;background:#fff;border:3px solid #dbe8ef;display:grid;place-items:center}
+.frame span i{width:72%;aspect-ratio:1;border-radius:50%;display:block}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(100%,460px)}
+.pad button{min-height:clamp(58px,10.5vh,110px);border-radius:20px;background:#fff;box-shadow:0 5px 0 var(--line);font-size:clamp(28px,4vh,40px);font-weight:900}
+.pad button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.pad .del svg{width:34px;margin:auto}
+@media (orientation:portrait),(max-width:820px){.pad{gap:8px;width:min(100%,460px)}.pad button{min-height:54px;font-size:28px}}
+.track{position:relative;width:100%;height:clamp(70px,13vh,110px);background:linear-gradient(#7cc576 0 18%,#5d6b75 18% 82%,#7cc576 82%);border-radius:16px;overflow:hidden;flex:none}
+.track::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:5px dashed #fff;opacity:.7}
+.track .flag{position:absolute;right:10px;top:12%;bottom:12%;width:28px;background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/14px 14px;border-radius:4px}
+.kart{position:absolute;top:50%;width:clamp(70px,10vw,110px);transform:translateY(-50%);transition:left .7s cubic-bezier(.3,1.4,.5,1);z-index:2}
+.zoom{animation:zoom .7s}
+@keyframes zoom{30%{transform:translateY(-50%) scale(1.15) rotate(-4deg)}}
+
+/* feedback */
+.fb{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px calc(16px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--line);min-height:96px}
+.fb.ok{background:var(--okbg);border-color:#a8deb6}
+.fb.bad{background:var(--warnbg);border-color:#f6c992}
+.fb .msg{display:flex;align-items:center;gap:14px;font-size:clamp(17px,2vw,22px)}
+.fb .msg b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:900}
+.fb.ok .msg b{color:var(--ok)}.fb.bad .msg b{color:var(--warn)}
+.fb .msg svg{width:54px;flex:none}
+@media (max-width:600px){.fb:not(.intro){flex-direction:column;align-items:stretch;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}.fb .btn{width:100%}.fb .msg svg{width:40px}}
+
+/* mão fantasma */
+.hand{position:fixed;width:64px;z-index:20;pointer-events:none;transform:translate(-18%,-6%);animation:tap 1s infinite;transition:left .5s,top .5s}
+@keyframes tap{0%,100%{margin-top:0}50%{margin-top:12px}}
+
+/* fim de fase */
+.end{position:fixed;inset:0;background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;z-index:30}
+.end h2{margin:0;font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1.05}
+.end .mascot{width:clamp(130px,22vw,220px);animation:hop 1s infinite}
+@keyframes hop{50%{transform:translateY(-14px)}}
+.end .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.end .chip{background:rgba(255,255,255,.18);border-radius:18px;padding:10px 18px;font-size:18px}
+.end .chip b{display:block;font-size:30px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:31;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<img class="hand" id="hand" hidden alt="">
+<script>
+{
+/* =====================================================================
+   1) ARTES (SVG feitas no código)
+   ===================================================================== */
+const FRUIT = {
+  maca: `<svg viewBox="0 0 40 40"><path d="M20 12c-6-4-15-2-15 9 0 9 7 16 11 16 2 0 3-1 4-1s2 1 4 1c4 0 11-7 11-16 0-11-9-13-15-9z" fill="#e53935"/><path d="M20 12c0-4 2-7 4-8" stroke="#6d4c41" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 9c3-4 8-4 10-2-2 3-7 4-10 2z" fill="#43a047"/><ellipse cx="12.5" cy="19" rx="2.6" ry="5" fill="#fff" opacity=".4"/></svg>`,
+  laranja: `<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="15" fill="#fb8c00"/><circle cx="20" cy="22" r="15" fill="none" stroke="#e67700" stroke-width="1.5"/><path d="M20 8c1-3 4-4 7-3-1 3-4 4-7 3z" fill="#43a047"/><circle cx="20" cy="8.5" r="1.6" fill="#6d4c41"/><g fill="#ffb74d"><circle cx="14" cy="17" r="1"/><circle cx="25" cy="15" r="1"/><circle cx="28" cy="25" r="1"/><circle cx="16" cy="29" r="1"/><circle cx="22" cy="24" r="1"/></g><ellipse cx="13" cy="20" rx="2.5" ry="4.5" fill="#fff" opacity=".35"/></svg>`,
+  morango: `<svg viewBox="0 0 40 40"><path d="M20 37C10 30 6 22 7 16c1-5 6-6 13-6s12 1 13 6c1 6-3 14-13 21z" fill="#e91e63"/><g fill="#ffe082"><ellipse cx="14" cy="17" rx="1" ry="1.5"/><ellipse cx="20" cy="16" rx="1" ry="1.5"/><ellipse cx="26" cy="17" rx="1" ry="1.5"/><ellipse cx="17" cy="23" rx="1" ry="1.5"/><ellipse cx="23" cy="23" rx="1" ry="1.5"/><ellipse cx="20" cy="29" rx="1" ry="1.5"/><ellipse cx="12" cy="22" rx="1" ry="1.5"/><ellipse cx="28" cy="22" rx="1" ry="1.5"/></g><path d="M10 11c4 0 6-3 10-5 4 2 6 5 10 5-3 3-7 3-10 2-3 1-7 1-10-2z" fill="#43a047"/></svg>`,
+  pera: `<svg viewBox="0 0 40 40"><path d="M20 9c-4 0-6 3-6 7 0 3-6 6-6 13 0 5 5 9 12 9s12-4 12-9c0-7-6-10-6-13 0-4-2-7-6-7z" fill="#c0ca33"/><path d="M20 9c0-3 1-5 3-6" stroke="#6d4c41" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 6c3-3 7-2 8 0-3 2-6 2-8 0z" fill="#43a047"/><ellipse cx="14" cy="27" rx="2.5" ry="5" fill="#fff" opacity=".35"/></svg>`
+};
+const FRUITS = Object.keys(FRUIT);
+const NOME = {maca:['maçã','maçãs'],laranja:['laranja','laranjas'],morango:['morango','morangos'],pera:['pera','peras']};
+
+const mascot = (mood='ok') => `<svg viewBox="0 0 120 120" class="mascot" aria-hidden="true">
+  <ellipse cx="60" cy="112" rx="30" ry="5" fill="rgba(0,0,0,.15)"/>
+  <path d="M28 70c-12 4-16 18-10 22 6-8 12-10 16-12z" fill="#00727e"/><path d="M92 70c12 4 16 18 10 22-6-8-12-10-16-12z" fill="#00727e"/>
+  <circle cx="60" cy="64" r="40" fill="#0097a7" stroke="#fff" stroke-width="4"/>
+  <ellipse cx="60" cy="78" rx="24" ry="22" fill="#e0f7fa"/>
+  <circle cx="46" cy="54" r="11" fill="#fff"/><circle cx="74" cy="54" r="11" fill="#fff"/>
+  <circle cx="${mood==='think'?44:48}" cy="56" r="5.5" fill="#163040"/><circle cx="${mood==='think'?72:76}" cy="56" r="5.5" fill="#163040"/>
+  <circle cx="50" cy="54" r="1.8" fill="#fff"/><circle cx="78" cy="54" r="1.8" fill="#fff"/>
+  <path d="M52 66h16l-8 10z" fill="#ffb300"/>
+  ${mood==='happy'?'<path d="M50 84q10 8 20 0" stroke="#163040" stroke-width="3" fill="none" stroke-linecap="round"/>':''}
+  <path d="M48 26q6-12 12-2 6-12 12 2" fill="#ffb300"/>
+  <path d="M46 112h10M64 112h10" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/>
+</svg>`;
+
+const kid = (who) => who==='Bia'
+  ? `<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="24" fill="#ffe0ec"/><circle cx="10" cy="20" r="6" fill="#5d4037"/><circle cx="40" cy="20" r="6" fill="#5d4037"/><circle cx="25" cy="27" r="13" fill="#f2c29b"/><path d="M12 24c0-10 6-14 13-14s13 4 13 14c-4-5-9-7-13-7s-9 2-13 7z" fill="#5d4037"/><circle cx="20" cy="27" r="1.8" fill="#163040"/><circle cx="30" cy="27" r="1.8" fill="#163040"/><path d="M21 32q4 3 8 0" stroke="#163040" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`
+  : `<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="24" fill="#dff0ff"/><circle cx="25" cy="27" r="13" fill="#c68c5e"/><path d="M12 24c0-9 6-13 13-13s13 4 13 13c-3-3-6-5-9-4-2-3-6-3-8 0-3-1-6 1-9 4z" fill="#212121"/><circle cx="20" cy="27" r="1.8" fill="#163040"/><circle cx="30" cy="27" r="1.8" fill="#163040"/><path d="M21 32q4 3 8 0" stroke="#163040" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+
+const kartSvg = `<svg viewBox="0 0 110 60"><rect x="10" y="22" width="86" height="22" rx="10" fill="#ff7043"/><path d="M30 22l10-12h26l10 12z" fill="#ff8a65"/><circle cx="53" cy="12" r="10" fill="#0097a7" stroke="#fff" stroke-width="2"/><circle cx="50" cy="10" r="2" fill="#fff"/><circle cx="57" cy="10" r="2" fill="#fff"/><path d="M51 15h5l-2.5 3z" fill="#ffb300"/><circle cx="28" cy="46" r="10" fill="#263238"/><circle cx="28" cy="46" r="4" fill="#90a4ae"/><circle cx="80" cy="46" r="10" fill="#263238"/><circle cx="80" cy="46" r="4" fill="#90a4ae"/><rect x="92" y="26" width="10" height="6" rx="2" fill="#ffd54f"/></svg>`;
+
+const ICON = {
+  close:`<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#5b7486" stroke-width="3" stroke-linecap="round"/></svg>`,
+  sound:`<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#0097a7"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" stroke="#0097a7" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+  star:`<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="currentColor"/></svg>`,
+  check:`<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  lock:`<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>`,
+  flag:`<svg viewBox="0 0 24 24"><path d="M6 3v18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M7 4h11l-3 4 3 4H7z" fill="currentColor"/></svg>`,
+  del:`<svg viewBox="0 0 34 24"><path d="M11 3h19a2 2 0 012 2v14a2 2 0 01-2 2H11L2 12z" fill="none" stroke="#163040" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 8l8 8M23 8l-8 8" stroke="#163040" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  hand:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M22 6c3 0 5 2 5 5v18l3-1c2-1 5 0 6 2l2-1c2-1 5 0 6 2l2-1c3-1 6 1 6 4v12c0 8-6 14-14 14h-6c-5 0-9-3-11-7l-9-15c-1-2 0-5 3-6 2-1 4 0 5 1l3 4V11c0-3 2-5 5-5z" fill="#fff" stroke="#163040" stroke-width="3" stroke-linejoin="round"/></svg>`
+};
+document.getElementById('hand').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ICON.hand);
+
+/* =====================================================================
+   2) TRILHA (dados) — cada fase é um registro, nenhuma conta escrita à mão
+   ===================================================================== */
+const UNITS = [
+  { id:'cmp', mod:'Módulo 2 · Contar e comparar', bncc:'EF01MA02, EF01MA03', title:'Tem mais, tem menos, tem igual', color:'#ff7a3d',
+    phases:[
+      { n:'Conheça',    kind:'cmpIntro' },
+      { n:'Faça igual', kind:'cmp', min:1, max:5,  pair:'guiado', ask:['mais'], q:4, eq:.2, layout:'linha' },
+      { n:'Varie',      kind:'cmp', min:2, max:8,  pair:'livre',  ask:['mais','menos'], q:5, eq:.2, layout:'solto' },
+      { n:'Sem ajuda',  kind:'cmp', min:3, max:12, pair:'nao',    ask:['mais','menos'], q:6, eq:.15, layout:'solto' },
+      { n:'Desafio',    kind:'cmp', min:10,max:20, pair:'nao',    ask:['mais','menos'], q:5, eq:.1, layout:'solto', perto:true }
+    ]},
+  { id:'som', mod:'Módulo 4 · Juntar e tirar', bncc:'EF01MA06, EF01MA08', title:'Juntar (+)', color:'#7c4dff',
+    phases:[
+      { n:'Conheça',    kind:'addIntro' },
+      { n:'Faça igual', kind:'add', modo:'so',  N:1, rep:'objetos', q:5 },
+      { n:'Varie',      kind:'add', modo:'so',  N:2, rep:'quadro',  q:6 },
+      { n:'Sem ajuda',  kind:'add', modo:'ate', N:3, rep:'numero',  q:6 },
+      { n:'Desafio',    kind:'add', modo:'ate', N:5, rep:'numero',  q:8, corrida:true }
+    ]}
+];
+const SOON = [
+  ['Módulo 1','Números ao nosso redor'],['Módulo 3','Números até 100'],['Módulo 5','Padrões e grupos'],
+  ['Módulo 6','Onde está?'],['Módulo 7','Formas ao redor'],['Módulo 8','Medir e o tempo'],['Módulo 9','Dinheiro, chance e gráficos']
+];
+
+/* =====================================================================
+   3) GERADORES — gerar(fase) devolve uma questão, sem repetir a última
+   ===================================================================== */
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const shuffle = arr => { for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]} return arr };
+
+const GEN = {
+  cmp(ph, last, idx){
+    let q, tries = 0;
+    do {
+      const equal = idx>0 && Math.random() < ph.eq;
+      let a = rnd(ph.min, ph.max), b;
+      if (equal) b = a;
+      else if (ph.perto) { do { b = a + pick([-3,-2,-1,1,2,3]) } while (b<ph.min || b>ph.max) }
+      else { do { b = rnd(ph.min, ph.max) } while (b===a) }
+      const [fa, fb] = shuffle(FRUITS.slice()).slice(0,2);
+      q = { a, b, ask: pick(ph.ask), fa, fb, key: a+'-'+b };
+    } while (last && q.key===last.key && ++tries<20);
+    return q;
+  },
+  add(ph, last){
+    let q, tries = 0;
+    do {
+      const b = ph.modo==='so' ? ph.N : rnd(1, ph.N);
+      const a = rnd(1, 10 - b);          // resultado até 10 (1º ano)
+      q = { a, b, ans: a+b, key: a+'+'+b, fruit: pick(FRUITS) };
+    } while (last && q.key===last.key && ++tries<20);
+    return q;
+  }
+};
+
+/* =====================================================================
+   4) SOM E NARRAÇÃO
+   ===================================================================== */
+let AC = null, voice = null;
+const audio = () => { try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if (AC.state==='suspended') AC.resume(); } catch(e){} return AC; };
+function tone(seq){ const ac = audio(); if(!ac) return; let t = ac.currentTime; for (const [f,d,type='sine',v=.18] of seq){ const o=ac.createOscillator(), g=ac.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d); t+=d*.8; } }
+const SFX = {
+  tap:  () => tone([[660,.06,'triangle',.08]]),
+  pair: () => tone([[520,.08,'triangle',.12],[780,.1,'triangle',.12]]),
+  ok:   () => tone([[660,.12],[880,.12],[1320,.22]]),
+  bad:  () => tone([[330,.16,'triangle',.14],[262,.22,'triangle',.12]]),
+  win:  () => tone([[523,.12],[659,.12],[784,.12],[1047,.3],[784,.1],[1047,.4]]),
+  vroom:() => tone([[180,.12,'sawtooth',.06],[260,.12,'sawtooth',.06],[360,.18,'sawtooth',.06]])
+};
+function loadVoice(){ try { const vs = speechSynthesis.getVoices(); voice = vs.find(v=>/pt[-_]BR/i.test(v.lang) && /Francisca|Maria|Luciana|Google/i.test(v.name)) || vs.find(v=>/pt[-_]BR/i.test(v.lang)) || vs.find(v=>/^pt/i.test(v.lang)) || null; } catch(e){} }
+try { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; } catch(e){}
+let lastSaid = '';
+function say(t){ lastSaid = t; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang='pt-BR'; u.rate=.92; u.pitch=1.1; if(voice) u.voice=voice; speechSynthesis.speak(u); } catch(e){} }
+const NUM = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove','vinte'];
+const nfem = n => n===1?'uma':n===2?'duas':NUM[n];
+
+/* =====================================================================
+   5) PROGRESSO (salvo no aparelho)
+   ===================================================================== */
+const KEY = 'trilha-mat-1ano-v1';
+let P = { done:{}, xp:0, prof:false };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done) P = Object.assign(P, s); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e){} };
+try { window.claude?.hot?.snapshot?.(() => P); } catch(e){}
+const isDone = (u,i) => !!P.done[u.id+'-'+i];
+const isOpen = (u,i) => P.prof || i===0 || isDone(u,i-1);
+const totalPhases = UNITS.reduce((s,u)=>s+u.phases.length,0);
+const doneCount = () => UNITS.reduce((s,u)=>s+u.phases.filter((_,i)=>isDone(u,i)).length,0);
+function nextPhase(){ for (const u of UNITS) for (let i=0;i<u.phases.length;i++) if(!isDone(u,i) && isOpen(u,i)) return [u,i]; return null; }
+
+/* =====================================================================
+   6) TELA: TRILHA
+   ===================================================================== */
+const app = document.getElementById('app');
+const handEl = document.getElementById('hand');
+function hideHand(){ handEl.hidden = true; }
+function pointAt(el){ if(!el){ hideHand(); return; } const r = el.getBoundingClientRect(); handEl.style.left = (r.left + r.width*.5) + 'px'; handEl.style.top = (r.top + r.height*.55) + 'px'; handEl.hidden = false; }
+
+function home(){
+  hideHand(); L = null;
+  const nx = nextPhase(), dc = doneCount();
+  app.innerHTML = `<main class="home">
+    <section class="hero">
+      ${mascot('happy')}
+      <div>
+        <h1>Trilha de Matemática · 1º ano</h1>
+        <p>${dc===0?'Oi! Eu sou o Tuca. Vamos aprender brincando?':dc===totalPhases?'Você terminou todas as fases do protótipo!':'Que bom te ver de novo!'}</p>
+        <div class="stats">
+          ${nx?`<button class="btn go" data-go="${nx[0].id}:${nx[1]}">Continuar: ${nx[0].phases[nx[1]].n}<span class="k">ENTER</span></button>`:''}
+          <span>${dc} de ${totalPhases} fases</span>
+          <div class="xpbar" aria-label="progresso"><i style="width:${dc/totalPhases*100}%"></i></div>
+          <span>${P.xp} XP</span>
+        </div>
+      </div>
+    </section>
+    <h2 class="sec">Sua trilha</h2>
+    ${UNITS.map(u=>`<section class="unit" style="--uc:${u.color}">
+      <div class="mod">${u.mod} · ${u.bncc}</div>
+      <h3><span class="dot" style="background:${u.color}"></span>${u.title}</h3>
+      <div class="path">${u.phases.map((ph,i)=>{
+        const d=isDone(u,i), o=isOpen(u,i), n=nx&&nx[0]===u&&nx[1]===i;
+        const ic = d?ICON.check : !o?ICON.lock : (i===4?ICON.flag:ICON.star);
+        return `<button class="node ${d?'done':''} ${o?'open':''} ${n?'next':''}" ${o?`data-go="${u.id}:${i}"`:'disabled'} aria-label="${ph.n}${d?' (feita)':o?'':' (bloqueada)'}">
+          <span class="c">${ic}</span><span class="t">${ph.n}</span></button>`}).join('')}
+      </div></section>`).join('')}
+    <h2 class="sec">Em breve</h2>
+    <div class="soon">${SOON.map(([m,t])=>`<div>${m}<b>${t}</b></div>`).join('')}</div>
+    <div class="prof"><button class="sw" role="switch" aria-checked="${P.prof}" data-act="prof" aria-label="Modo professor"></button>Modo professor: liberar todas as fases</div>
+    <div class="note">Protótipo · voz sintetizada do aparelho · progresso salvo só neste navegador. <button data-act="reset" style="text-decoration:underline;color:inherit;font-size:13px">Apagar progresso</button></div>
+  </main>`;
+}
+
+/* =====================================================================
+   7) MOTOR DA FASE: fila, ciclo de resposta, recompensa desacoplada
+   ===================================================================== */
+let L = null;               // estado da fase
+const listeners = [];       // recompensa só escuta acerto/erro
+const onResult = fn => listeners.push(fn);
+const emit = (ok) => listeners.forEach(fn => { try { fn(ok); } catch(e){} });
+
+function startPhase(uid, pi){
+  audio();
+  const u = UNITS.find(x=>x.id===uid), ph = u.phases[pi];
+  L = { u, pi, ph, queue:[], done:0, total:0, misses:0, streak:0, best:0, last:null, cur:null, state:'idle' };
+  listeners.length = 0;
+  if (ph.kind==='cmpIntro') return intro(INTRO_CMP);
+  if (ph.kind==='addIntro') return intro(INTRO_ADD);
+  L.total = ph.q;
+  for (let i=0;i<ph.q;i++){ const q = GEN[ph.kind](ph, L.last, i); L.queue.push(q); L.last = q; }
+  L.last = null;
+  shell();
+  if (ph.corrida) setupRace();
+  nextQ();
+}
+
+function shell(stepTxt){
+  const ph = L.ph;
+  app.innerHTML = `<div class="lesson">
+    <div class="top">
+      <button class="icon" data-act="exit" aria-label="Sair da fase">${ICON.close}</button>
+      <span class="phase-name">${L.u.title} · ${ph.n}</span>
+      <div class="prog"><i id="prog" style="width:0%"></i></div>
+      <button class="icon" data-act="repeat" aria-label="Ouvir de novo">${ICON.sound}</button>
+    </div>
+    <div class="prompt" id="prompt"></div>
+    <div class="stage" id="stage"><div class="scene" id="scene"></div><div class="panel" id="panel"></div></div>
+    <div class="fb" id="fb" hidden></div>
+  </div>`;
+}
+const $ = id => document.getElementById(id);
+function setPrompt(html, speech, mood){ $('prompt').innerHTML = `<span class="mini">${mascot(mood||'ok')}</span><span>${html}</span>`; say(speech); }
+function progress(){ const el=$('prog'); if(el) el.style.width = (L.total? L.done/L.total*100 : 0) + '%'; }
+
+function nextQ(){
+  hideHand();
+  $('fb').hidden = true;
+  if (!L.queue.length) return finish();
+  L.cur = L.queue.shift();
+  L.state = 'pergunta';
+  progress();
+  RENDER[L.ph.kind](L.cur);
+}
+
+/* ciclo: pergunta → respondendo → certo/errado → próxima */
+function result(ok, title, text){
+  if (L.state==='feedback') return;
+  L.state = 'feedback'; hideHand();
+  if (ok){ L.done++; L.streak++; L.best = Math.max(L.best, L.streak); SFX.ok(); }
+  else { L.misses++; L.streak = 0; SFX.bad();
+         const back = Object.assign({}, L.cur, {retry:true});      // a mesma questão volta, mas não logo em seguida
+         L.queue.splice(Math.min(2, L.queue.length), 0, back); }
+  emit(ok);
+  progress();
+  const fb = $('fb');
+  fb.className = 'fb ' + (ok?'ok':'bad');
+  fb.innerHTML = `<div class="msg">${mascot(ok?'happy':'think')}<div><b>${title}</b>${text||''}</div></div>
+    <button class="btn ${ok?'green':'orange'}" data-act="continue">${ok?'CONTINUAR':'ENTENDI'}<span class="k">ENTER</span></button>`;
+  fb.hidden = false;
+  say(title + '. ' + (text||'').replace(/<[^>]+>/g,''));
+}
+
+function finish(){
+  hideHand();
+  const key = L.u.id+'-'+L.pi, first = !P.done[key];
+  const xp = 10 + L.done*2;
+  P.done[key] = true; P.xp += xp; save();
+  SFX.win();
+  const [u,pi] = [L.u, L.pi];
+  const nxt = pi+1 < u.phases.length ? pi+1 : null;
+  app.innerHTML = `<div class="end">
+    ${mascot('happy')}
+    <h2>${pi===u.phases.length-1?'Unidade concluída!':'Fase concluída!'}</h2>
+    <div class="row">
+      <div class="chip"><b>+${xp}</b>XP</div>
+      ${L.total?`<div class="chip"><b>${L.best}</b>acertos seguidos</div>`:''}
+    </div>
+    <div class="row">
+      ${nxt!==null?`<button class="btn go" data-go="${u.id}:${nxt}">Próxima: ${u.phases[nxt].n}<span class="k">ENTER</span></button>`:''}
+      <button class="btn white" data-act="home">Voltar para a trilha</button>
+    </div></div><div class="confetti">${Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${pick(['#ffd54f','#ff7043','#66bb6a','#42a5f5','#ab47bc','#fff'])};animation-duration:${1.6+Math.random()*1.8}s;animation-delay:${Math.random()*.6}s"></i>`).join('')}</div>`;
+  say(pi===u.phases.length-1 ? 'Muito bem! Você terminou a unidade!' : 'Muito bem! Fase concluída!');
+  L = null;
+}
+
+/* =====================================================================
+   8) MECÂNICA: COMPARAR (tem mais, tem menos, tem igual)
+   ===================================================================== */
+function layoutFruits(n, mode){
+  const pts = [];
+  if (mode==='linha'){                       // fileiras de até 5: facilita o um a um
+    const rows = Math.ceil(n/5);
+    for (let i=0;i<n;i++){ const r=Math.floor(i/5), c=i%5, inRow=Math.min(5, n-r*5);
+      pts.push([50 + (c-(inRow-1)/2)*15.5, 50 + (r-(rows-1)/2)*18]); }
+  } else {                                   // solto: grade com sorteio, sem sobrepor
+    const cols = Math.ceil(Math.sqrt(n*1.1)), rows = Math.ceil(n/cols), cw = 64/cols, rh = 64/rows;
+    const cells = shuffle([...Array(cols*rows).keys()]).slice(0,n);
+    for (const k of cells){ const r=Math.floor(k/cols), c=k%cols;
+      pts.push([18 + cw*(c+.5) + (Math.random()-.5)*cw*.45, 18 + rh*(r+.5) + (Math.random()-.5)*rh*.45]); }
+  }
+  return pts;
+}
+function fruitSize(n, lay){ if (lay==='linha') return 14.5; return n<=5?20 : n<=8?17 : n<=12?14 : 11.5; }
+
+function cmpScene(q, opts={}){
+  const lay = opts.layout || 'linha';
+  const big = Math.max(q.a, q.b), sz = fruitSize(big, lay);
+  const pa = layoutFruits(q.a, lay), pb = layoutFruits(q.b, lay);
+  const side = (who, n, f, pts, s) => `<div class="pcol">
+      <div class="plate" data-side="${s}">${pts.map((p,i)=>`<button class="fruit" data-side="${s}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;width:${sz}%;height:${sz}%" aria-label="${NOME[f][0]} ${i+1}">${FRUIT[f]}</button>`).join('')}</div>
+      <button class="who" data-who="${s}" aria-label="Prato ${who==='Bia'?'da':'do'} ${who}">${kid(who)}${who}</button>
+    </div>`;
+  return `<div class="plates" id="plates">${side('Bia', q.a, q.fa, pa, 'a')}${side('Léo', q.b, q.fb, pb, 'b')}<svg class="lines" id="lines"></svg></div>
+    <button class="eqbtn" data-who="eq" aria-label="Os dois têm igual"><b>=</b> Igual</button>`;
+}
+
+/* ligar um a um (tocar-tocar ou arrastar) */
+function pairing(q, mode, onDone){
+  const plates = $('plates'), svg = $('lines');
+  const S = { a:new Set(), b:new Set(), pairs:[], sel:null };
+  const fr = (s,i) => plates.querySelector(`.fruit[data-side="${s}"][data-i="${i}"]`);
+  const center = el => { const r=el.getBoundingClientRect(), R=plates.getBoundingClientRect(); return [r.left+r.width/2-R.left, r.top+r.height/2-R.top]; };
+  const draw = () => { svg.innerHTML = S.pairs.map(([i,j])=>{ const [x1,y1]=center(fr('a',i)), [x2,y2]=center(fr('b',j)); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }).join(''); };
+  const free = s => { const n = s==='a'?q.a:q.b; for(let i=0;i<n;i++) if(!S[s].has(i)) return i; return -1; };
+  const complete = () => S.pairs.length === Math.min(q.a, q.b);
+  const guide = () => {
+    if (mode!=='guiado' || complete()) return hideHand();
+    if (S.sel) pointAt(fr(S.sel.s==='a'?'b':'a', free(S.sel.s==='a'?'b':'a')));
+    else pointAt(fr('a', free('a')));
+  };
+  function nearest(s, x, y){            // ímã: o toque vale para a fruta livre mais próxima
+    let best=-1, bd=1e9; plates.querySelectorAll(`.fruit[data-side="${s}"]`).forEach(el=>{ const i=+el.dataset.i; if(S[s].has(i)) return; const r=el.getBoundingClientRect(); const d=Math.hypot(r.left+r.width/2-x, r.top+r.height/2-y); if(d<bd){bd=d;best=i;} });
+    const plate = plates.querySelector(`.plate[data-side="${s}"]`).getBoundingClientRect();
+    return bd < Math.max(40, plate.width*.18) ? best : -1;
+  }
+  function tapAt(s, x, y){
+    if (L.state!=='pergunta' || complete()) return;
+    const i = nearest(s, x, y); if (i<0) return;
+    if (!S.sel || S.sel.s===s){
+      if (S.sel) fr(S.sel.s, S.sel.i).classList.remove('sel');
+      S.sel = {s, i}; fr(s,i).classList.add('sel'); SFX.tap();
+    } else {
+      const ia = s==='a'?i:S.sel.i, ib = s==='b'?i:S.sel.i;
+      fr(S.sel.s, S.sel.i).classList.remove('sel');
+      S.a.add(ia); S.b.add(ib); S.pairs.push([ia,ib]); S.sel = null;
+      fr('a',ia).classList.add('paired'); fr('b',ib).classList.add('paired');
+      SFX.pair(); draw();
+      if (complete()){
+        const s2 = q.a>q.b?'a':q.b>q.a?'b':null;
+        if (s2) plates.querySelectorAll(`.fruit[data-side="${s2}"]`).forEach(el=>{ if(!S[s2].has(+el.dataset.i)) el.classList.add('left'); });
+        onDone && onDone(s2);
+      }
+    }
+    guide();
+  }
+  plates.querySelectorAll('.plate').forEach(p => {
+    p.addEventListener('pointerdown', e => { e.preventDefault(); tapAt(p.dataset.side, e.clientX, e.clientY); });
+    p.addEventListener('pointerup', e => {           // arrastar de um prato ao outro também liga
+      const t = document.elementFromPoint(e.clientX, e.clientY)?.closest('.plate');
+      if (t && t!==p) tapAt(t.dataset.side, e.clientX, e.clientY);
+    });
+  });
+  const ro = new ResizeObserver(() => { draw(); guide(); }); ro.observe(plates);
+  L.cleanup = () => ro.disconnect();
+  setTimeout(guide, 400);
+  return S;
+}
+
+const RENDER = {};
+RENDER.cmp = (q) => {
+  const ph = L.ph, word = q.ask==='mais'?'MAIS':'MENOS';
+  $('stage').classList.add('full'); $('panel').hidden = true;
+  $('scene').innerHTML = cmpScene(q, {layout: ph.layout});
+  const plates = $('plates');
+  const askTxt = `Quem tem <em>${word}</em>?`;
+  const intro = q.retry ? 'Vamos tentar esta de novo. ' : '';
+  const whoBtns = [...document.querySelectorAll('[data-who]')];
+  const enable = on => whoBtns.forEach(b => { b.classList.toggle('pick', on); b.disabled = !on; });
+  if (ph.pair==='guiado'){
+    enable(false);
+    setPrompt('Ligue uma fruta com outra', intro + `A Bia e o Léo ganharam frutas. Ligue uma fruta da Bia com uma fruta do Léo, uma de cada vez.`);
+    pairing(q, 'guiado', (s2) => {
+      enable(true);
+      setPrompt(askTxt, s2 ? `Sobrou fruta! Agora toque no nome de quem tem ${word.toLowerCase()}. Se os dois tiverem igual, toque no igual.` : `Não sobrou nenhuma! Quem tem ${word.toLowerCase()}? Ou os dois têm igual?`);
+      setTimeout(()=>pointAt(null), 10);
+    });
+  } else {
+    enable(true);
+    if (ph.pair==='livre') pairing(q, 'livre');
+    setPrompt(askTxt, intro + `Quem tem ${word.toLowerCase()} frutas, a Bia ou o Léo? Ou os dois têm igual?` + (ph.pair==='livre'?' Se quiser, ligue uma fruta com outra para conferir.':''));
+  }
+  whoBtns.forEach(b => b.addEventListener('click', () => {
+    if (b.disabled || L.state!=='pergunta') return;
+    const pickS = b.dataset.who;
+    const right = q.a===q.b ? 'eq' : ((q.ask==='mais') === (q.a>q.b) ? 'a' : 'b');
+    const ok = pickS===right;
+    // mostra as contagens
+    plates.querySelectorAll('.pcol').forEach((c,k)=>{ const n=k?q.b:q.a; const p=c.querySelector('.plate'); p.insertAdjacentHTML('beforeend', `<span class="cnt">${n}</span>`); });
+    const rb = right==='eq' ? b : document.querySelector(`[data-who="${right}"]`);
+    if (right!=='eq') rb.classList.add('right');
+    const fa = NOME[q.fa][q.a===1?0:1], fb = NOME[q.fb][q.b===1?0:1];
+    const txt = `A Bia tem ${q.a} ${fa} e o Léo tem ${q.b} ${fb}.`;
+    if (ok) result(true, pick(['Mandou bem!','Isso mesmo!','Muito bem!']), `<br>${txt}`);
+    else result(false, 'Quase!', `<br>${txt} ${q.a===q.b?'Os dois têm igual.':`Quem tem ${word.toLowerCase()} é ${right==='a'?'a Bia':'o Léo'}.`} ${ph.perto?'Dica: conte de 2 em 2.':'Ligue uma fruta com outra para ver.'}`);
+  }));
+};
+
+/* =====================================================================
+   9) MECÂNICA: JUNTAR com teclado na tela (estrutura da Corrida)
+   ===================================================================== */
+function objs(n, f, start, cls){ return Array.from({length:n},(_,i)=>`<button class="obj ${cls||''}" data-count aria-label="${NOME[f][0]}">${FRUIT[f]}</button>`).join(''); }
+function frame(a, b){
+  const cells = Array.from({length:10},(_,i)=>`<span>${i<a?'<i style="background:var(--a)"></i>':i<a+b?'<i style="background:var(--b)"></i>':''}</span>`).join('');
+  return `<div class="frame" aria-label="quadro de dez">${cells}</div>`;
+}
+function pad(){ return `<div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="del" data-k="del" aria-label="Apagar">${ICON.del}</button><button data-k="0">0</button><span></span></div>`; }
+
+RENDER.add = (q) => {
+  const ph = L.ph;
+  $('stage').classList.remove('full'); $('panel').hidden = false;
+  const race = ph.corrida ? `<div class="track" id="track"><div class="flag"></div><div class="kart" id="kart" style="left:${4 + L.done/L.total*78}%">${kartSvg}</div></div>` : '';
+  let pic = '';
+  if (ph.rep==='objetos') pic = `<div class="groups"><div class="basket">${objs(q.a,q.fruit)}</div><span class="plus">+</span><div class="basket b">${objs(q.b,q.fruit)}</div></div>`;
+  else if (ph.rep==='quadro') pic = frame(q.a, q.b);
+  else if (q.retry) pic = frame(q.a, q.b);          // depois do erro, a ajuda volta
+  $('scene').innerHTML = `${race}<div class="addscene">${pic}<div class="eq"><span>${q.a}</span><span>+</span><span>${q.b}</span><span>=</span><span class="box" id="box"></span></div></div>`;
+  $('panel').innerHTML = pad();
+  const typed = { v:'' };
+  L.typed = typed;
+  // contar tocando: cada toque mostra o próximo número
+  let c = 0;
+  document.querySelectorAll('[data-count]').forEach(el => el.addEventListener('click', () => {
+    if (el.querySelector('.n') || L.state!=='pergunta') return;
+    c++; el.insertAdjacentHTML('beforeend', `<span class="n">${c}</span>`); SFX.tap(); say(NUM[c]);
+  }));
+  const speech = `${q.retry?'Vamos tentar esta de novo. ':''}${NUM[q.a]} mais ${NUM[q.b]}. Quanto dá?` + (ph.rep==='objetos' && L.done===0 && !q.retry ? ' Toque nas frutas para contar e depois aperte o número.' : '');
+  setPrompt(ph.rep==='objetos' ? 'Juntando, quantas ficam?' : 'Quanto dá?', speech);
+  if (ph.rep==='objetos' && L.done===0 && !q.retry) setTimeout(()=>pointAt(document.querySelector('[data-count]')), 600);
+};
+function keyIn(k){
+  if (!L || L.state!=='pergunta' || L.ph.kind!=='add') return;
+  hideHand();
+  const q = L.cur, box = $('box'), t = L.typed;
+  if (k==='del'){ t.v = t.v.slice(0,-1); }
+  else if (t.v.length < 2) { t.v += k; }
+  SFX.tap();
+  box.textContent = t.v; box.classList.toggle('full', !!t.v);
+  if (t.v.length === String(q.ans).length){          // correção automática pelos dígitos
+    const ok = +t.v === q.ans;
+    box.classList.add(ok?'ok':'bad');
+    if (ok) result(true, pick(['Mandou bem!','Isso aí!','Acertou!']), `<br>${q.a} + ${q.b} = ${q.ans}`);
+    else result(false, 'Quase!', `<br>${q.a} + ${q.b} não é ${t.v}. ${L.ph.rep==='numero'?'Veja no quadro de dez quando ela voltar.':'Conte tudo junto: '+NUM[q.a]+' e mais '+NUM[q.b]+'.'}`);
+  }
+}
+
+/* recompensa da corrida: só escuta acerto/erro */
+function setupRace(){
+  onResult(ok => { const k = $('kart'); if(!k) return;
+    if (ok){ SFX.vroom(); k.style.left = (4 + L.done/L.total*78) + '%'; k.classList.remove('zoom'); void k.offsetWidth; k.classList.add('zoom'); } });
+}
+
+/* =====================================================================
+   10) CONHEÇA: cenas em passos (mostrar, não contar)
+   ===================================================================== */
+const INTRO_CMP = {
+  steps:[
+    { p:'Bia e Léo vão lanchar', s:'Na hora do lanche, a Bia ganhou maçãs e o Léo ganhou laranjas.', q:{a:3,b:5,fa:'maca',fb:'laranja'} },
+    { p:'Uma com uma', s:'Vamos ligar uma maçã com uma laranja, uma de cada vez.', q:{a:3,b:5,fa:'maca',fb:'laranja'}, auto:true },
+    { p:'Sobrou! O Léo tem <em>MAIS</em>', s:'Sobraram duas laranjas. O Léo tem mais. A Bia tem menos.', q:{a:3,b:5,fa:'maca',fb:'laranja'}, auto:true, rest:true },
+    { p:'Não sobrou: <em>IGUAL</em>', s:'Agora a Bia tem quatro morangos e o Léo tem quatro peras. Ligando uma com uma, não sobra nada. Os dois têm a mesma quantidade: igual.', q:{a:4,b:4,fa:'morango',fb:'pera'}, auto:true }
+  ],
+  practice: { kind:'cmp', min:1, max:4, pair:'guiado', ask:['mais'], q:2, eq:0, layout:'linha' }
+};
+const INTRO_ADD = {
+  steps:[
+    { p:'A cesta da Bia', s:'A Bia tem duas maçãs na cesta.', a:2, b:0 },
+    { p:'Chegou mais uma', s:'O Léo trouxe mais uma maçã.', a:2, b:1 },
+    { p:'Vamos contar tudo', s:'Vamos contar tudo junto: um, dois, três.', a:2, b:1, count:true },
+    { p:'2 e mais 1 são 3', s:'Duas e mais uma são três. Na matemática a gente escreve assim: dois mais um é igual a três. O sinal de mais quer dizer juntar.', a:2, b:1, count:true, eq:true }
+  ],
+  practice: { kind:'add', modo:'so', N:1, rep:'objetos', q:2 }
+};
+
+function intro(I){
+  shell();
+  L.intro = I; L.step = 0;
+  showStep();
+}
+function showStep(){
+  const I = L.intro, st = I.steps[L.step], n = I.steps.length;
+  hideHand(); L.cleanup && L.cleanup(); L.cleanup = null;
+  $('fb').hidden = true;
+  const isCmp = I===INTRO_CMP;
+  $('stage').classList.add('full'); $('panel').hidden = true;
+  $('prompt').innerHTML = `<span class="mini">${mascot()}</span><span>${st.p}</span><span class="step">passo ${L.step+1} de ${n}</span>`;
+  say(st.s);
+  if (isCmp){
+    $('scene').innerHTML = cmpScene(st.q, {layout:'linha'});
+    document.querySelectorAll('[data-who]').forEach(b=>b.disabled=true);
+    document.querySelector('.eqbtn').hidden = true;
+    if (st.auto){
+      const svg = $('lines'), plates = $('plates');
+      const fr = (s,i) => plates.querySelector(`.fruit[data-side="${s}"][data-i="${i}"]`);
+      const center = el => { const r=el.getBoundingClientRect(), R=plates.getBoundingClientRect(); return [r.left+r.width/2-R.left, r.top+r.height/2-R.top]; };
+      const m = Math.min(st.q.a, st.q.b); let k = 0;
+      const tick = () => { if (!L || L.intro!==I) return;
+        if (k<m){ const [x1,y1]=center(fr('a',k)), [x2,y2]=center(fr('b',k)); svg.insertAdjacentHTML('beforeend', `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`); fr('a',k).classList.add('paired'); fr('b',k).classList.add('paired'); SFX.pair(); k++; setTimeout(tick, st.rest?60:650); }
+        else if (st.rest || st.q.a!==st.q.b){ for(let i=m;i<Math.max(st.q.a,st.q.b);i++){ const s=st.q.a>st.q.b?'a':'b'; fr(s,i).classList.add('left'); } if(st.rest) document.querySelector('[data-who="b"]').classList.add('right'); }
+      };
+      setTimeout(tick, st.rest?50:700);
+    }
+  } else {
+    const f = 'maca';
+    $('scene').innerHTML = `<div class="addscene"><div class="groups"><div class="basket">${objs(st.a,f)}</div>${st.b?`<span class="plus">${st.eq?'+':'e'}</span><div class="basket b">${objs(st.b,f)}</div>`:''}</div>
+      ${st.eq?`<div class="eq"><span>2</span><span>+</span><span>1</span><span>=</span><span class="box ok">3</span></div>`:''}</div>`;
+    if (st.count){ const os=[...document.querySelectorAll('[data-count]')]; os.forEach((o,i)=>setTimeout(()=>{ if(L&&L.intro===I&&!o.querySelector('.n')){ o.insertAdjacentHTML('beforeend',`<span class="n">${i+1}</span>`); SFX.tap(); } }, st.eq?0:900+i*650)); }
+  }
+  const fb = $('fb');
+  fb.className = 'fb intro';
+  fb.innerHTML = `<button class="btn white" data-act="back" ${L.step===0?'style="visibility:hidden"':''} aria-label="Voltar">←</button>
+    <button class="btn green" data-act="nextstep">${L.step===n-1?'AGORA É VOCÊ':'CONTINUAR'}<span class="k">→</span></button>`;
+  fb.hidden = false;
+}
+function stepMove(d){
+  const n = L.intro.steps.length;
+  if (d>0 && L.step===n-1){            // termina a explicação e começa a prática guiada
+    const pr = L.intro.practice; L.intro = null; L.ph = Object.assign({}, L.ph, pr); L.total = pr.q;
+    for (let i=0;i<pr.q;i++){ const q = GEN[pr.kind](pr, L.last, i); L.queue.push(q); L.last=q; }
+    L.last = null; shell(); return nextQ();
+  }
+  L.step = Math.max(0, Math.min(n-1, L.step+d)); SFX.tap(); showStep();
+}
+
+/* =====================================================================
+   11) EVENTOS (mouse, toque e teclado)
+   ===================================================================== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-act],[data-k]'); if (!t) return;
+  if (t.dataset.go){ const [u,i] = t.dataset.go.split(':'); return startPhase(u, +i); }
+  if (t.dataset.k) return keyIn(t.dataset.k);
+  const a = t.dataset.act;
+  if (a==='exit' || a==='home'){ try{speechSynthesis.cancel()}catch(e){} L&&L.cleanup&&L.cleanup(); return home(); }
+  if (a==='repeat') return say(lastSaid);
+  if (a==='continue'){ L.cleanup && L.cleanup(); L.cleanup=null; return nextQ(); }
+  if (a==='nextstep') return stepMove(1);
+  if (a==='back') return stepMove(-1);
+  if (a==='prof'){ P.prof = !P.prof; save(); return home(); }
+  if (a==='reset'){ P = { done:{}, xp:0, prof:P.prof }; save(); return home(); }
+});
+document.addEventListener('keydown', e => {
+  if (/^[0-9]$/.test(e.key)) return keyIn(e.key);
+  if (e.key==='Backspace') return keyIn('del');
+  if (e.key==='Enter' || e.key===' ' || e.key==='ArrowRight'){
+    const b = document.querySelector('[data-act="continue"],[data-act="nextstep"],.end [data-go],.hero [data-go]');
+    if (b && !(e.key==='ArrowRight' && b.dataset.act==='continue')){ e.preventDefault(); b.click(); }
+  }
+  if (e.key==='ArrowLeft'){ const b=document.querySelector('[data-act="back"]'); if(b&&b.style.visibility!=='hidden') b.click(); }
+  if (e.key==='Escape' && L){ home(); }
+});
+addEventListener('resize', () => { if (!handEl.hidden) hideHand(); });
+
+/* ganchos de teste */
+window.__trilha = { get L(){ return L; }, UNITS, P:()=>P, startPhase, home };
+
+home();
+}
+/* modo offline (PWA): só funciona quando o app está num site próprio, como o GitHub Pages */
+if ('serviceWorker' in navigator && location.protocol==='https:') { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>

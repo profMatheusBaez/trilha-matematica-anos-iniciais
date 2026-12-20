@@ -1,0 +1,11 @@
+{
+  "name": "trilha-matematica-anos-iniciais",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node testes/jogador.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
