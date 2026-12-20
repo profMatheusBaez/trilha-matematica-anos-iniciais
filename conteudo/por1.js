@@ -232,4 +232,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const rr1p=ortografia('rr1p', 'R, RR e R no fim da sílaba', 7, [["car-ro","rr",["r","l"]],["a-ra-ra","r",["rr","l"]],["por-ta","or",["ro","o"]],["ár-vo-re","ár",["rá","á"]],["li-vro","r",["rr","l"]]], "CARRO tem RR. ARARA tem R entre vogais.");
   
 
+
+  /* M7 · CFP1 B16 p.70–72. */
+  const ss1p=ortografia('ss1p', 'S e SS', 7, [["pás-sa-ro","ss",["s","ç"]],["os-so","ss",["s","ç"]],["vas-sou-ra","ss",["s","ç"]],["ro-sa","s",["ss","z"]],["ca-sa","s",["ss","z"]]], "ROSA tem um S. OSSO tem dois: SS.");
+  
+
 });
