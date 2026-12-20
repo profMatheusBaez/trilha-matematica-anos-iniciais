@@ -207,4 +207,9 @@ window.TRILHA_CONTEUDO.push(api => {
     return questao(p,{pic:l===2?D.leitura(c.toLowerCase()):l===3?D.leitura('_'+nome.slice(1)):D.letras(nome,0),opts:txt3(c,['K','W','Y']),ans:c,cls:'txt',ok:`${nome} começa com ${c}.`,dica:`Maiúscula e minúscula: ${c} e ${c.toLowerCase()}.`,ajuda:D.letras(nome,0)});
   });
 
+
+  /* M6 · CFP1 B10 p.50–51. */
+  const fh1p=ortografia('fh1p', 'H no começo', 6, [["he-li-cóp-te-ro","he",["e","re"]],["hi-po-pó-ta-mo","hi",["i","ri"]],["hi-e-na","hi",["i","li"]]], "Em HELICÓPTERO, o H inicial não tem som.");
+  
+
 });
