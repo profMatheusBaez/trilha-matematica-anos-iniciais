@@ -74,4 +74,23 @@ window.TRILHA_CONTEUDO.push(api => {
     return questao(l===3?'Complete o nome com a primeira vogal.':'Qual é a primeira vogal do nome do desenho?',{pic:D.fig(w.nome)+(l===1?D.letras(w.nome,0):l===3?D.leitura('_'+w.nome.slice(1).toUpperCase()):''),opts:txt3(c,['a','e','i','o','u']),ans:c,cls:'txt',ok:w.nome.toUpperCase(),dica:`A primeira letra de ${w.nome.toUpperCase()} é ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
   });
 
+
+  /* M1 · CFP1 B2 p.7–8. Falas originais, nenhuma depende de ouvir. */
+  const JUNCOES=[
+    {v:'ai',frase:'AI! PISEI NO ESPINHO!',lacuna:'__! PISEI NO ESPINHO!'},
+    {v:'ei',frase:'EI, TUCA! OLHE AQUI!',lacuna:'__, TUCA! OLHE AQUI!'},
+    {v:'oi',frase:'OI, BIA! TUDO BEM?',lacuna:'__, BIA! TUDO BEM?'},
+    {v:'au',frase:'AU! O CACHORRO LATIU.',lacuna:'__! O CACHORRO LATIU.'},
+    {v:'eu',frase:'EU SOU TUCA.',lacuna:'__ SOU TUCA.'}
+  ];
+  const vjn1p = unidade('vjn1p','Junções de vogais','EF01LP05, EF01LP08',1,[
+    passo('O e I juntos formam OI.',D.palavra(['O','I'])+D.balao('OI, BIA!')),
+    passo('Observe estas vogais juntas.',D.palavra(['ai','ei','oi','au','eu']))
+  ],l=>{
+    const w=pick(JUNCOES), todas=JUNCOES.map(x=>x.v);
+    const p=l===1?'Qual junção estas duas vogais formam?':l===2?'Qual junção aparece no começo da fala?':l===3?'Complete com a junção do modelo.':'Qual junção maiúscula é igual ao modelo?';
+    const pic=l===1?D.palavra([...w.v]):l===2?D.balao(w.frase):l===3?D.leitura(w.v.toUpperCase())+D.balao(w.lacuna):D.leitura(w.v);
+    return questao(p,{pic,opts:txt3(w.v,todas),ans:w.v,cls:'txt',ok:w.frase,dica:`Junte ${w.v[0].toUpperCase()} com ${w.v[1].toUpperCase()}: ${w.v.toUpperCase()}.`,ajuda:D.palavra([...w.v])});
+  });
+
 });
