@@ -36,18 +36,19 @@ window.TRILHA_CONTEUDO.push(api => {
   const OBJS1 = ['bola','lata','caixa','dado','casquinha','chapeu'];
   const lado = U({ ano, id:'lado', title:'Direita e esquerda', bncc:'EF01MA11', color:'#5e35b1',
     intro:[
-      { p:'Esquerda e direita', s:'Olhe para a fila de brinquedos. A bola está na ponta da esquerda. A caixa está na ponta da direita.', html:`<div class="objrow">${D.objeto('bola')}${D.objeto('lata')}${D.objeto('caixa')}</div><div class="eqbig">⬅ esquerda · direita ➡</div>` },
-      { p:'Entre', s:'A lata está entre a bola e a caixa: ela fica no meio das duas.', html:`<div class="objrow">${D.objeto('bola')}${D.objeto('lata')}${D.objeto('caixa')}</div><div class="eqbig">a lata está ENTRE</div>` }
+      { p:'Esquerda e direita', s:'Olhe para a fila de brinquedos. A bola está na ponta da esquerda. A caixa está na ponta da direita.', html:`<div class="objrow fila1">${D.objeto('bola')}${D.objeto('lata')}${D.objeto('caixa')}</div><div class="eqbig">⬅ esquerda · direita ➡</div>` },
+      { p:'Entre', s:'A lata está entre a bola e a caixa: ela fica no meio das duas.', html:`<div class="objrow fila1">${D.objeto('bola')}${D.objeto('lata')}${D.objeto('caixa')}</div><div class="eqbig">a lata está entre a bola e a caixa</div>` }
     ],
     gen(l){
       const n = l===1 ? 2 : l===2 ? 3 : 4, fila = umDe(OBJS1, n);
-      const row = `<div class="objrow">${fila.map(o=>D.objeto(o)).join('')}</div>${l<=2?'<div class="eqbig" style="font-size:26px">⬅ esquerda · direita ➡</div>':''}`;
+      let viz = [];
+      const rowF = () => `<div class="objrow fila1">${fila.map((o,i)=>viz.includes(i)?`<span style="outline:5px dashed #e8780c;outline-offset:4px;border-radius:14px">${D.objeto(o)}</span>`:i===viz[0]+1?`<span style="display:grid;place-items:center;width:min(calc(130px*var(--z)),20vw);font-size:calc(70px*var(--z));font-weight:900;color:#e8780c">?</span>`:D.objeto(o)).join('')}</div>${l<=2?'<div class="eqbig" style="font-size:26px">⬅ esquerda · direita ➡</div>':''}`;
       const nm = o => D.OBJNOME[o];
       let ans, p, s;
       if (l===1){ const lado = pick(['esquerda','direita']); ans = lado==='esquerda'?fila[0]:fila[1]; p = `Qual está à <em>${lado}</em>?`; s = `Qual brinquedo está à ${lado}?`; }
-      else if (l===3 && Math.random()<.5){ const i = rnd(1, n-2); ans = fila[i]; p = `Qual está <em>entre</em>?`; s = `Qual brinquedo está entre ${artigo(fila[i-1])} e ${artigo(fila[i+1])}?`; }
+      else if (l===3 && Math.random()<.5){ const i = rnd(1, n-2); ans = fila[i]; viz = [i-1, i+1]; p = `Qual está <em>entre</em> ${artigo(fila[i-1])} e ${artigo(fila[i+1])}?`; s = `Qual brinquedo está entre ${artigo(fila[i-1])} e ${artigo(fila[i+1])}? Ele fica no meio dos dois.`; }
       else { const i = rnd(0, n-2), dir = Math.random()<.5; if (dir){ ans = fila[i+1]; p = `Qual está logo à <em>direita</em> d${artFem(fila[i])} ${nm(fila[i])}?`; s = `Qual brinquedo está logo à direita d${artFem(fila[i])} ${nm(fila[i])}?`; } else { ans = fila[i]; p = `Qual está logo à <em>esquerda</em> d${artFem(fila[i+1])} ${nm(fila[i+1])}?`; s = `Qual brinquedo está logo à esquerda d${artFem(fila[i+1])} ${nm(fila[i+1])}?`; } }
-      return { t:'opc', pic:row, p, s, opts: shuffle(fila.slice()).map(o=>O(o, D.objeto(o, 90), nm(o))), ans, cls:'mini', ok:`É ${artigo(ans)}.`, dica:'A esquerda é o lado da seta ⬅. A direita é o lado da seta ➡.' };
+      const ent = viz.length>0; return { t:'opc', pic:rowF(), p, s, opts: shuffle(fila.slice()).map(o=>O(o, D.objeto(o, 90), nm(o))), ans, cls:'mini', ok:`É ${artigo(ans)}.`, dica: ent ? 'Entre quer dizer no meio dos dois marcados.' : 'A esquerda é o lado da seta ⬅. A direita é o lado da seta ➡.' };
     } });
   function artFem(o){ return ['bola','lata','caixa','casquinha'].includes(o) ? 'a' : 'o'; }
   function artigo(o){ return artFem(o) + ' ' + D.OBJNOME[o]; }

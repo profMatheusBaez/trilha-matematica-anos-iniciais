@@ -28,9 +28,9 @@ window.TRILHA_CONTEUDO.push(api => {
     intro:[ { p:'Depois do 5 vem o 6', s:'Na reta, cada passo para a direita soma um. Depois do cinco vem o seis. Antes do cinco vem o quatro.', html:D.retaN(0,1,10,6,'todos') } ],
     gen(l){
       if (l<=2){ const ini = l===1?0:10, k = rnd(1,9), v = ini+k, dep = l===1 || Math.random()<.5;
-        return { t:'conta', pic:D.retaN(ini,1,10,k,'todos'), p:`Que número está na seta?`, s:`Que número está na seta? Ele vem ${dep?`depois do ${v-1}`:`antes do ${v+1}`}.`, eq:'{?}', ans:v, ok:`${v-1}, ${v}, ${v+1}.`, dica:'Conte a partir do número da esquerda.' }; }
+        return { t:'conta', pic:D.retaN(ini,1,10,k,'todos'), p:`Que número vem ${dep?`<em>depois</em> do ${v-1}`:`<em>antes</em> do ${v+1}`}?`, s:`Que número está na seta? Ele vem ${dep?`depois do ${v-1}`:`antes do ${v+1}`}.`, eq:'{?}', ans:v, ok:`${v-1}, ${v}, ${v+1}.`, dica:'Conte a partir do número da esquerda.' }; }
       const n = l===3 ? rnd(2,30) : rnd(20,99), q = pick(['antes','depois','entre']);
-      if (q==='entre') return { t:'conta', p:'Qual número fica no meio?', s:`Qual número fica entre ${n-1} e ${n+1}?`, eq:`${n-1}, {?}, ${n+1}`, ans:n, ok:`${n-1}, ${n}, ${n+1}.`, dica:`Conte: ${n-1}... e o próximo?` };
+      if (q==='entre') return { t:'conta', p:`Qual número fica <em>entre</em> ${n-1} e ${n+1}?`, s:`Qual número fica entre ${n-1} e ${n+1}?`, eq:`${n-1}, {?}, ${n+1}`, ans:n, ok:`${n-1}, ${n}, ${n+1}.`, dica:`Conte: ${n-1}... e o próximo?` };
       return q==='antes' ? { t:'conta', p:`Que número vem antes do ${n}?`, s:`Que número vem logo antes do ${n}?`, eq:`{?}, ${n}`, ans:n-1, ok:`Antes do ${n} vem ${n-1}.`, dica:'Antes = um a menos.' }
                          : { t:'conta', p:`Que número vem depois do ${n}?`, s:`Que número vem logo depois do ${n}?`, eq:`${n}, {?}`, ans:n+1, ok:`Depois do ${n} vem ${n+1}.`, dica:'Depois = um a mais.' };
     } });
@@ -41,12 +41,12 @@ window.TRILHA_CONTEUDO.push(api => {
   const ord1 = U({ ano, id:'ord1', title:'Primeiro, segundo, terceiro', bncc:'EF01MA01', color:'#00897b',
     intro:[ { p:'A fila começa na esquerda', s:'Na fila, o primeiro é o da ponta esquerda. Depois vem o segundo, o terceiro, o quarto e o quinto.', html:`<div class="objrow">${OBJF.slice(0,5).map((o,i)=>`<div style="text-align:center">${D.objeto(o,80)}<div style="font-weight:900">${i+1}º</div></div>`).join('')}</div>` } ],
     gen(l){ const n = l===1?3:l===2?4:5, fila = shuffle(OBJF).slice(0,n), k = rnd(0,n-1);
-      return { t:'opc', p:`Toque no <em>${ORDIN[k]}</em> da fila`, s:`A fila começa na esquerda. Toque no ${ORDIN[k]}.`, opts:fila.map(o=>O(o, D.objeto(o,80), D.OBJNOME[o])), ans:fila[k], cls:'cenas fila', ok:`O ${ORDIN[k]} é ${D.OBJNOME[fila[k]]}.`, dica:'Comece a contar pela esquerda: primeiro, segundo, terceiro...', ajuda: l===1?'⬅ a fila começa aqui':'' }; } });
+      return { t:'opc', p:`Toque no <em>${ORDIN[k]}</em> da fila (ela começa na esquerda ⬅)`, s:`A fila começa na esquerda. Toque no ${ORDIN[k]}.`, opts:fila.map(o=>O(o, D.objeto(o,80), D.OBJNOME[o])), ans:fila[k], cls:'cenas fila', ok:`O ${ORDIN[k]} é ${D.OBJNOME[fila[k]]}.`, dica:'Comece a contar pela esquerda: primeiro, segundo, terceiro...', ajuda: l===1?'⬅ a fila começa aqui':'' }; } });
   const fileira = (n, cor) => { let b=''; for (let t=0;t<n;t++) b += `<circle cx="${16+(t%10)*30}" cy="${16+Math.floor(t/10)*30}" r="11" fill="${cor}"/>`; return `<svg class="dsn" viewBox="0 0 304 ${Math.ceil(n/10)*30+2}" style="width:min(100%,calc(420px*var(--z)))">${b}</svg>`; };
   const dif1 = U({ ano, id:'dif1', title:'Quantos a mais?', bncc:'EF01MA03', color:'#3949ab',
     intro:[ { p:'Bia tem 5, Léo tem 3', s:'Bia tem cinco bolinhas e Léo tem três. Ligue uma com uma: sobram duas da Bia. Bia tem duas a mais.', html:`<div class="linhas2"><b>Bia</b>${fileira(5,'#e53935')}<b>Léo</b>${fileira(3,'#1e88e5')}</div>` } ],
     gen(l){ const max = [5,8,10,15][l-1], a = rnd(3,max), b = rnd(1,a-1), [x,y] = pick([['Bia','Léo'],['Ana','Davi'],['Lia','Caio']]);
-      return { t:'conta', pic:`<div class="linhas2"><b>${x}</b>${fileira(a,'#e53935')}<b>${y}</b>${fileira(b,'#1e88e5')}</div>`, p:`Quantas ${x} tem a mais?`, s:`${x} tem ${a}. ${y} tem ${b}. Quantas bolinhas ${x} tem a mais que ${y}?`, eq:'{?}', ans:a-b, ok:`${a} − ${b} = ${a-b}.`, dica:'Compare uma com uma. Conte as que sobram.' }; } });
+      return { t:'conta', pic:`<div class="linhas2"><b>${x}</b>${fileira(a,'#e53935')}<b>${y}</b>${fileira(b,'#1e88e5')}</div>`, p:`Quantas bolinhas ${x} tem a mais que ${y}?`, s:`${x} tem ${a}. ${y} tem ${b}. Quantas bolinhas ${x} tem a mais que ${y}?`, eq:'{?}', ans:a-b, ok:`${a} − ${b} = ${a-b}.`, dica:'Compare uma com uma. Conte as que sobram.' }; } });
   const est1 = U({ ano, id:'est1', title:'Mais ou menos que 10?', bncc:'EF01MA03', color:'#6d4c41',
     intro:[ { p:'Olhe sem contar uma a uma', s:'Uma fileira inteira tem dez. Se passa da fileira, tem mais de dez. Se não completa, tem menos de dez.', html:`${D.bolinhas(10,'#43a047')}${D.bolinhas(14,'#fb8c00')}` } ],
     gen(l){ let n; do n = [pick([3,4,5,16,17,18]), pick([5,6,7,13,14,15]), rnd(6,14), rnd(8,12)][l-1]; while (n===10);

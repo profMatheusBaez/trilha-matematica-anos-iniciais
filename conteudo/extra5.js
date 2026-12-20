@@ -27,7 +27,7 @@ window.TRILHA_CONTEUDO.push(api => {
   const ord5 = U({ ano, id:'ord5', title:'Reta numerada com milhares', bncc:'EF05MA01', color:'#00897b',
     intro:[ { p:'De 10 mil em 10 mil', s:'Nesta reta, cada marca vale dez mil a mais. Do zero até cem mil são dez pulos.', html:D.retaN(0,10000,10,-1,'todos',fmt) } ],
     gen(l){ const passo = [10000,1000,1000,100000][l-1], ini = l===4 ? 0 : rnd(0,8)*passo*10, k = rnd(1,9);
-      return { t:'conta', pic:D.retaN(ini, passo, 10, k, 'pontas', fmt), p:'Que número está na seta?', s:`Cada marca vale ${passo} a mais. Que número está na seta?`, eq:'{?}', ans:ini+k*passo, ok:fmt(ini+k*passo), dica:`Conte de ${fmt(passo)} em ${fmt(passo)} a partir de ${fmt(ini)}.` }; } });
+      return { t:'conta', pic:D.retaN(ini, passo, 10, k, 'pontas', fmt), p:`Cada marca vale ${fmt(passo)} a mais. Que número está na seta?`, s:`Cada marca vale ${passo} a mais. Que número está na seta?`, eq:'{?}', ans:ini+k*passo, ok:fmt(ini+k*passo), dica:`Conte de ${fmt(passo)} em ${fmt(passo)} a partir de ${fmt(ini)}.` }; } });
   const cls5 = U({ ano, id:'cls5', title:'Quantos milhares? Quantas centenas?', bncc:'EF05MA01', color:'#f9a825',
     intro:[ { p:'345.612 tem 345 milhares', s:'Trezentos e quarenta e cinco mil e seiscentos e doze tem trezentos e quarenta e cinco milhares inteiros e sobram seiscentos e doze.', html:D.ordens(345612,6) } ],
     gen(l){ const n = rnd(100000,999999);
@@ -58,7 +58,7 @@ window.TRILHA_CONTEUDO.push(api => {
   const fre5 = U({ ano, id:'fre5', title:'Frações na reta', bncc:'EF05MA03, EF05MA04', color:'#ef6c00',
     intro:[ { p:'De 0 a 1 em quartos', s:'Divida o pedaço de zero a um em quatro partes iguais. A seta na terceira marca mostra três quartos.', html:D.retaN(0,1,4,3,'pontas') } ],
     gen(l){ const d = pick(l===1?[2,4]:[3,4,5,6,8,10]), n = rnd(1, l===4 ? 2*d-1 : d-1), ini = 0, tot = l===4 ? 2*d : d;
-      return { t:'conta', pic:D.retaN(ini, 1, tot, n, 'pontas', v=> v===0?'0': v%d===0 ? String(v/d) : ''), p:'Que fração está na seta?', s:`A distância de zero a um foi dividida em ${d} partes. Que fração está na seta? Diga o número de cima.`, eq:`${D.fr('{?}', d)}`, ans:n, ok:`${n}/${d}.`, dica:`Conte quantas partes de ${d} vão do zero até a seta.` }; } });
+      return { t:'conta', pic:D.retaN(ini, 1, tot, n, 'pontas', v=> v===0?'0': v%d===0 ? String(v/d) : ''), p:`De 0 a 1 há ${d} partes. Que fração está na seta?`, s:`A distância de zero a um foi dividida em ${d} partes. Que fração está na seta? Diga o número de cima.`, eq:`${D.fr('{?}', d)}`, ans:n, ok:`${n}/${d}.`, dica:`Conte quantas partes de ${d} vão do zero até a seta.` }; } });
   const fsm5 = U({ ano, id:'fsm5', title:'Somar frações iguais embaixo', bncc:'EF05MA03', color:'#c2185b',
     intro:[ { p:'2/8 + 3/8 = 5/8', s:'Quando o número de baixo é igual, as partes têm o mesmo tamanho. Junte as de cima: dois oitavos mais três oitavos são cinco oitavos.', html:`${D.barraFr(5,8)}<div class="eqbig">${D.fr(2,8)} + ${D.fr(3,8)} = ${D.fr(5,8)}</div>` } ],
     gen(l){ const d = pick([4,5,6,8,10]), a = rnd(1,d-2), b = rnd(1,d-1-a), sub = l>=3 && Math.random()<.5;
@@ -122,6 +122,6 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){ const tot = pick([20,24,30,40]), d = pick([2,4,5,10].filter(x=>tot%x===0)), a = tot/d; const b = rnd(1, tot-a-1), c = tot-a-b;
       const g = D.barras([['Futebol',a],['Vôlei',b],['Dança',c]], {passo: tot>24?5:2});
       if (l<=2) return { t:'conta', pic:g, p:'Quantos alunos ao todo?', s:'Some as três barras. Quantos alunos responderam?', eq:`${a} + ${b} + ${c} = {?}`, ans:tot, ok:`${tot} alunos.`, dica:'Leia cada barra e some.' };
-      return { t:'opc', pic:g, p:`Que fração da turma prefere futebol?`, s:`A turma tem ${tot} alunos. Que fração prefere futebol?`, opts:shuffle([d, d===2?4:2, d===10?5:10]).map(x=>O(String(x), D.fr(1,x))), ans:String(d), cls:'txt', ok:`${a} de ${tot} = 1/${d}.`, dica:`Quantas vezes ${a} cabe em ${tot}?` }; } });
+      return { t:'opc', pic:g, p:`A turma tem ${tot} alunos. Que fração prefere futebol?`, s:`A turma tem ${tot} alunos. Que fração prefere futebol?`, opts:shuffle([d, d===2?4:2, d===10?5:10]).map(x=>O(String(x), D.fr(1,x))), ans:String(d), cls:'txt', ok:`${a} de ${tot} = 1/${d}.`, dica:`Quantas vezes ${a} cabe em ${tot}?` }; } });
   ADD(8, lin5, frp5);
 });

@@ -27,7 +27,7 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){ const max = [99,300,999,999][l-1]; let ns; do ns = [rnd(10,max), rnd(10,max), rnd(10,max)]; while (new Set(ns).size<3);
       if (l===4){ const c = rnd(1,8)*100; ns = [c+rnd(10,99), c+rnd(10,99), c+rnd(10,99)]; if (new Set(ns).size<3) ns[2] += 1; }
       const q = pick(['menor','maior']), ans = q==='menor'?Math.min(...ns):Math.max(...ns);
-      return { t:'opc', p:`Qual vem ${q==='menor'?'<em>primeiro</em>':'por <em>último</em>'} na ordem crescente?`, s:`Na ordem crescente, do menor para o maior, qual número vem ${q==='menor'?'primeiro':'por último'}?`, opts:ns.map(v=>O(String(v),String(v))), ans:String(ans), cls:'txt', ok:`O ${q} é ${ans}.`, dica:'Compare as centenas primeiro. Se forem iguais, olhe as dezenas.' }; } });
+      return { t:'opc', p:`Do menor para o maior: qual vem ${q==='menor'?'<em>primeiro</em>':'por <em>último</em>'}?`, s:`Na ordem crescente, do menor para o maior, qual número vem ${q==='menor'?'primeiro':'por último'}?`, opts:ns.map(v=>O(String(v),String(v))), ans:String(ans), cls:'txt', ok:`O ${q} é ${ans}.`, dica:'Compare as centenas primeiro. Se forem iguais, olhe as dezenas.' }; } });
   ADD(1, esc2, cre2);
 
   /* ---------- Módulo 2 · Montar e desmontar números ---------- */
@@ -104,7 +104,7 @@ window.TRILHA_CONTEUDO.push(api => {
     intro:[ { p:'A estrela está em C2', s:'Para achar a casa, procure a letra em cima e o número do lado. A estrela está na coluna C, linha dois: C2.', html:quad(4,3,[2,1],'★') } ],
     gen(l){ const cols = l===1?3:l===2?4:5, rows = l===1?3:4, c = rnd(0,cols-1), r = rnd(0,rows-1), ic = pick(['★','♥','●','▲']), ans = LET[c]+(r+1);
       const al = [LET[r%cols]+(c+1), LET[(c+1)%cols]+(r+1), LET[c]+((r+1)%rows+1)].filter(v=>v!==ans);
-      return { t:'opc', pic:quad(cols,rows,[c,r],ic), p:`Onde está o <em>${ic}</em>?`, s:'Em que casa está o desenho? Diga a letra e depois o número.', opts:shuffle([ans, ...[...new Set(al)].slice(0,2)]).map(v=>O(v,v)), ans, cls:'txt', ok:`Coluna ${LET[c]}, linha ${r+1}: ${ans}.`, dica:'A letra fica em cima; o número, do lado.' }; } });
+      return { t:'opc', pic:quad(cols,rows,[c,r],ic), p:`Em que casa está o <em>${ic}</em>? (letra e número)`, s:'Em que casa está o desenho? Diga a letra e depois o número.', opts:shuffle([ans, ...[...new Set(al)].slice(0,2)]).map(v=>O(v,v)), ans, cls:'txt', ok:`Coluna ${LET[c]}, linha ${r+1}: ${ans}.`, dica:'A letra fica em cima; o número, do lado.' }; } });
   const filaG = (n,p1,p2) => `<div class="objrow" style="flex-wrap:nowrap;gap:4px;width:100%">${Array.from({length:n},(_,i)=>`<div style="flex:1;aspect-ratio:1;border:3px solid #b0bec5;border-radius:10px;display:grid;place-items:center;max-width:calc(90px*var(--z))">${i===p1?`<svg class="dsn" viewBox="0 0 120 110" style="width:90%">${D.gato}</svg>`:i===p2?`<svg class="dsn" viewBox="0 0 120 110" style="width:90%">${D.bolaS}</svg>`:''}</div>`).join('')}</div>`;
   const pas2 = U({ ano, id:'pas2', title:'Quantos passos?', bncc:'EF02MA12', color:'#00695c',
     intro:[ { p:'Do gato até a bola', s:'Conte as casas que o gato anda até chegar na bola. Cada casa é um passo. Aqui são três passos.', html:filaG(6,1,4) } ],

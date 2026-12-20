@@ -210,7 +210,7 @@ window.TRILHA_CONTEUDO.push(api => {
       const n = rnd(3,6), base = ['','','','triangular','quadrangular','pentagonal','hexagonal'][n], prisma = Math.random()<.5;
       const k = pick(['faces','vértices','arestas']);
       const val = prisma ? { faces:n+2, 'vértices':2*n, arestas:3*n }[k] : { faces:n+1, 'vértices':n+1, arestas:2*n }[k];
-      return { t:'conta', p:`${prisma?'Prisma':'Pirâmide'} de base ${base}: quantas ${k}?`, s:`Quantas ${k} tem ${prisma?'um prisma':'uma pirâmide'} de base ${base}, que tem ${n} lados?`, eq:`{?} ${k}`, ans:val, ok:prisma?`Prisma: ${n+2} faces, ${2*n} vértices, ${3*n} arestas.`:`Pirâmide: ${n+1} faces, ${n+1} vértices, ${2*n} arestas.`, dica:prisma?`Duas bases com ${n} lados cada, ligadas por ${n} faces retangulares.`:`Uma base com ${n} lados e ${n} triângulos que se encontram na ponta.` };
+      return { t:'conta', p:`${prisma?'Prisma':'Pirâmide'} de base ${base} (${n} lados): ${k==='vértices'?'quantos':'quantas'} ${k}?`, s:`${k==='vértices'?'Quantos':'Quantas'} ${k} tem ${prisma?'um prisma':'uma pirâmide'} de base ${base}, que tem ${n} lados?`, eq:`{?} ${k}`, ans:val, ok:prisma?`Prisma: ${n+2} faces, ${2*n} vértices, ${3*n} arestas.`:`Pirâmide: ${n+1} faces, ${n+1} vértices, ${2*n} arestas.`, dica:prisma?`Duas bases com ${n} lados cada, ligadas por ${n} faces retangulares.`:`Uma base com ${n} lados e ${n} triângulos que se encontram na ponta.` };
     } });
   MOD(ano, 'Módulo 7 · Ângulos, simetria e sólidos', [ang4, sim4, pri4]);
 
