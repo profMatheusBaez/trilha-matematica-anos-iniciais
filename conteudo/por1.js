@@ -174,4 +174,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const fr1p=familia('fr1p', 'R no começo', 4, ["ra","re","ri","ro","ru"], ["ra-to","re-de","ro-da","rá-di-o"], 'B6 p.33–34');
   MOD(1,'Módulo 4 · Famílias M, N, P, R',[fm1p,fn1p,fp1p,fr1p],'por');
 
+
+  /* M5 · CFP1 B6 p.35–36. */
+  const fs1p=familia('fs1p', 'Família S', 5, ["sa","se","si","so","su"], ["sa-po","se-lo","si-no","so-pa"], 'B6 p.35–36');
+  
+
 });
