@@ -169,4 +169,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const fp1p=familia('fp1p', 'Família P', 4, ["pa","pe","pi","po","pu"], ["pa-to","pe-ra","pi-pa","po-te"], 'B6 p.31–32');
   
 
+
+  /* M4 · CFP1 B6 p.33–34. */
+  const fr1p=familia('fr1p', 'R no começo', 4, ["ra","re","ri","ro","ru"], ["ra-to","re-de","ro-da","rá-di-o"], 'B6 p.33–34');
+  MOD(1,'Módulo 4 · Famílias M, N, P, R',[fm1p,fn1p,fp1p,fr1p],'por');
+
 });
