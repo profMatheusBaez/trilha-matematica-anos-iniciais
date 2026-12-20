@@ -252,4 +252,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const til1p=ortografia('til1p', 'O til', 8, [["pão","ão",["ao","am"]],["ma-çã","ã",["a","an"]],["li-mão","ão",["ao","am"]],["mãe","ãe",["ae","ai"]],["a-vi-ão","ão",["ao","am"]]], "O til marca o som nasal: PÃO, MAÇÃ, MÃE.");
   
 
+
+  /* M8 · CFP1 B20 p.90–91. */
+  const al1p=ortografia('al1p', 'AL, EL, IL, OL e UL', 8, [["al-fa-ce","al",["au","a"]],["a-nel","el",["eu","e"]],["fu-nil","il",["iu","i"]],["sol","ol",["ou","o"]],["pul-ga","ul",["u","lu"]]], "ANEL termina com L. Veja também SOL e FUNIL.");
+  
+
 });
