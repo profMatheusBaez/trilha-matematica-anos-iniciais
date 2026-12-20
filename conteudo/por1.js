@@ -154,4 +154,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const fl1p=familia('fl1p', 'Família L', 3, ["la","le","li","lo","lu"], ["la-ta","le-ão","lu-pa","lu-a","li-vro"], 'B5 p.23–24');
   MOD(1,'Módulo 3 · Famílias F, G, J, L',[ff1p,fg1p,fj1p,fl1p],'por');
 
+
+  /* M4 · CFP1 B5 p.25–27. */
+  const fm1p=familia('fm1p', 'Família M', 4, ["ma","me","mi","mo","mu"], ["ma-la","me-sa","mi-lho","mo-la","mu-ro"], 'B5 p.25–27');
+  
+
 });
