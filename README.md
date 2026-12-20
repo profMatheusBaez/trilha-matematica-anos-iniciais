@@ -10,6 +10,9 @@ Protótipo de um app de matemática no estilo Duolingo para o 1º e o 2º ano. E
 | --- | --- | --- | --- |
 | 1 | Contar até 10 | EF01MA02 | Conheça → contar tocando (até 5, com mão fantasma) → até 7 espalhadas → até 10 → contar só um tipo de fruta no meio de outras |
 | 2 | Tem mais, tem menos, tem igual | EF01MA02, EF01MA03 | Conheça → Faça igual (ligar um a um com a mão fantasma) → Varie → Sem ajuda → Desafio (estimar até 20) |
+| 3 | Dezenas e cubinhos | EF01MA04, EF01MA07 | Conheça (10 cubinhos viram uma barrinha) → ler 11 a 19 contando de 10 em 10 → 20 a 59 → 10 a 99 → montar o número com barrinhas e cubinhos, com corrida |
+| 3 | Reta numerada | EF01MA04, EF01MA05 | Conheça → seta de 0 a 10 com todos os números → só 0, 5 e 10 → só as pontas (até 100) → tocar onde fica o número, com corrida |
+| 3 | Maior ou menor | EF01MA05 | Conheça → 1 a 10 com bolinhas e reta → até 20 com reta → até 99 com pegadinhas (47 e 74) → três números, com corrida |
 | 4 | Juntar (+) | EF01MA06, EF01MA08 | Conheça → só +1 com frutas → só +2 no quadro de dez → até +3 só com números → até +5 com mini-corrida de kart |
 | 4 | Tirar (−) | EF01MA06, EF01MA08 | Conheça → só −1 com frutas riscadas → só −2 no quadro de dez → até −3 só com números → até −5 com corrida |
 | 4 | Amigos do 10 | EF01MA06 | Conheça → completar o quadro de dez (6 a 9) → (1 a 5) → só com números → corrida |
@@ -43,4 +46,4 @@ npx playwright install chromium
 npm test
 ```
 
-Um jogador automático passa as 25 fases no PC (1920×1080) e no celular (390×844), errando de propósito em duas fases. Ele também salva prints em `testes/prints/`.
+Um jogador automático passa as 40 fases no PC (1920×1080) e no celular (390×844), errando de propósito em duas fases. Ele também salva prints em `testes/prints/`.

@@ -16,7 +16,7 @@ for (const [name, opt] of Object.entries(devs)) {
   const shot = async (n) => page.screenshot({ path:`${OUT}/${name}-${n}.png` });
   await shot('00-home');
   const clickSel = async s => { await page.locator(s).first().click(); await page.waitForTimeout(120); };
-  for (const [uid, nph] of [['cnt',5],['cmp',5],['som',5],['sub',5],['dez',5]]) {
+  for (const [uid, nph] of [['cnt',5],['cmp',5],['dz',5],['rt',5],['mm',5],['som',5],['sub',5],['dez',5]]) {
     for (let pi=0; pi<nph; pi++) {
       await clickSel(`[data-go="${uid}:${pi}"]`); await page.waitForTimeout(300);
       // intro steps
@@ -39,6 +39,19 @@ for (const [name, opt] of Object.entries(devs)) {
           let right = q.a===q.b?'eq':((q.ask==='mais')===(q.a>q.b)?'a':'b');
           if (pi===2 && !wrongDone) { right = right==='eq'?'a':'eq'; wrongDone=true; }
           await clickSel(`[data-who="${right}"]`);
+        } else if (st.kind==='dzMonta') {
+          if (n===1) await shot(`${uid}${pi}-q`);
+          for (let i=0;i<Math.floor(q.n/10);i++) await clickSel('[data-b="bar"]');
+          for (let i=0;i<q.n%10;i++) await clickSel('[data-b="cube"]');
+        } else if (st.kind==='rtUse') {
+          if (n===1) await shot(`${uid}${pi}-q`);
+          let v = q.t; if (!wrongDone) { v = q.t===q.S+1 ? q.t+1 : q.t-1; wrongDone=true; }
+          await clickSel(`.tk[data-v="${v}"]`);
+        } else if (st.kind==='mm') {
+          if (n===1) await shot(`${uid}${pi}-q`);
+          let v = q.ask==='maior' ? Math.max(...q.nums) : Math.min(...q.nums);
+          if (pi===2 && !wrongDone) { v = q.nums.find(x=>x!==v); wrongDone=true; }
+          await clickSel(`.ncard[data-v="${v}"]`);
         } else {
           if (n===1) await shot(`${uid}${pi}-q`);
           let ans = String(q.ans);

@@ -139,6 +139,49 @@ svg.lines line{stroke:#ffb300;stroke-width:5;stroke-linecap:round;stroke-dasharr
 .frame span i.gone::after,.obj.gone::after{content:"";position:absolute;inset:8%;background:linear-gradient(45deg,transparent 44%,#163040 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#163040 44% 56%,transparent 56%)}
 .obj.gone{pointer-events:none;opacity:.5}
 .basket.count{max-width:min(92%,640px);gap:10px}
+.blocks{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.2vw,14px);flex-wrap:wrap}
+.blk{padding:0;border-radius:8px;transition:transform .15s,filter .15s}
+.blk.counted{filter:brightness(1.15) drop-shadow(0 0 6px #ffb300)}
+.bar{display:grid;grid-template-rows:repeat(10,1fr);gap:2px;width:clamp(24px,2.6vw,36px);height:clamp(140px,26vh,270px);padding:3px;background:#1e40af;border-radius:7px}
+.bar i{background:#60a5fa;border-radius:2px}
+.cubes{display:grid;grid-template-columns:repeat(2,auto);gap:5px;align-content:end;margin-left:6px}
+.cubes.ten{grid-template-columns:repeat(5,auto);gap:10px}
+.cube{display:block;width:clamp(22px,2.6vw,36px);aspect-ratio:1;background:#ffb74d;border:3px solid #e65100;border-radius:6px}
+.cubes.ten .cube{width:clamp(36px,5vw,60px)}
+.tally{font-size:clamp(28px,4vw,48px);font-weight:900;color:var(--teal2);background:#e0f5f7;border-radius:16px;padding:0 18px}
+.target .dz{color:#1e40af}.target .un{color:#e65100}
+.build{min-height:clamp(150px,27vh,280px);display:flex;align-items:flex-end}
+.buildhint{min-height:1.4em;color:var(--warn);font-size:20px}
+.builder{display:grid;gap:14px;width:min(100%,420px)}
+.bbtn{display:flex;align-items:center;gap:18px;min-height:clamp(70px,13vh,120px);padding:10px 22px;border-radius:22px;background:#fff;box-shadow:0 5px 0 var(--line);font-size:clamp(20px,2.4vw,28px);font-weight:900;text-align:left}
+.bbtn small{display:block;font-size:15px;color:var(--muted)}
+.bbtn .bar{height:clamp(56px,9vh,90px);width:18px;gap:1px;padding:2px}
+.bbtn .cube{width:34px}
+.bbtn.undo svg{width:40px}
+.bbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+@media (orientation:portrait),(max-width:820px){.builder{grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%}.bbtn{flex-direction:column;gap:4px;padding:8px 4px;font-size:15px;text-align:center;min-height:96px}.bbtn small{font-size:12px}}
+.reta{position:relative;display:flex;width:min(100%,1000px);padding:56px 4px 0}
+.reta::before{content:"";position:absolute;left:2%;right:2%;top:76px;height:6px;border-radius:3px;background:#163040}
+.tk{flex:1;position:relative;height:110px;display:flex;flex-direction:column;align-items:center;padding:0}
+.tk::before{content:"";width:5px;height:46px;background:#163040;border-radius:3px;margin-top:0}
+.tk .lbl{margin-top:8px;font-size:clamp(18px,2.6vw,32px);font-weight:900;min-height:1.2em}
+.tk.seen .lbl{color:var(--muted)}
+.tk.arrow::after{content:"";position:absolute;top:-50px;left:50%;transform:translateX(-50%);border:18px solid transparent;border-top:30px solid var(--warn)}
+.tk.mark::before{background:var(--warn);width:9px}
+.tk.mark .lbl{color:var(--warn)}
+.reta.pick .tk::before{height:56px}
+.reta.pick .tk:hover::before{background:var(--teal)}
+.tk.right::before{background:var(--ok);width:9px}.tk.right .lbl{color:var(--ok)}
+.tk.wrong::before{background:var(--warn);width:9px}
+.ncards{display:flex;gap:clamp(12px,3vw,40px);justify-content:center;flex-wrap:wrap}
+.ncard{min-width:clamp(120px,16vw,220px);padding:18px 22px;border-radius:26px;background:#fff;border:5px solid var(--line);box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:10px}
+button.ncard:active{transform:translateY(4px)}
+.ncard b{font-size:clamp(56px,9vw,120px);line-height:1}
+.ncard.right{border-color:var(--ok);background:var(--okbg)}
+.ncard.wrong{border-color:var(--warn);background:var(--warnbg)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:150px}
+.dots i{width:20px;height:20px;border-radius:50%;background:var(--a)}
+@media (orientation:portrait),(max-width:820px){.reta{padding-top:50px}.tk{height:90px}.tk .lbl{font-size:15px}.ncard{min-width:0;flex:1 1 30%;padding:12px 8px}.ncard b{font-size:52px}}
 .basket.count.solto{display:grid;grid-template-columns:repeat(5,auto);justify-content:center}
 .basket.count.solto .obj:nth-child(3n+1){transform:translateY(8px) rotate(-8deg)}
 .basket.count.solto .obj:nth-child(4n+2){transform:translateY(-6px) rotate(10deg)}
@@ -251,6 +294,30 @@ const UNITS = [
       { n:'Sem ajuda',  kind:'cmp', min:3, max:12, pair:'nao',    ask:['mais','menos'], q:6, eq:.15, layout:'solto' },
       { n:'Desafio',    kind:'cmp', min:10,max:20, pair:'nao',    ask:['mais','menos'], q:5, eq:.1, layout:'solto', perto:true }
     ]},
+  { id:'dz', mod:'Módulo 3 · Números até 100', bncc:'EF01MA04, EF01MA07', title:'Dezenas e cubinhos', color:'#3949ab',
+    phases:[
+      { n:'Conheça',    kind:'dzIntro' },
+      { n:'Faça igual', kind:'dz', min:11, max:19, guia:true, q:4 },
+      { n:'Varie',      kind:'dz', min:20, max:59, q:5 },
+      { n:'Sem ajuda',  kind:'dz', min:10, max:99, q:6 },
+      { n:'Desafio',    kind:'dzMonta', min:21, max:99, q:5, corrida:true }
+    ]},
+  { id:'rt', mod:'Módulo 3 · Números até 100', bncc:'EF01MA04, EF01MA05', title:'Reta numerada', color:'#00897b',
+    phases:[
+      { n:'Conheça',    kind:'rtIntro' },
+      { n:'Faça igual', kind:'rt', faixa:[0,0],  labels:'todos', guia:true, q:4 },
+      { n:'Varie',      kind:'rt', faixa:[0,10], labels:'cinco', q:5 },
+      { n:'Sem ajuda',  kind:'rt', faixa:[0,90], labels:'pontas', q:6 },
+      { n:'Desafio',    kind:'rtUse', faixa:[0,90], q:6, corrida:true }
+    ]},
+  { id:'mm', mod:'Módulo 3 · Números até 100', bncc:'EF01MA05', title:'Maior ou menor', color:'#ef6c00',
+    phases:[
+      { n:'Conheça',    kind:'mmIntro' },
+      { n:'Faça igual', kind:'mm', min:1,  max:10, qtd:2, dots:true, reta:true, ask:['maior'], q:4 },
+      { n:'Varie',      kind:'mm', min:1,  max:20, qtd:2, reta:true, ask:['maior','menor'], q:5 },
+      { n:'Sem ajuda',  kind:'mm', min:10, max:99, qtd:2, truque:true, ask:['maior','menor'], q:6 },
+      { n:'Desafio',    kind:'mm', min:10, max:99, qtd:3, truque:true, ask:['maior','menor'], q:6, corrida:true }
+    ]},
   { id:'som', mod:'Módulo 4 · Juntar e tirar', bncc:'EF01MA06, EF01MA08', title:'Juntar (+)', color:'#7c4dff',
     phases:[
       { n:'Conheça',    kind:'addIntro' },
@@ -280,10 +347,11 @@ const UNITS = [
 const MODULES = [
   { n:'Módulo 1 · Números ao nosso redor', units:['cnt'] },
   { n:'Módulo 2 · Contar e comparar',      units:['cmp'] },
+  { n:'Módulo 3 · Números até 100',        units:['dz','rt','mm'] },
   { n:'Módulo 4 · Juntar e tirar',         units:['som','sub','dez'] }
 ];
 const SOON = [
-  ['Módulo 3','Números até 100'],['Módulo 5','Padrões e grupos'],
+  ['Módulo 5','Padrões e grupos'],
   ['Módulo 6','Onde está?'],['Módulo 7','Formas ao redor'],['Módulo 8','Medir e o tempo'],['Módulo 9','Dinheiro, chance e gráficos']
 ];
 
@@ -343,7 +411,26 @@ const GEN = {
     return q;
   }
 };
-const NUMERIC = ['add','sub','dez','cnt'];
+Object.assign(GEN, {
+  dz(ph, last){ let q,t=0; do { const n = rnd(ph.min, ph.max); q = { n, ans:n, key:'z'+n }; } while (last && q.key===last.key && ++t<20); return q; },
+  dzMonta(ph, last){ let q,t=0; do { const n = rnd(ph.min, ph.max); q = { n, key:'m'+n }; } while (last && q.key===last.key && ++t<20); return q; },
+  rt(ph, last){ let q,t=0; do { const S = 10*rnd(ph.faixa[0]/10, ph.faixa[1]/10), v = rnd(S+1, S+9); q = { S, t:v, ans:v, key:'r'+v }; } while (last && q.key===last.key && ++t<20); return q; },
+  mm(ph, last){
+    let q,t=0;
+    do {
+      let nums;
+      if (ph.truque && Math.random()<.45){                      // pegadinhas: mesma dezena ou algarismos trocados
+        const a = rnd(1,9), b = rnd(1,9);
+        nums = a===b ? [a*10+rnd(0,4), a*10+rnd(5,9)] : (Math.random()<.5 ? [a*10+b, b*10+a] : [a*10+rnd(0,4), a*10+rnd(5,9)]);
+        if (ph.qtd===3) { let c; do { c = rnd(ph.min, ph.max); } while (nums.includes(c)); nums.push(c); }
+      } else { nums = []; while (nums.length<ph.qtd){ const c = rnd(ph.min, ph.max); if (!nums.includes(c)) nums.push(c); } }
+      q = { nums: shuffle(nums), ask: pick(ph.ask), key: nums.slice().sort().join(',') };
+    } while (last && q.key===last.key && ++t<20);
+    return q;
+  }
+});
+GEN.rtUse = GEN.rt;
+const NUMERIC = ['add','sub','dez','cnt','dz','rt'];
 
 /* =====================================================================
    4) SOM E NARRAÇÃO
@@ -727,10 +814,12 @@ function keyIn(k){
     const ok = +t.v === q.ans;
     bx.classList.add(ok?'ok':'bad');
     const kind = L.ph.kind, num = L.ph.rep==='numero';
-    const conta = kind==='add' ? `${q.a} + ${q.b} = ${q.ans}` : kind==='sub' ? `${q.a} − ${q.b} = ${q.ans}` : kind==='dez' ? `${q.a} + ${q.ans} = 10` : `${q.ans} ${NOME[q.fruit][q.ans===1?0:1]}`;
+    const conta = kind==='add' ? `${q.a} + ${q.b} = ${q.ans}` : kind==='sub' ? `${q.a} − ${q.b} = ${q.ans}` : kind==='dez' ? `${q.a} + ${q.ans} = 10` : kind==='dz' ? `${Math.floor(q.n/10)} barrinha${q.n>=20?'s':''} e ${q.n%10} cubinho${q.n%10===1?'':'s'} = ${q.n}` : kind==='rt' ? `Na seta fica o ${q.t}.` : `${q.ans} ${NOME[q.fruit][q.ans===1?0:1]}`;
     const dica = kind==='add' ? (num?'Veja no quadro de dez quando ela voltar.':`Conte tudo junto: ${NUM[q.a]} e mais ${NUM[q.b]}.`)
                : kind==='sub' ? (num?'Veja no quadro de dez quando ela voltar.':'Conte só as frutas que não estão riscadas.')
                : kind==='dez' ? 'Conte as casinhas vazias do quadro de dez.'
+               : kind==='dz' ? 'Conte as barrinhas de dez em dez e depois os cubinhos de um em um. Toque neles quando ela voltar.'
+               : kind==='rt' ? 'Comece num número que aparece e conte as marcas até a seta.'
                : 'Toque em cada fruta uma vez só, sem pular nenhuma.';
     if (ok) result(true, pick(['Mandou bem!','Isso aí!','Acertou!']), `<br>${conta}`);
     else result(false, 'Quase!', `<br>Não é ${t.v}. ${dica}`);
@@ -854,6 +943,154 @@ function stepMove(d){
   }
   L.step = Math.max(0, Math.min(n-1, L.step+d)); SFX.tap(); showStep();
 }
+
+/* =====================================================================
+   9b) MÓDULO 3 · NÚMEROS ATÉ 100: dezenas, reta numerada, maior ou menor
+   ===================================================================== */
+const DEZ = ['','dez','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+const ptNum = n => n===100 ? 'cem' : n<=20 ? NUM[n] : DEZ[Math.floor(n/10)] + (n%10 ? ' e ' + NUM[n%10] : '');
+const barSvg = () => `<span class="bar">${'<i></i>'.repeat(10)}</span>`;
+function blocks(n, opts={}){
+  const t = Math.floor(n/10), u = n%10;
+  return `<div class="blocks">${Array.from({length:t},()=>`<button class="blk barb" data-tally="10" aria-label="barrinha de dez">${barSvg()}</button>`).join('')}
+    <div class="cubes">${Array.from({length:u},()=>`<button class="blk cube" data-tally="1" aria-label="cubinho"></button>`).join('')}</div></div>`;
+}
+/* contar tocando nas barrinhas (de 10 em 10) e nos cubinhos (de 1 em 1) */
+function tallyTap(guide){
+  let total = 0;
+  const all = [...document.querySelectorAll('[data-tally]')];
+  const tally = $('tally');
+  all.forEach(el => el.addEventListener('click', () => {
+    if (el.classList.contains('counted') || !L || L.state!=='pergunta') return;
+    total += +el.dataset.tally; el.classList.add('counted'); SFX.tap(); say(ptNum(total));
+    if (tally){ tally.textContent = total; tally.hidden = false; }
+    if (guide){ const nx = all.find(o=>!o.classList.contains('counted')); nx ? pointAt(nx) : hideHand(); }
+  }));
+  if (guide && all[0]) setTimeout(()=>pointAt(all[0]), 600);
+}
+const digits = n => `<span class="dz">${Math.floor(n/10)}</span><span class="un">${n%10}</span>`;
+
+RENDER.dz = (q) => {
+  const ph = L.ph, first = L.done===0 && !q.retry;
+  numScreen(`<div class="tally" id="tally" hidden></div>${blocks(q.n)}`, `<span>=</span>${box}`,
+    'Que número é este?',
+    (first && ph.guia ? 'Toque nas barrinhas e depois nos cubinhos para contar. ' : '') + 'Cada barrinha vale dez. Que número é este?', false);
+  if (ph.guia || q.retry) tallyTap(first && ph.guia);
+};
+RENDER.dzMonta = (q) => {
+  $('stage').classList.remove('full'); $('panel').hidden = false;
+  const built = { t:0, u:0, hist:[] };
+  const draw = () => {
+    $('build').innerHTML = blocks(built.t*10 + built.u);
+    const over = built.u > 9 || built.t*10+built.u > q.n;
+    $('buildhint').textContent = over ? 'Passou! Toque em desfazer.' : '';
+  };
+  $('scene').innerHTML = `${raceHtml()}<div class="addscene"><div class="eq">Monte o <span class="target">${digits(q.n)}</span></div><div id="build" class="build"></div><div id="buildhint" class="buildhint"></div></div>`;
+  $('panel').innerHTML = `<div class="builder">
+    <button class="bbtn" data-b="bar">${barSvg()}<span>+ barrinha<small>vale 10</small></span></button>
+    <button class="bbtn" data-b="cube"><span class="cube"></span><span>+ cubinho<small>vale 1</small></span></button>
+    <button class="bbtn undo" data-b="undo">${ICON.del}<span>desfazer</span></button></div>`;
+  draw();
+  $('panel').querySelectorAll('[data-b]').forEach(b => b.addEventListener('click', () => {
+    if (L.state!=='pergunta') return;
+    const k = b.dataset.b;
+    if (k==='bar'){ built.t++; built.hist.push('t'); }
+    else if (k==='cube'){ built.u++; built.hist.push('u'); }
+    else { const h = built.hist.pop(); if (h) built[h]--; }
+    SFX.tap(); draw();
+    const tot = built.t*10 + built.u;
+    if (k!=='undo') say(ptNum(tot));
+    if (tot===q.n && built.u<10) result(true, pick(['Mandou bem!','Isso aí!']), `<br>${q.n} = ${built.t} barrinha${built.t===1?'':'s'} e ${built.u} cubinho${built.u===1?'':'s'}`);
+  }));
+  setPrompt(`Monte o número ${q.n}`, `${q.retry?'Vamos tentar esta de novo. ':''}Monte o número ${ptNum(q.n)} com barrinhas e cubinhos.`);
+};
+
+/* reta numerada: 11 marcas, de S até S+10 */
+function reta(S, opts={}){
+  const ticks = Array.from({length:11},(_,i)=>S+i);
+  const show = v => opts.labels==='todos' ? v!==opts.hide : opts.labels==='cinco' ? (v===S||v===S+5||v===S+10) && v!==opts.hide : (v===S||v===S+10);
+  return `<div class="reta ${opts.pick?'pick':''}">${ticks.map(v=>`<button class="tk ${v===opts.arrow?'arrow':''} ${(opts.marks||[]).includes(v)?'mark':''}" data-v="${v}" aria-label="marca">
+      <span class="lbl">${show(v)||opts.reveal===v?v:''}</span></button>`).join('')}</div>`;
+}
+RENDER.rt = (q) => {
+  const ph = L.ph;
+  numScreen(reta(q.S, {labels:q.retry&&ph.labels==='pontas'?'cinco':ph.labels, hide:q.t, arrow:q.t}), `<span>=</span>${box}`,
+    'Que número fica na seta?',
+    'Que número fica onde está a seta?' + (L.done===0 && !q.retry ? ' Você pode tocar nas marcas para contar.' : ''), false);
+  document.querySelectorAll('.tk').forEach(tk => tk.addEventListener('click', () => {
+    const v = +tk.dataset.v; if (v===q.t || L.state!=='pergunta') return;
+    SFX.tap(); say(ptNum(v)); tk.classList.add('seen'); tk.querySelector('.lbl').textContent = v;
+  }));
+  if (ph.guia && L.done===0 && !q.retry) setTimeout(()=>pointAt(document.querySelector('.tk')), 600);
+};
+RENDER.rtUse = (q) => {
+  $('stage').classList.add('full'); $('panel').hidden = true;
+  $('scene').innerHTML = `${raceHtml()}<div class="addscene">${reta(q.S, {labels:q.retry?'cinco':'pontas', pick:true})}</div>`;
+  setPrompt(`Toque onde fica o <em>${q.t}</em>`, `${q.retry?'Vamos tentar esta de novo. ':''}Toque na marca onde fica o ${ptNum(q.t)}.`);
+  document.querySelectorAll('.tk').forEach(tk => tk.addEventListener('click', () => {
+    if (L.state!=='pergunta') return;
+    const v = +tk.dataset.v, ok = v===q.t;
+    document.querySelectorAll('.tk').forEach(o => { const ov=+o.dataset.v; o.querySelector('.lbl').textContent = ov; if (ov===q.t) o.classList.add('right'); });
+    if (!ok) tk.classList.add('wrong');
+    if (ok) result(true, pick(['Mandou bem!','Acertou!']), `<br>O ${q.t} fica aí.`);
+    else result(false, 'Quase!', `<br>Aí fica o ${v}. O ${q.t} fica ${q.t>v?'mais para a direita':'mais para a esquerda'}.`);
+  }));
+};
+
+/* maior ou menor */
+RENDER.mm = (q) => {
+  const ph = L.ph, word = q.ask==='maior'?'MAIOR':'MENOR';
+  $('stage').classList.add('full'); $('panel').hidden = true;
+  const dots = n => n<=10 ? `<span class="dots">${'<i></i>'.repeat(n)}</span>` : '';
+  const help = ph.reta && !q.nums.some(n=>n>20) ? reta(q.nums.every(n=>n<=10)?0:10, {labels:'todos', marks:q.nums}) : '';
+  $('scene').innerHTML = `${raceHtml()}<div class="addscene"><div class="ncards">${q.nums.map(n=>`<button class="ncard" data-v="${n}"><b>${n}</b>${ph.dots?dots(n):''}</button>`).join('')}</div>${help}</div>`;
+  setPrompt(`Qual é o <em>${word}</em>?`, `${q.retry?'Vamos tentar esta de novo. ':''}Qual número é o ${word.toLowerCase()}? ` + q.nums.map(ptNum).join(', ou '));
+  document.querySelectorAll('.ncard').forEach(c => c.addEventListener('click', () => {
+    if (L.state!=='pergunta') return;
+    const v = +c.dataset.v, right = q.ask==='maior' ? Math.max(...q.nums) : Math.min(...q.nums);
+    document.querySelector(`.ncard[data-v="${right}"]`).classList.add('right');
+    if (v===right) result(true, pick(['Mandou bem!','Isso mesmo!']), `<br>${right} é o ${word.toLowerCase()}.`);
+    else { c.classList.add('wrong'); result(false, 'Quase!', `<br>O ${word.toLowerCase()} é o ${right}. ${q.nums.some(n=>n>=10)?'Olhe primeiro as dezenas (o primeiro algarismo).':'Na reta, o maior fica mais para a direita.'}`); }
+  }));
+};
+
+const INTRO_DZ = {
+  steps:[
+    { p:'Dez cubinhos soltos', s:'Aqui tem dez cubinhos soltos. Vamos contar: um, dois, três... até dez.', v:'soltos' },
+    { p:'Dez juntos = uma barrinha', s:'Quando juntamos dez cubinhos, eles formam uma barrinha. Uma barrinha vale dez. É uma dezena.', v:'barra' },
+    { p:'1 barrinha e 3 cubinhos', s:'Uma barrinha e três cubinhos: dez e três, treze. O um mostra a barrinha e o três mostra os cubinhos.', n:13 },
+    { p:'2 barrinhas e 4 cubinhos', s:'Duas barrinhas são vinte. Com mais quatro cubinhos: vinte e quatro.', n:24 }
+  ],
+  practice: { kind:'dz', min:11, max:15, guia:true, q:2 },
+  html: st => st.v==='soltos' ? `<div class="addscene"><div class="cubes ten">${'<button class="blk cube" data-count></button>'.repeat(10)}</div></div>`
+            : st.v==='barra' ? `<div class="addscene"><div class="blocks"><span class="blk barb">${barSvg()}</span></div><div class="eq"><span>10</span></div></div>`
+            : `<div class="addscene">${blocks(st.n)}<div class="eq"><span class="target">${digits(st.n)}</span></div></div>`,
+  depois(st, I){ if (st.v==='soltos') countUp(I, '[data-count]', 700, 450); }
+};
+const INTRO_RT = {
+  steps:[
+    { p:'A reta numerada', s:'Esta é a reta numerada. Os números ficam em ordem, um depois do outro, como degraus.', labels:'todos' },
+    { p:'Para a direita, aumenta', s:'Andando para a direita, os números aumentam: zero, um, dois, três, quatro.', labels:'todos', walk:true },
+    { p:'Que número fica na seta?', s:'Que número fica onde está a seta? Contando a partir do zero: um, dois, três, quatro, cinco, seis, sete. É o sete!', labels:'todos', hide:7, arrow:7, reveal:true }
+  ],
+  practice: { kind:'rt', faixa:[0,0], labels:'todos', guia:true, q:2 },
+  html: st => `<div class="addscene">${reta(0, {labels:st.labels, hide:st.hide, arrow:st.arrow})}</div>`,
+  depois(st, I){
+    const tks = [...document.querySelectorAll('.tk')];
+    if (st.walk) tks.slice(0,5).forEach((t,i)=>later(I, 600+i*700, ()=>{ tks.forEach(o=>o.classList.remove('mark')); t.classList.add('mark'); SFX.tap(); }));
+    if (st.reveal) { tks.slice(1,8).forEach((t,i)=>later(I, 2200+i*650, ()=>{ t.classList.add('seen'); SFX.tap(); })); later(I, 2200+7*650, ()=>{ tks[7].querySelector('.lbl').textContent = 7; }); }
+  }
+};
+const INTRO_MM = {
+  steps:[
+    { p:'Qual é maior?', s:'Qual é maior: três ou sete? Olhe as bolinhas: o sete tem mais.', nums:[3,7], dots:true },
+    { p:'Na reta, o maior fica à direita', s:'Na reta numerada, o sete fica mais para a direita que o três. Por isso, sete é maior que três.', nums:[3,7], reta:true },
+    { p:'Números grandes: olhe as dezenas', s:'Quarenta e dois ou trinta e cinco? Olhe primeiro o primeiro algarismo: quatro dezenas é mais que três dezenas. Então quarenta e dois é maior.', nums:[42,35] }
+  ],
+  practice: { kind:'mm', min:1, max:10, qtd:2, dots:true, ask:['maior'], q:2 },
+  html: st => `<div class="addscene"><div class="ncards">${st.nums.map(n=>`<span class="ncard ${n===Math.max(...st.nums)?'right':''}"><b>${n>=10?digits(n):n}</b>${st.dots?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</span>`).join('')}</div>${st.reta?reta(0,{labels:'todos', marks:st.nums}):''}</div>`
+};
+Object.assign(INTROS, { dzIntro:INTRO_DZ, rtIntro:INTRO_RT, mmIntro:INTRO_MM });
 
 /* =====================================================================
    11) EVENTOS (mouse, toque e teclado)
