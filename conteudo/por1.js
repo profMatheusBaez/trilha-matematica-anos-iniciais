@@ -247,4 +247,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const nas1p=ortografia('nas1p', 'Sons nasais', 8, [["lâm-pa-da","âm",["ân","ã"]],["tam-pa","am",["an","ã"]],["pen-te","en",["em","e"]],["tin-ta","in",["im","i"]],["con-cha","on",["om","o"]]], "Antes de P e B, usamos M: TAMPA.");
   
 
+
+  /* M8 · CFP1 B20 p.88–89. */
+  const til1p=ortografia('til1p', 'O til', 8, [["pão","ão",["ao","am"]],["ma-çã","ã",["a","an"]],["li-mão","ão",["ao","am"]],["mãe","ãe",["ae","ai"]],["a-vi-ão","ão",["ao","am"]]], "O til marca o som nasal: PÃO, MAÇÃ, MÃE.");
+  
+
 });
