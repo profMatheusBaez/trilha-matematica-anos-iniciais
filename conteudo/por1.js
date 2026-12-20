@@ -217,4 +217,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const cc1p=ortografia('cc1p', 'CE, CI e cedilha', 6, [["ce-nou-ra","ce",["se","çe"]],["ci-da-de","ci",["si","çi"]],["la-ço","ço",["so","co"]],["po-ço","ço",["so","co"]],["a-çú-car","çú",["sú","cú"]]], "CENOURA começa com CE. LAÇO tem Ç.");
   
 
+
+  /* M6 · CFP1 B12 p.57–60. */
+  const qu1p=ortografia('qu1p', 'QUA, QUE e QUI', 6, [["qua-dro","qua",["ca","cua"]],["quei-jo","que",["ce","qe"]],["qui-a-bo","qui",["ci","qi"]],["a-quá-rio","quá",["cá","cuá"]]], "QUADRO tem QUA. QUEIJO começa com QUE.");
+  MOD(1,'Módulo 6 · Letras especiais',[kwy1p,fh1p,cc1p,qu1p],'por');
+
 });
