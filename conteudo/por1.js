@@ -274,4 +274,8 @@ window.TRILHA_CONTEUDO.push(api => {
   });
   MOD(1,'Módulo 8 · Sons nasais e do X',[nas1p,til1p,al1p,sx1p],'por');
 
+
+  /* M9 · CFP1 B21 p.92–94. */
+  const bl1p=ortografia('bl1p', 'BL, CL, FL, GL e PL', 9, [["blu-sa","bl",["b","br"]],["cli-pe","cl",["c","cr"]],["flor","fl",["f","fr"]],["glo-bo","gl",["g","gr"]],["plan-ta","pl",["p","pr"]]], "Em BLUSA, B e L ficam juntos na mesma sílaba.");
+
 });
