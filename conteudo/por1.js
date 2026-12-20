@@ -107,4 +107,16 @@ window.TRILHA_CONTEUDO.push(api => {
   });
   MOD(1,'Módulo 1 · Letras e vogais',[alf1p,vog1p,vjn1p,ord1p],'por');
 
+
+  /* M2 · CFP1 B3 p.9. Palmas no Conheça; contagem com teclado numérico. */
+  const sil1p = unidade('sil1p','Palavra tem sílabas','EF01LP06',2,[
+    passo('Fale BOLA devagar: BO · LA. Bata uma palma por parte.',D.fig('bola')+D.palavra(['bo','la'])),
+    passo('BO · LA tem duas partes: duas sílabas.',D.palavra(['bo','la'])+D.bolinhas(2))
+  ],l=>{
+    const nomes=l===1?['bola','dado','pato','mala']:l===2?['casa','banana','janela','sapo','tatu']:l===3?['boneca','telefone','elefante','jacaré','girafa']:['sol','pão','coração','avião','helicóptero','hipopótamo'];
+    const w=pick(BANCO.filter(w=>nomes.includes(w.nome)));
+    const p=`Quantas sílabas tem ${w.nome.toUpperCase()}?`;
+    return {t:'conta',p,s:p,pic:D.fig(w.nome,105)+(l===1?D.palavra(w.sil):''),eq:'{?}',ans:w.sil.length,ok:`${w.sil.join(' · ').toUpperCase()}: ${w.sil.length} sílabas.`,dica:'Fale devagar e conte uma palma por sílaba.',ajuda:D.palavra(w.sil)};
+  });
+
 });
