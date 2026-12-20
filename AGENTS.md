@@ -65,11 +65,9 @@ Revise os prints com o checklist de `skills/revisor-pedagogico-fpga-edu/SKILL.md
 - Correções que ele já fez: o alto-falante liga/desliga o som (repetir a fala é outro botão); no "ligar um a um" as frutas ficam empilhadas com ligações retas e paralelas.
 
 ## 6. Situação em 20/12/2026 e o que falta
-- Publicado: 1º ao 5º ano, 45 módulos, 102 unidades, vidas.
-- **FALTA (pedido do Matheus): completar cada módulo até 4 unidades (20 fases).** Hoje a maioria tem 2 ou 3 unidades. Faltam ~78 unidades. Rode no navegador `__trilha.MODULES.map(m=>[m.ano,m.n,m.units.length])` para ver quais.
-  Sugestão: novas unidades em `conteudo/extraN.js` que acrescentam ao módulo existente:
-  `api.MODULES.find(m=>(m.ano||1)===ano && m.n.startsWith('Módulo 4 ')).units.push(u.id)`.
-  Use as habilidades BNCC do ano que ainda não têm unidade própria e problemas do dia a dia.
+- Publicado: 1º ao 5º ano, 45 módulos, **todos com 4 unidades (20 fases)**: 180 unidades, 900 fases, com vidas.
+- As unidades que completaram os módulos estão em `conteudo/extra1.js` a `extra5.js` (acrescentadas com `ADD(nºdoMódulo, ...unidades)`).
+- Próximos passos sugeridos: revisão do professor tela a tela; voz gravada; relatório do professor.
 - Em aberto: voz gravada x sintetizada; relatório do professor on-line; nome do app e mascote (hoje: Tuca, com Bia e Léo).
 
 ## 7. Skills (método do professor)
