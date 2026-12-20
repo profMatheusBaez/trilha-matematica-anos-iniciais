@@ -1,90 +1,106 @@
+// Jogador automático: joga todas as fases de todos os anos no PC (1920x1080) e no celular (390x844).
+// Uso: node testes/jogador.mjs            (todos os anos)
+//      ANO=3 node testes/jogador.mjs      (só um ano)   UNID=pos,lado (só essas unidades)   DEV=pc|cel
 import { chromium } from 'playwright';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
+import fs from 'node:fs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const file = pathToFileURL(path.join(here, '..', 'index.html')).href;
-const OUT = process.env.PRINTS || path.join(here, 'prints');
-import fs from 'node:fs'; fs.mkdirSync(OUT, { recursive: true });
-const devs = { pc:{viewport:{width:1920,height:1080}}, cel:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2} };
+const OUT = process.env.PRINTS || path.join(here, 'prints'); fs.mkdirSync(OUT, { recursive: true });
+const ANOS = process.env.ANO ? process.env.ANO.split(',').map(Number) : [1,2,3,4,5];
+const SO = process.env.UNID ? process.env.UNID.split(',') : null;
+const SHOTS = process.env.SHOTS !== '0';
+let devs = { pc:{viewport:{width:1920,height:1080}}, cel:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2} };
+if (process.env.DEV) devs = { [process.env.DEV]: devs[process.env.DEV] };
 const errs = [];
-const browser = await chromium.launch({ args:['--no-sandbox'] });
+const launch = process.env.CHROME ? { executablePath:process.env.CHROME, args:['--no-sandbox'] } : { args:['--no-sandbox'] };
+const browser = await chromium.launch(launch);
 for (const [name, opt] of Object.entries(devs)) {
   const ctx = await browser.newContext(opt); const page = await ctx.newPage();
   page.on('pageerror', e => errs.push(name+': '+e.message));
   page.on('console', m => { if (m.type()==='error') errs.push(name+' console: '+m.text()); });
   await page.goto(file); await page.waitForTimeout(400);
-  const shot = async (n) => page.screenshot({ path:`${OUT}/${name}-${n}.png` });
-  await shot('00-home');
-  const clickSel = async s => { await page.locator(s).first().click(); await page.waitForTimeout(120); };
-  for (const [uid, nph] of [['cnt',5],['cmp',5],['dz',5],['rt',5],['mm',5],['grp',5],['seq',5],['som',5],['sub',5],['dez',5]]) {
-    for (let pi=0; pi<nph; pi++) {
-      await clickSel(`[data-go="${uid}:${pi}"]`); await page.waitForTimeout(300);
-      // intro steps
-      let s=0;
-      while (await page.locator('[data-act="nextstep"]').count()) { if (s<4) await shot(`${uid}${pi}-intro${s}`); await page.waitForTimeout(uid==='cmp'?2600:1500); await clickSel('[data-act="nextstep"]'); s++; }
-      let n=0, wrongDone=false;
-      while (!(await page.locator('.end').count()) && n<60) {
-        n++;
-        const st = await page.evaluate(() => { const L=__trilha.L; return L && {kind:L.ph.kind, pair:L.ph.pair, state:L.state, cur:L.cur}; });
-        if (!st) break;
-        if (st.state==='feedback') { if (n<4) await shot(`${uid}${pi}-fb${n}`); await clickSel('[data-act="continue"]'); continue; }
-        const q = st.cur;
-        if (st.kind==='cmp') {
-          if (st.pair==='guiado') {
-            const m = Math.min(q.a,q.b);
-            if (n===1) await shot(`${uid}${pi}-q-start`);
-            for (let i=0;i<m;i++){ await clickSel(`.fruit[data-side="a"][data-i="${i}"]`); await clickSel(`.fruit[data-side="b"][data-i="${i}"]`); }
+  await page.evaluate(() => { const P = __trilha.P(); P.prof = true; });   // libera tudo
+  const shot = async (n) => { if (SHOTS) await page.screenshot({ path:`${OUT}/${name}-${n}.png` }); };
+  const clickSel = async s => { await page.locator(s).first().click(); await page.waitForTimeout(90); };
+  let fases = 0;
+  for (const ano of ANOS) {
+    await page.evaluate(a => { const P = __trilha.P(); P.ano = a; __trilha.home(); }, ano);
+    await shot(`a${ano}-00-home`);
+    const units = await page.evaluate(a => __trilha.MODULES.filter(m=>(m.ano||1)===a).flatMap(m=>m.units), ano);
+    for (const uid of units) {
+      if (SO && !SO.includes(uid)) continue;
+      const nph = await page.evaluate(id => __trilha.UNITS.find(u=>u.id===id).phases.length, uid);
+      for (let pi=0; pi<nph; pi++) {
+        await page.evaluate(([u,i]) => __trilha.startPhase(u,i), [uid, pi]); await page.waitForTimeout(250);
+        let s=0;
+        while (await page.locator('[data-act="nextstep"]').count()) { if (s<4) await shot(`a${ano}-${uid}${pi}-intro${s}`); await page.waitForTimeout(uid==='cmp'?2600:900); await clickSel('[data-act="nextstep"]'); s++; }
+        let n=0, wrongDone=false;
+        while (!(await page.locator('.end').count()) && n<80) {
+          n++;
+          const st = await page.evaluate(() => { const L=__trilha.L; return L && {kind:L.ph.kind, pair:L.ph.pair, state:L.state, cur:L.cur}; });
+          if (!st) break;
+          if (st.state==='feedback') { if (n<4) await shot(`a${ano}-${uid}${pi}-fb${n}`); await clickSel('[data-act="continue"]'); continue; }
+          const q = st.cur;
+          if (n===1) await shot(`a${ano}-${uid}${pi}-q`);
+          if (st.kind==='G') {
+            const errar = pi===3 && !wrongDone;
+            if (q.t==='conta') {
+              let ans = String(q.ans);
+              if (errar) { ans = ans.split('').map((c,i)=> i===ans.length-1 ? (c===','?',':String((+c+1)%10)) : c).join(''); wrongDone=true; }
+              for (const d of ans) await clickSel(`[data-k="${d}"]`);
+            } else {
+              const ok = await page.evaluate(([ans, errar]) => {
+                const els = [...document.querySelectorAll('#scene [data-v]')];
+                const el = errar ? els.find(x=>x.dataset.v!==String(ans)) : els.find(x=>x.dataset.v===String(ans));
+                if (!el) return false; el.click(); return true; }, [q.ans, errar]);
+              if (!ok) { errs.push(`${name} ${uid}${pi}: sem opção para a resposta ${q.ans}`); break; }
+              if (errar) wrongDone = true;
+            }
+          } else if (st.kind==='cmp') {
+            if (st.pair==='guiado') { const m = Math.min(q.a,q.b); for (let i=0;i<m;i++){ await clickSel(`.fruit[data-side="a"][data-i="${i}"]`); await clickSel(`.fruit[data-side="b"][data-i="${i}"]`); } }
+            let right = q.a===q.b?'eq':((q.ask==='mais')===(q.a>q.b)?'a':'b');
+            if (pi===2 && !wrongDone) { right = right==='eq'?'a':'eq'; wrongDone=true; }
+            await clickSel(`[data-who="${right}"]`);
+          } else if (st.kind==='dzMonta') {
+            for (let i=0;i<Math.floor(q.n/10);i++) await clickSel('[data-b="bar"]');
+            for (let i=0;i<q.n%10;i++) await clickSel('[data-b="cube"]');
+          } else if (st.kind==='rtUse') {
+            let v = q.t; if (!wrongDone) { v = q.t===q.S+1 ? q.t+1 : q.t-1; wrongDone=true; }
+            await clickSel(`.tk[data-v="${v}"]`);
+          } else if (st.kind==='grp') {
+            for (let i=0;i<q.items.length;i++){
+              const it = q.items[i], v = q.por==='tam' ? it.tam : it[q.por];
+              await clickSel(`#mesa .pc[data-i="${i}"]`);
+              if (pi===3 && !wrongDone){ const w = q.vals.find(x=>x!==v); await clickSel(`.bin[data-cat="${w}"]`); wrongDone=true; }
+              await clickSel(`.bin[data-cat="${v}"]`);
+            }
+          } else if (st.kind==='odd') {
+            let v = q.odd; if (!wrongDone){ v = (q.odd+1)%4; wrongDone=true; }
+            await clickSel(`.odds .pc[data-v="${v}"]`);
+          } else if (st.kind==='seq') {
+            let v = String(q.ans);
+            if (pi===2 && !wrongDone){ v = q.tipo==='num' ? String(q.opts.find(x=>x!==q.ans)) : q.opts.find(o=>o.l!==q.ans).l; wrongDone=true; }
+            await clickSel(`.opts [data-v="${v}"]`);
+          } else if (st.kind==='mm') {
+            let v = q.ask==='maior' ? Math.max(...q.nums) : Math.min(...q.nums);
+            if (pi===2 && !wrongDone) { v = q.nums.find(x=>x!==v); wrongDone=true; }
+            await clickSel(`.ncard[data-v="${v}"]`);
+          } else {
+            let ans = String(q.ans);
+            if (pi===3 && !wrongDone) { ans = String((q.ans%9)+1).slice(0,ans.length).padStart(ans.length,'1'); if(+ans===q.ans) ans=String(q.ans===1?2:1).padStart(String(q.ans).length,'1'); wrongDone=true; }
+            for (const d of ans) await clickSel(`[data-k="${d}"]`);
           }
-          if (n===1) await shot(`${uid}${pi}-q`);
-          let right = q.a===q.b?'eq':((q.ask==='mais')===(q.a>q.b)?'a':'b');
-          if (pi===2 && !wrongDone) { right = right==='eq'?'a':'eq'; wrongDone=true; }
-          await clickSel(`[data-who="${right}"]`);
-        } else if (st.kind==='dzMonta') {
-          if (n===1) await shot(`${uid}${pi}-q`);
-          for (let i=0;i<Math.floor(q.n/10);i++) await clickSel('[data-b="bar"]');
-          for (let i=0;i<q.n%10;i++) await clickSel('[data-b="cube"]');
-        } else if (st.kind==='rtUse') {
-          if (n===1) await shot(`${uid}${pi}-q`);
-          let v = q.t; if (!wrongDone) { v = q.t===q.S+1 ? q.t+1 : q.t-1; wrongDone=true; }
-          await clickSel(`.tk[data-v="${v}"]`);
-        } else if (st.kind==='grp') {
-          if (n===1) await shot(`${uid}${pi}-q`);
-          for (let i=0;i<q.items.length;i++){
-            const it = q.items[i], v = q.por==='tam' ? it.tam : it[q.por];
-            await clickSel(`#mesa .pc[data-i="${i}"]`);
-            if (pi===3 && !wrongDone){ const w = q.vals.find(x=>x!==v); await clickSel(`.bin[data-cat="${w}"]`); if (n===1) await shot(`${uid}${pi}-errou`); wrongDone=true; }
-            await clickSel(`.bin[data-cat="${v}"]`);
-          }
-        } else if (st.kind==='odd') {
-          if (n===1) await shot(`${uid}${pi}-q`);
-          let v = q.odd; if (!wrongDone){ v = (q.odd+1)%4; wrongDone=true; }
-          await clickSel(`.odds .pc[data-v="${v}"]`);
-        } else if (st.kind==='seq') {
-          if (n===1) await shot(`${uid}${pi}-q`);
-          let v = String(q.ans);
-          if (pi===2 && !wrongDone){ v = q.tipo==='num' ? String(q.opts.find(x=>x!==q.ans)) : q.opts.find(o=>o.l!==q.ans).l; wrongDone=true; }
-          await clickSel(`.opts [data-v="${v}"]`);
-        } else if (st.kind==='mm') {
-          if (n===1) await shot(`${uid}${pi}-q`);
-          let v = q.ask==='maior' ? Math.max(...q.nums) : Math.min(...q.nums);
-          if (pi===2 && !wrongDone) { v = q.nums.find(x=>x!==v); wrongDone=true; }
-          await clickSel(`.ncard[data-v="${v}"]`);
-        } else {
-          if (n===1) await shot(`${uid}${pi}-q`);
-          let ans = String(q.ans);
-          if (pi===3 && !wrongDone) { ans = String((q.ans%9)+1).slice(0,ans.length).padStart(ans.length,'1'); if(+ans===q.ans) ans=String(q.ans===1?2:1).padStart(String(q.ans).length,'1'); wrongDone=true; }
-          for (const d of ans) await clickSel(`[data-k="${d}"]`);
+          await page.waitForTimeout(120);
         }
-        await page.waitForTimeout(150);
+        if (await page.locator('.end').count()) { fases++; if (pi===nph-1) await shot(`a${ano}-${uid}${pi}-end`); }
+        else errs.push(`${name} ${uid}${pi} não terminou`);
       }
-      await shot(`${uid}${pi}-end`);
-      if (!(await page.locator('.end').count())) errs.push(`${name} ${uid}${pi} did not finish`);
-      await clickSel('[data-act="home"]');
     }
+    await page.evaluate(() => __trilha.home()); await shot(`a${ano}-99-home`);
   }
-  await shot('99-home-done');
-  const p = await page.evaluate(()=>__trilha.P());
-  console.log(name, 'done phases', Object.keys(p.done).length, 'xp', p.xp);
+  console.log(name, 'fases jogadas', fases);
   await ctx.close();
 }
 await browser.close();

@@ -267,11 +267,80 @@ button.pc:hover{transform:translateY(-3px)}
   .colar.nums .numb{min-width:52px;font-size:24px}
   .opts .pc{width:min(27vw,110px)}.opts .ncard{min-width:0;flex:1 1 28%}
 }
+/* motor genérico */
+:root{--z:1}
+@media (min-width:1300px) and (min-height:800px){:root{--z:1.6}}
+@media (orientation:portrait),(max-width:820px){:root{--z:1}}
+.gopt .dsn{max-width:none}
+.cena{width:min(80%,calc(360px*var(--z)))}
+.objrow .dsn{width:calc(110px*var(--z))}
+.gopts.cenas .gopt .dsn{width:calc(170px*var(--z))!important}
+
+.anos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.anos button{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:16px;border:2px solid rgba(255,255,255,.35)}
+.anos button.on{background:#fff;color:var(--teal2,#00707c);border-color:#fff}
+.gscene{gap:clamp(12px,2.4vh,26px);padding:6px}
+.gopts{display:flex;flex-wrap:wrap;gap:clamp(10px,2vw,28px);justify-content:center;max-width:1300px}
+.gopt{min-width:clamp(110px,11vw,200px);min-height:clamp(80px,11vh,130px);padding:12px 20px;border-radius:24px;background:#fff;border:5px solid var(--line);box-shadow:0 6px 0 var(--line);font-size:clamp(26px,3vw,48px);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.1}
+.gopt:active{transform:translateY(4px)}
+.gopt svg{max-width:clamp(80px,10vw,190px);max-height:clamp(80px,16vh,190px)}
+.gopt small{font-size:.45em;font-weight:800;color:#455a64}
+.gopts.txt .gopt{font-size:clamp(20px,2vw,32px)}
+.gopts.mini .gopt{min-width:clamp(80px,7vw,120px);min-height:70px;font-size:clamp(24px,2.4vw,38px)}
+#scene .right{outline:5px solid var(--ok);outline-offset:2px;background:var(--okbg)}
+#scene .wrong{outline:5px solid var(--warn);outline-offset:2px;background:var(--warnbg);animation:shake .35s}
+.ajuda{background:#fff8e1;border:3px dashed #ffb300;border-radius:18px;padding:8px 16px;font-size:clamp(17px,1.6vw,24px);font-weight:700;color:#5d4037;max-width:900px;text-align:center}
+.eq .box{min-width:1.6em}
+@media (orientation:portrait),(max-width:820px){.gopts{gap:10px}.gopt{min-width:0;flex:1 1 28%;min-height:72px;padding:8px;font-size:26px}.gopt svg{max-width:84px;max-height:84px}.gopts.txt .gopt{font-size:18px;flex-basis:44%}.anos button{font-size:14px;padding:5px 10px}.ajuda{font-size:15px}}
+/* desenhos do conteúdo (conteudo/desenhos.js) */
+.dsn{display:block;height:auto;max-width:100%}
+.dgrupos{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px}.dgrupos .prato{width:calc(84px*var(--z))}
+.dourado{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;justify-content:center;max-width:96%}
+.dm-g{display:flex;gap:5px;align-items:flex-end;flex-wrap:wrap;max-width:520px}
+.dm-m{width:calc(56px*var(--z))}
+.dm-c{display:grid;grid-template-columns:repeat(10,1fr);width:calc(60px*var(--z));aspect-ratio:1;border:2px solid #b28704;background:#b28704;gap:1px}
+.dm-c i,.dm-d i{background:#ffca28}
+.dm-d{display:grid;grid-template-rows:repeat(10,1fr);width:calc(7px*var(--z));height:calc(60px*var(--z));border:2px solid #b28704;background:#b28704;gap:1px}
+.dm-us{max-width:calc(50px*var(--z))}.dm-u{width:calc(7px*var(--z));aspect-ratio:1;background:#ffca28;border:2px solid #b28704}
+.ordens{border-collapse:collapse;font-weight:900}
+.ordens th{background:#0097a7;color:#fff;font-size:clamp(16px,1.6vw,24px);padding:6px 14px;border:3px solid #00707c}
+.ordens td{background:#fff;font-size:clamp(32px,4vw,60px);padding:4px 16px;border:3px solid #00707c;text-align:center;min-width:1.2em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-weight:900}
+.fr i{display:block;width:100%;min-width:.9em;height:.09em;min-height:3px;background:currentColor;margin:.08em 0}
+.digital{font-family:ui-monospace,monospace;font-size:clamp(40px,5vw,72px);font-weight:900;background:#263238;color:#69f0ae;padding:4px 18px;border-radius:14px}
+.calend{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px;width:min(96%,420px)}
+.cal-t{text-align:center;font-weight:900;font-size:20px;text-transform:capitalize;margin-bottom:6px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-weight:800}
+.cal-g span,.cal-g button{padding:5px 0;border-radius:8px;font-size:17px}.cal-g button{background:#f1f8e9}.cal-g b{color:#00838f}
+.cal-g .mk{background:#ffca28;outline:3px solid #f57f17}
+.grana{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;max-width:900px}
+.nota{width:clamp(110px,10vw,150px);aspect-ratio:2.1;border-radius:10px;background:linear-gradient(135deg,var(--nc),color-mix(in srgb,var(--nc) 60%,#fff));border:3px solid #163040;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.nota b{font-size:clamp(26px,2.6vw,38px);line-height:1}.nota small{font-size:11px;font-weight:900;letter-spacing:1px}
+.moeda{width:clamp(62px,5.6vw,84px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid #163040;background:radial-gradient(circle at 35% 30%,#fff3c4,#d4a017);color:#4e342e}
+.moeda.m10{width:clamp(54px,4.8vw,72px);background:radial-gradient(circle at 35% 30%,#fff3c4,#c9a227)}
+.moeda.m1{background:radial-gradient(circle at 35% 30%,#f5f5f5,#9e9e9e 60%,#d4a017 61%)}
+.moeda b{font-size:clamp(20px,2vw,28px);line-height:1}.moeda small{font-size:8px;font-weight:900}
+.dtab{border-collapse:collapse;background:#fff;font-size:clamp(17px,1.7vw,26px);font-weight:800}
+.dtab th{background:#e0f7fa;padding:8px 14px;border:3px solid #80deea}.dtab td{padding:8px 14px;border:3px solid #b2ebf2;text-align:center}
+.picto{display:flex;flex-direction:column;gap:6px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 18px;font-size:clamp(18px,1.8vw,26px)}
+.picto div{display:flex;gap:12px;align-items:center}.picto b{min-width:110px}.picto span{letter-spacing:4px}.picto p{margin:4px 0 0;font-size:.75em;color:#546e7a}
+.eqbig{font-size:clamp(30px,4.2vw,64px);font-weight:900;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em}
+.cena{width:min(80%,calc(360px*var(--z)))}
+.objrow{display:flex;gap:clamp(10px,2vw,30px);flex-wrap:wrap;justify-content:center;align-items:flex-end}
+
+@media (orientation:portrait),(max-width:820px){.nota{width:96px}.moeda{width:58px}.moeda.m10{width:50px}.ordens td{font-size:30px;padding:2px 8px}.ordens th{font-size:13px;padding:4px 6px}.dtab{font-size:15px}.dtab th,.dtab td{padding:5px 7px}.picto b{min-width:70px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <img class="hand" id="hand" hidden alt="">
+<script>window.TRILHA_CONTEUDO = [];</script>
+<script src="conteudo/desenhos.js"></script>
+<script src="conteudo/ano1.js"></script>
+<script src="conteudo/ano2.js"></script>
+<script src="conteudo/ano3.js"></script>
+<script src="conteudo/ano4.js"></script>
+<script src="conteudo/ano5.js"></script>
 <script>
 {
 /* =====================================================================
@@ -531,10 +600,11 @@ function unitOpen(u){                       // a unidade abre quando a anterior 
   return k===0 || unitDone(unitById(m.units[k-1]));
 }
 const isOpen = (u,i) => P.prof || (i===0 ? unitOpen(u) : isDone(u,i-1));
-const ORDER = MODULES.flatMap(m=>m.units.map(unitById));
-const totalPhases = UNITS.reduce((s,u)=>s+u.phases.length,0);
-const doneCount = () => UNITS.reduce((s,u)=>s+u.phases.filter((_,i)=>isDone(u,i)).length,0);
-function nextPhase(){ for (const u of ORDER) for (let i=0;i<u.phases.length;i++) if(!isDone(u,i) && isOpen(u,i)) return [u,i]; return null; }
+const anoMods = () => MODULES.filter(m=>(m.ano||1)===(P.ano||1));
+const ORDERf = () => anoMods().flatMap(m=>m.units.map(unitById));
+const totalPh = () => ORDERf().reduce((s,u)=>s+u.phases.length,0);
+const doneCount = () => ORDERf().reduce((s,u)=>s+u.phases.filter((_,i)=>isDone(u,i)).length,0);
+function nextPhase(){ for (const u of ORDERf()) for (let i=0;i<u.phases.length;i++) if(!isDone(u,i) && isOpen(u,i)) return [u,i]; return null; }
 
 /* =====================================================================
    6) TELA: TRILHA
@@ -546,13 +616,14 @@ function pointAt(el){ if(!el){ hideHand(); return; } const r = el.getBoundingCli
 
 function home(){
   hideHand(); L = null;
-  const nx = nextPhase(), dc = doneCount();
+  const nx = nextPhase(), dc = doneCount(), totalPhases = totalPh(), ano = P.ano||1;
   app.innerHTML = `<main class="home">
     <section class="hero">
       ${mascot('happy')}
       <div>
-        <h1>Trilha de Matemática · 1º ano</h1>
-        <p>${dc===0?'Oi! Eu sou o Tuca. Vamos aprender brincando?':dc===totalPhases?'Você terminou todas as fases do protótipo!':'Que bom te ver de novo!'}</p>
+        <nav class="anos" aria-label="Escolha o ano">${[1,2,3,4,5].map(a=>`<button data-ano="${a}" class="${a===ano?'on':''}" aria-pressed="${a===ano}">${a}º ano</button>`).join('')}</nav>
+        <h1>Trilha de Matemática · ${ano}º ano</h1>
+        <p>${dc===0?'Oi! Eu sou o Tuca. Vamos aprender brincando?':dc===totalPhases?`Você terminou todas as fases do ${ano}º ano!`:'Que bom te ver de novo!'}</p>
         <div class="stats">
           ${nx?`<button class="btn go" data-go="${nx[0].id}:${nx[1]}">Continuar: ${nx[0].phases[nx[1]].n}<span class="k">ENTER</span></button>`:''}
           <span>${dc} de ${totalPhases} fases</span>
@@ -561,7 +632,7 @@ function home(){
         </div>
       </div>
     </section>
-    ${MODULES.map(m=>`<h2 class="sec">${m.n}</h2>${m.units.map(unitById).map(u=>`<section class="unit" style="--uc:${u.color}">
+    ${anoMods().map(m=>`<h2 class="sec">${m.n}</h2>${m.units.map(unitById).map(u=>`<section class="unit" style="--uc:${u.color}">
       <div class="mod">Habilidades ${u.bncc}${!P.prof&&!unitOpen(u)?' · abre quando terminar a unidade anterior':''}</div>
       <h3><span class="dot" style="background:${u.color}"></span>${u.title}</h3>
       <div class="path">${u.phases.map((ph,i)=>{
@@ -570,8 +641,8 @@ function home(){
         return `<button class="node ${d?'done':''} ${o?'open':''} ${n?'next':''}" ${o?`data-go="${u.id}:${i}"`:'disabled'} aria-label="${ph.n}${d?' (feita)':o?'':' (bloqueada)'}">
           <span class="c">${ic}</span><span class="t">${ph.n}</span></button>`}).join('')}
       </div></section>`).join('')}`).join('')}
-    <h2 class="sec">Em breve</h2>
-    <div class="soon">${SOON.map(([m,t])=>`<div>${m}<b>${t}</b></div>`).join('')}</div>
+    ${SOON.filter(x=>(x[2]||1)===ano).length?`<h2 class="sec">Em breve</h2>
+    <div class="soon">${SOON.filter(x=>(x[2]||1)===ano).map(([m,t])=>`<div>${m}<b>${t}</b></div>`).join('')}</div>`:''}
     <div class="prof"><button class="sw" role="switch" aria-checked="${!P.mudo}" data-act="mute" aria-label="Som e voz"></button>Som e voz ${P.mudo?'desligados':'ligados'}</div>
     <div class="prof" style="margin-top:12px"><button class="sw" role="switch" aria-checked="${P.prof}" data-act="prof" aria-label="Modo professor"></button>Modo professor: liberar todas as fases</div>
     <div class="note">Protótipo · voz sintetizada do aparelho · progresso salvo só neste navegador. <button data-act="reset" style="text-decoration:underline;color:inherit;font-size:13px">Apagar progresso</button></div>
@@ -808,7 +879,7 @@ function frame(a, b, mode){
   }).join('');
   return `<div class="frame" aria-label="quadro de dez">${cells}</div>`;
 }
-function pad(){ return `<div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="del" data-k="del" aria-label="Apagar">${ICON.del}</button><button data-k="0">0</button><span></span></div>`; }
+function pad(virg){ return `<div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="del" data-k="del" aria-label="Apagar">${ICON.del}</button><button data-k="0">0</button>${virg?'<button data-k="," aria-label="vírgula">,</button>':'<span></span>'}</div>`; }
 const raceHtml = () => L.ph.corrida ? `<div class="track" id="track"><div class="flag"></div><div class="kart" id="kart" style="left:${4 + L.done/L.total*78}%">${kartSvg}</div></div>` : '';
 const box = '<span class="box" id="box"></span>';
 
@@ -816,7 +887,7 @@ const box = '<span class="box" id="box"></span>';
 function numScreen(pic, eqHtml, promptTxt, speech, guideFirst){
   $('stage').classList.remove('full'); $('panel').hidden = false;
   $('scene').innerHTML = `${raceHtml()}<div class="addscene">${pic}${eqHtml?`<div class="eq">${eqHtml}</div>`:''}</div>`;
-  $('panel').innerHTML = pad();
+  $('panel').innerHTML = pad(L.cur && L.cur.virgula);
   L.typed = { v:'' };
   let c = 0;
   const counters = [...document.querySelectorAll('[data-count]:not(.gone)')];
@@ -870,13 +941,17 @@ RENDER.cnt = (q) => {
 };
 
 function keyIn(k){
-  if (!L || L.state!=='pergunta' || !NUMERIC.includes(L.ph.kind)) return;
+  if (!L || L.state!=='pergunta') return;
+  const isG = L.ph.kind==='G';
+  if (isG ? L.cur.t!=='conta' : !NUMERIC.includes(L.ph.kind)) return;
   hideHand();
-  const q = L.cur, bx = $('box'), t = L.typed;
+  const q = L.cur, bx = $('box'), t = L.typed, alvo = String(q.ans).length;
+  if (k===',' && (!q.virgula || t.v.includes(','))) return;
   if (k==='del'){ t.v = t.v.slice(0,-1); }
-  else if (t.v.length < 2) { t.v += k; }
+  else if (t.v.length < Math.max(2, alvo)) { t.v += k; }
   SFX.tap();
   bx.textContent = t.v; bx.classList.toggle('full', !!t.v);
+  if (isG && t.v.length === alvo){ const ok = t.v===String(q.ans); bx.classList.add(ok?'ok':'bad'); return gres(ok, q, t.v); }
   if (t.v.length === String(q.ans).length){          // correção automática pelos dígitos
     const ok = +t.v === q.ans;
     bx.classList.add(ok?'ok':'bad');
@@ -1391,10 +1466,61 @@ const INTRO_SEQ = {
 Object.assign(INTROS, { grpIntro:INTRO_GRP, seqIntro:INTRO_SEQ });
 
 /* =====================================================================
+   9d) MOTOR GENÉRICO: unidades descritas por dados (2º ao 5º ano e o resto do 1º)
+       cada unidade = Conheça (passos) + 4 níveis do mesmo gerador
+       o gerador devolve uma questão:
+         { t:'conta', pic, eq:'3 + 4 = {?}', ans, p, s, ok, dica, ajuda, virgula }  → teclado numérico
+         { t:'opc',   pic, opts:[{v,h,a}], ans, p, s, ok, dica, ajuda }             → tocar numa opção (ou em [data-v] da figura)
+   ===================================================================== */
+const GENS = {};
+const LV = ['Faça igual','Varie','Sem ajuda','Desafio'];
+function U(sp){
+  const qs = sp.q || [4,5,6,6];
+  const u = { id:sp.id, ano:sp.ano, mod:sp.mod||'', bncc:sp.bncc, title:sp.title, color:sp.color||'#0097a7',
+    phases:[ { n:'Conheça', kind:'gi_'+sp.id }, ...LV.map((n,i)=>({ n, kind:'G', g:sp.id, lvl:i+1, q:qs[i], guia:i===0, corrida:i===3 })) ] };
+  UNITS.push(u); GENS[sp.id] = sp.gen;
+  INTROS['gi_'+sp.id] = { steps: sp.intro, practice:{ kind:'G', g:sp.id, lvl:1, guia:true, q:2 },
+    html: st => `<div class="addscene gscene">${typeof st.html==='function' ? st.html(st) : (st.html||'')}</div>`, depois: sp.depois };
+  return u;
+}
+function MOD(ano, n, units){ MODULES.push({ ano, n, units: units.map(u=>u.id||u) }); }
+GEN.G = (ph, last, i) => {
+  let q, t=0;
+  do { q = GENS[ph.g](ph.lvl, i, ph); q.key = q.key || String(q.p)+'|'+String(q.eq||'')+'|'+q.ans+'|'+String(q.pic||'').length; }
+  while (last && q.key===last.key && ++t<25);
+  return q;
+};
+function gres(ok, q, v){
+  const txt = ok ? (q.ok ? `<br>${q.ok}` : '') : `<br>${typeof q.dica==='function' ? q.dica(v) : (q.dica||'')}`;
+  result(ok, ok ? pick(['Mandou bem!','Isso aí!','Acertou!','Muito bem!']) : 'Quase!', txt);
+}
+RENDER.G = (q) => {
+  const ph = L.ph, first = L.done===0 && !q.retry;
+  const help = q.ajuda && (ph.lvl===1 || q.retry) ? `<div class="ajuda">${q.ajuda}</div>` : '';
+  if (q.t==='conta'){
+    numScreen(`${q.pic||''}${help}`, q.eq ? q.eq.replace('{?}', box) : '', q.p, q.s, false);
+  } else {
+    $('stage').classList.add('full'); $('panel').hidden = true;
+    const opts = q.opts ? `<div class="gopts ${q.cls||''}">${q.opts.map(o=>`<button class="gopt" data-v="${o.v}" aria-label="${o.a||String(o.v)}">${o.h ?? o.v}</button>`).join('')}</div>` : '';
+    $('scene').innerHTML = `${raceHtml()}<div class="addscene gscene">${q.pic||''}${help}${opts}</div>`;
+    setPrompt(q.p, (q.retry?'Vamos tentar esta de novo. ':'') + q.s);
+    document.querySelectorAll('#scene [data-v]').forEach(b => b.addEventListener('click', () => {
+      if (L.state!=='pergunta') return;
+      const v = b.dataset.v, ok = v===String(q.ans);
+      document.querySelectorAll('#scene [data-v]').forEach(x => { if (x.dataset.v===String(q.ans)) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      SFX.tap(); gres(ok, q, v);
+    }));
+  }
+  if (ph.guia && first && q.mao) setTimeout(()=>pointAt(document.querySelector(q.mao)), 700);
+};
+
+/* =====================================================================
    11) EVENTOS (mouse, toque e teclado)
    ===================================================================== */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-act],[data-k]'); if (!t) return;
+  const t = e.target.closest('[data-go],[data-act],[data-k],[data-ano]'); if (!t) return;
+  if (t.dataset.ano){ P.ano = +t.dataset.ano; save(); SFX.tap(); return home(); }
   if (t.dataset.go){ const [u,i] = t.dataset.go.split(':'); return startPhase(u, +i); }
   if (t.dataset.k) return keyIn(t.dataset.k);
   const a = t.dataset.act;
@@ -1412,10 +1538,11 @@ document.addEventListener('click', e => {
   if (a==='nextstep') return stepMove(1);
   if (a==='back') return stepMove(-1);
   if (a==='prof'){ P.prof = !P.prof; save(); return home(); }
-  if (a==='reset'){ P = { done:{}, xp:0, prof:P.prof }; save(); return home(); }
+  if (a==='reset'){ P = { done:{}, xp:0, prof:P.prof, ano:P.ano }; save(); return home(); }
 });
 document.addEventListener('keydown', e => {
   if (/^[0-9]$/.test(e.key)) return keyIn(e.key);
+  if (e.key===',' || e.key==='.') return keyIn(',');
   if (e.key==='Backspace') return keyIn('del');
   if (e.key==='Enter' || e.key===' ' || e.key==='ArrowRight'){
     const b = document.querySelector('[data-act="continue"],[data-act="nextstep"],.end [data-go],.hero [data-go]');
@@ -1427,7 +1554,10 @@ document.addEventListener('keydown', e => {
 addEventListener('resize', () => { if (!handEl.hidden) hideHand(); });
 
 /* ganchos de teste */
-window.__trilha = { get L(){ return L; }, UNITS, P:()=>P, startPhase, home };
+/* conteúdo das outras séries: arquivos em conteudo/*.js (carregados antes deste script) */
+const API = { U, MOD, UNITS, MODULES, SOON, rnd, pick, shuffle, NUM, ptNum, nfem, FRUIT, FRUITS, NOME, objs, frame, blocks, barSvg, reta, digits, shape, shapePath, pcSpan, CORES, FORMAS, kid, mascot, kartSvg, ICON, say, SFX };
+for (const f of (window.TRILHA_CONTEUDO||[])) { try { f(API); } catch(e){ console.error('conteudo', e); } }
+window.__trilha = { get L(){ return L; }, UNITS, MODULES, P:()=>P, startPhase, home };
 
 home();
 }
