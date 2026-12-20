@@ -264,6 +264,8 @@ const kartSvg = `<svg viewBox="0 0 110 60"><rect x="10" y="22" width="86" height
 
 const ICON = {
   close:`<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#5b7486" stroke-width="3" stroke-linecap="round"/></svg>`,
+  mute:`<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#9bb0bd"/><path d="M16 9l6 6M22 9l-6 6" stroke="#e8780c" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  replay:`<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1" stroke="#0097a7" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M3.5 3.5v5h5" stroke="#0097a7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   sound:`<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#0097a7"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" stroke="#0097a7" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
   star:`<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="currentColor"/></svg>`,
   check:`<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -437,7 +439,7 @@ const NUMERIC = ['add','sub','dez','cnt','dz','rt'];
    ===================================================================== */
 let AC = null, voice = null;
 const audio = () => { try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if (AC.state==='suspended') AC.resume(); } catch(e){} return AC; };
-function tone(seq){ const ac = audio(); if(!ac) return; let t = ac.currentTime; for (const [f,d,type='sine',v=.18] of seq){ const o=ac.createOscillator(), g=ac.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d); t+=d*.8; } }
+function tone(seq){ if (P.mudo) return; const ac = audio(); if(!ac) return; let t = ac.currentTime; for (const [f,d,type='sine',v=.18] of seq){ const o=ac.createOscillator(), g=ac.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d); t+=d*.8; } }
 const SFX = {
   tap:  () => tone([[660,.06,'triangle',.08]]),
   pair: () => tone([[520,.08,'triangle',.12],[780,.1,'triangle',.12]]),
@@ -449,7 +451,7 @@ const SFX = {
 function loadVoice(){ try { const vs = speechSynthesis.getVoices(); voice = vs.find(v=>/pt[-_]BR/i.test(v.lang) && /Francisca|Maria|Luciana|Google/i.test(v.name)) || vs.find(v=>/pt[-_]BR/i.test(v.lang)) || vs.find(v=>/^pt/i.test(v.lang)) || null; } catch(e){} }
 try { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; } catch(e){}
 let lastSaid = '';
-function say(t){ lastSaid = t; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang='pt-BR'; u.rate=.92; u.pitch=1.1; if(voice) u.voice=voice; speechSynthesis.speak(u); } catch(e){} }
+function say(t, force){ lastSaid = t; if (P.mudo && !force){ try{speechSynthesis.cancel()}catch(e){} return; } try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang='pt-BR'; u.rate=.92; u.pitch=1.1; if(voice) u.voice=voice; speechSynthesis.speak(u); } catch(e){} }
 const NUM = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove','vinte'];
 const nfem = n => n===1?'uma':n===2?'duas':NUM[n];
 
@@ -510,7 +512,8 @@ function home(){
       </div></section>`).join('')}`).join('')}
     <h2 class="sec">Em breve</h2>
     <div class="soon">${SOON.map(([m,t])=>`<div>${m}<b>${t}</b></div>`).join('')}</div>
-    <div class="prof"><button class="sw" role="switch" aria-checked="${P.prof}" data-act="prof" aria-label="Modo professor"></button>Modo professor: liberar todas as fases</div>
+    <div class="prof"><button class="sw" role="switch" aria-checked="${!P.mudo}" data-act="mute" aria-label="Som e voz"></button>Som e voz ${P.mudo?'desligados':'ligados'}</div>
+    <div class="prof" style="margin-top:12px"><button class="sw" role="switch" aria-checked="${P.prof}" data-act="prof" aria-label="Modo professor"></button>Modo professor: liberar todas as fases</div>
     <div class="note">Protótipo · voz sintetizada do aparelho · progresso salvo só neste navegador. <button data-act="reset" style="text-decoration:underline;color:inherit;font-size:13px">Apagar progresso</button></div>
   </main>`;
 }
@@ -544,7 +547,8 @@ function shell(stepTxt){
       <button class="icon" data-act="exit" aria-label="Sair da fase">${ICON.close}</button>
       <span class="phase-name">${L.u.title} · ${ph.n}</span>
       <div class="prog"><i id="prog" style="width:0%"></i></div>
-      <button class="icon" data-act="repeat" aria-label="Ouvir de novo">${ICON.sound}</button>
+      <button class="icon" data-act="repeat" aria-label="Ouvir de novo" title="Ouvir de novo">${ICON.replay}</button>
+      <button class="icon" data-act="mute" id="mutebtn" aria-pressed="${!!P.mudo}" aria-label="${P.mudo?'Ligar o som':'Desligar o som'}" title="${P.mudo?'Ligar o som':'Desligar o som'}">${P.mudo?ICON.mute:ICON.sound}</button>
     </div>
     <div class="prompt" id="prompt"></div>
     <div class="stage" id="stage"><div class="scene" id="scene"></div><div class="panel" id="panel"></div></div>
@@ -1101,7 +1105,15 @@ document.addEventListener('click', e => {
   if (t.dataset.k) return keyIn(t.dataset.k);
   const a = t.dataset.act;
   if (a==='exit' || a==='home'){ try{speechSynthesis.cancel()}catch(e){} L&&L.cleanup&&L.cleanup(); return home(); }
-  if (a==='repeat') return say(lastSaid);
+  if (a==='repeat') return say(lastSaid, true);
+  if (a==='mute'){
+    P.mudo = !P.mudo; save();
+    if (P.mudo){ try{speechSynthesis.cancel()}catch(e){} } else say(lastSaid);
+    const b = document.getElementById('mutebtn');
+    if (b){ b.innerHTML = P.mudo?ICON.mute:ICON.sound; b.setAttribute('aria-pressed', P.mudo); b.title = b.ariaLabel = P.mudo?'Ligar o som':'Desligar o som'; }
+    if (!L) home();
+    return;
+  }
   if (a==='continue'){ L.cleanup && L.cleanup(); L.cleanup=null; return nextQ(); }
   if (a==='nextstep') return stepMove(1);
   if (a==='back') return stepMove(-1);
