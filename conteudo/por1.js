@@ -227,4 +227,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const gg1p=ortografia('gg1p', 'GE, GI, GUE e GUI', 7, [["ge-lo","ge",["je","gue"]],["gi-ra-fa","gi",["ji","gui"]],["fo-gue-te","gue",["ge","güe"]],["gui-tar-ra","gui",["gi","güi"]]], "Compare GELO e FOGUETE: GE e GUE.");
   
 
+
+  /* M7 · CFP1 B14 p.65–69. */
+  const rr1p=ortografia('rr1p', 'R, RR e R no fim da sílaba', 7, [["car-ro","rr",["r","l"]],["a-ra-ra","r",["rr","l"]],["por-ta","or",["ro","o"]],["ár-vo-re","ár",["rá","á"]],["li-vro","r",["rr","l"]]], "CARRO tem RR. ARARA tem R entre vogais.");
+  
+
 });
