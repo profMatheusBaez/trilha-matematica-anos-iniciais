@@ -126,8 +126,8 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){ const CS = ['Azul','Verde','Rosa','Roxo'].slice(0, l===1?3:4), vs = CS.map(()=>rnd(1, l===1?4:6)); let mx = Math.max(...vs); if (vs.filter(v=>v===mx).length>1){ vs[vs.indexOf(mx)]++; mx++; }
       const lista = shuffle(CS.flatMap((c,i)=>Array(vs[i]).fill(c)));
       const pic = `<div class="eqbig" style="font-size:calc(24px*var(--z));line-height:1.5;max-width:900px">${lista.join(', ')}</div>`;
-      if (l<=2){ const i = rnd(0,CS.length-1); return { t:'conta', pic, p:`Quantos votos teve ${CS[i]}?`, s:`Conte na lista: quantas vezes aparece ${CS[i]}?`, eq:'{?}', ans:vs[i], ok:`${CS[i]}: ${vs[i]}.`, dica:'Risque cada voto contado para não repetir.' }; }
-      if (l===3) return { t:'opc', pic, p:'Qual cor foi a mais votada?', s:'Conte os votos. Qual cor apareceu mais vezes?', opts:CS.map(c=>O(c,c)), ans:CS[vs.indexOf(mx)], cls:'txt', ok:`${CS[vs.indexOf(mx)]} com ${mx}.`, dica:'Conte cada cor e compare.' };
+      if (l<=2){ const i = rnd(0,CS.length-1); return { t:'conta', pic, p:`Quantas vezes ${CS[i]} aparece na lista de votos?`, s:`Conte na lista: quantas vezes aparece ${CS[i]}?`, eq:'{?}', ans:vs[i], ok:`${CS[i]}: ${vs[i]}.`, dica:'Risque cada voto contado para não repetir.' }; }
+      if (l===3) return { t:'opc', pic, p:'Qual cor apareceu mais vezes na lista de votos?', s:'Conte os votos. Qual cor apareceu mais vezes?', opts:CS.map(c=>O(c,c)), ans:CS[vs.indexOf(mx)], cls:'txt', ok:`${CS[vs.indexOf(mx)]} com ${mx}.`, dica:'Conte cada cor e compare.' };
       return { t:'conta', pic, p:'Quantas crianças votaram?', s:'Quantas crianças participaram da pesquisa?', eq:'{?}', ans:lista.length, ok:`${lista.length} votos.`, dica:'Conte todos os votos, um por um.' }; } });
   const dpl4 = U({ ano, id:'dpl4', title:'Tabela de dupla entrada', bncc:'EF04MA27', color:'#00695c',
     intro:[ { p:'Meninas e meninos', s:'A tabela mostra o esporte preferido de meninas e meninos. Some a linha para saber o total de um grupo; some a coluna para o total de um esporte.', html:D.tabela(['','Futebol','Vôlei'],[['Meninas','6','9'],['Meninos','10','4']]) } ],

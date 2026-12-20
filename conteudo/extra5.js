@@ -34,7 +34,7 @@ window.TRILHA_CONTEUDO.push(api => {
       if (l<=2){ const q = l===1 ? 'milhares' : pick(['milhares','centenas']), ans = q==='milhares' ? Math.floor(n/1000) : Math.floor(n/100);
         return { t:'conta', pic:D.ordens(n,6), p:`Quantos ${q} inteiros tem ${fmt(n)}?`, s:`Quantos ${q} inteiros tem o número ${n}?`, eq:'{?}', ans, ok:`${fmt(ans)} ${q}.`, dica:`Cubra os últimos ${q==='milhares'?3:2} algarismos e leia o resto.` }; }
       const k = pick([1000,10000,100000]), ans = Math.floor(n/k)*k + (n%k ? 0 : 0);
-      return { t:'conta', p:`Mantenha até a casa ${{1000:'dos milhares',10000:'das dezenas de milhar',100000:'das centenas de milhar'}[k]} e troque o resto por zeros`, s:`Se tirarmos tudo abaixo de ${k} no número ${n}, que número fica?`, eq:`${fmt(n)} → {?}`, ans, ok:fmt(ans), dica:'Mantenha as ordens maiores e zere as menores.' }; } });
+      return { t:'conta', p:`Em ${fmt(n)}, mantenha até a casa de ${fmt(k)} e troque as ordens abaixo por zeros.`, s:`Se tirarmos tudo abaixo de ${k} no número ${n}, que número fica?`, eq:`${fmt(n)} → {?}`, ans, ok:fmt(ans), dica:'Mantenha as ordens maiores e zere as menores.' }; } });
   ADD(1, ext5, ord5, cls5);
 
   /* ---------- Módulo 2 · Números decimais ---------- */
@@ -42,7 +42,7 @@ window.TRILHA_CONTEUDO.push(api => {
     intro:[ { p:'R$ 3,75', s:'Três reais e setenta e cinco centavos. A vírgula separa os reais dos centavos. Os centavos são centésimos do real.', html:`${D.dinheiro([2,1,0.5,0.25])}<div class="eqbig">R$ 3,75</div>` } ],
     gen(l){ const a = rnd(100, 2000)/100, b = rnd(50, 1500)/100, x = pick(NOMES);
       if (l===1){ const c = rnd(1,99); return { t:'conta', virgula:true, p:'Escreva com vírgula', s:`Como se escreve ${Math.floor(a)} reais e ${c} centavos?`, eq:`${Math.floor(a)} reais e ${c} centavos = R$ {?}`, ans:(Math.floor(a)+c/100).toFixed(2).replace('.',','), ok:`R$ ${(Math.floor(a)+c/100).toFixed(2).replace('.',',')}.`, dica:'Centavos ocupam duas casas depois da vírgula.' }; }
-      if (l<=3) return { t:'conta', virgula:true, p:`${x} gastou R$ ${a.toFixed(2).replace('.',',')} e R$ ${b.toFixed(2).replace('.',',')}. Quanto ao todo?`, s:`${x} gastou ${a.toFixed(2).replace('.',',')} reais e depois ${b.toFixed(2).replace('.',',')}. Quanto gastou ao todo?`, eq:'R$ {?}', ans:(a+b).toFixed(2).replace('.',','), ok:`R$ ${(a+b).toFixed(2).replace('.',',')}.`, dica:'Arme a conta com vírgula embaixo de vírgula.' };
+      if (l<=3) return { t:'conta', virgula:true, p:`${x} gastou R$ ${a.toFixed(2).replace('.',',')} e depois R$ ${b.toFixed(2).replace('.',',')}. Quanto ao todo?`, s:`${x} gastou ${a.toFixed(2).replace('.',',')} reais e depois ${b.toFixed(2).replace('.',',')}. Quanto gastou ao todo?`, eq:'R$ {?}', ans:(a+b).toFixed(2).replace('.',','), ok:`R$ ${(a+b).toFixed(2).replace('.',',')}.`, dica:'Arme a conta com vírgula embaixo de vírgula.' };
       const p = Math.max(a,b), pago = Math.ceil(p/10)*10 + (p%10===0?10:0); return { t:'conta', virgula:true, p:`Comprou por R$ ${p.toFixed(2).replace('.',',')} e pagou com R$ ${pago}. Troco?`, s:`A compra deu ${p.toFixed(2).replace('.',',')} reais e foi paga com ${pago} reais. Qual é o troco?`, eq:'R$ {?}', ans:(pago-p).toFixed(2).replace('.',','), ok:`R$ ${(pago-p).toFixed(2).replace('.',',')}.`, dica:`Faça ${pago},00 − ${p.toFixed(2).replace('.',',')}.` }; } });
   const x105 = U({ ano, id:'x105', title:'Vezes 10 e dividido por 10 com vírgula', bncc:'EF05MA08', color:'#c62828',
     intro:[ { p:'2,5 × 10 = 25', s:'Multiplicar por dez anda a vírgula uma casa para a direita. Dividir por dez anda uma casa para a esquerda.', html:`<div class="eqbig">2,5 × 10 = 25<br>2,5 ÷ 10 = 0,25</div>` } ],
@@ -51,19 +51,19 @@ window.TRILHA_CONTEUDO.push(api => {
   const arr5 = U({ ano, id:'arr5', title:'Arredondar decimais', bncc:'EF05MA02', color:'#6d4c41',
     intro:[ { p:'3,7 está perto do 4', s:'Na reta de três a quatro, três vírgula sete fica mais perto do quatro. Arredondando para o inteiro mais próximo: quatro.', html:D.retaN(3,0.1,10,7,'pontas',v=>decS(v)) } ],
     gen(l){ const a = rnd(0,20), k = pick([1,2,3,4,6,7,8,9]), x = a + k/10 + (l>=3 ? rnd(1,9)/100 : 0), ans = Math.round(x);
-      return { t:'opc', pic: l<=2 ? D.retaN(a,0.1,10,k,'pontas',v=>decS(v)) : `<div class="eqbig">${decS(x)}</div>`, p:`Arredonde ${decS(x)} para o inteiro mais próximo`, s:`${decS(x)} fica mais perto de ${a} ou de ${a+1}?`, opts:[O(String(a),String(a)),O(String(a+1),String(a+1))], ans:String(ans), cls:'txt', ok:`${decS(x)} ≈ ${ans}.`, dica:'Olhe os décimos: 5 ou mais sobe.' }; } });
+      return { t:'opc', pic: l<=2 ? D.retaN(a,0.1,10,k,'pontas',v=>decS(v)) : `<div class="eqbig">${decS(x)}</div>`, p:`Arredonde ${decS(x)}: fica mais perto de ${a} ou de ${a+1}?`, s:`${decS(x)} fica mais perto de ${a} ou de ${a+1}?`, opts:[O(String(a),String(a)),O(String(a+1),String(a+1))], ans:String(ans), cls:'txt', ok:`${decS(x)} ≈ ${ans}.`, dica:'Olhe os décimos: 5 ou mais sobe.' }; } });
   ADD(2, din5, x105, arr5);
 
   /* ---------- Módulo 3 · Frações e porcentagem ---------- */
   const fre5 = U({ ano, id:'fre5', title:'Frações na reta', bncc:'EF05MA03, EF05MA04', color:'#ef6c00',
     intro:[ { p:'De 0 a 1 em quartos', s:'Divida o pedaço de zero a um em quatro partes iguais. A seta na terceira marca mostra três quartos.', html:D.retaN(0,1,4,3,'pontas') } ],
     gen(l){ const d = pick(l===1?[2,4]:[3,4,5,6,8,10]), n = rnd(1, l===4 ? 2*d-1 : d-1), ini = 0, tot = l===4 ? 2*d : d;
-      return { t:'conta', pic:D.retaN(ini, 1, tot, n, 'pontas', v=> v===0?'0': v%d===0 ? String(v/d) : ''), p:`De 0 a 1 há ${d} partes. Que fração está na seta?`, s:`A distância de zero a um foi dividida em ${d} partes. Que fração está na seta? Diga o número de cima.`, eq:`${D.fr('{?}', d)}`, ans:n, ok:`${n}/${d}.`, dica:`Conte quantas partes de ${d} vão do zero até a seta.` }; } });
+      return { t:'conta', pic:D.retaN(ini, 1, tot, n, 'pontas', v=> v===0?'0': v%d===0 ? String(v/d) : ''), p:`De 0 a 1 há ${d} partes. Na fração da seta, qual é o número de cima?`, s:`A distância de zero a um foi dividida em ${d} partes. Que fração está na seta? Diga o número de cima.`, eq:`${D.fr('{?}', d)}`, ans:n, ok:`${n}/${d}.`, dica:`Conte quantas partes de ${d} vão do zero até a seta.` }; } });
   const fsm5 = U({ ano, id:'fsm5', title:'Somar frações iguais embaixo', bncc:'EF05MA03', color:'#c2185b',
     intro:[ { p:'2/8 + 3/8 = 5/8', s:'Quando o número de baixo é igual, as partes têm o mesmo tamanho. Junte as de cima: dois oitavos mais três oitavos são cinco oitavos.', html:`${D.barraFr(5,8)}<div class="eqbig">${D.fr(2,8)} + ${D.fr(3,8)} = ${D.fr(5,8)}</div>` } ],
     gen(l){ const d = pick([4,5,6,8,10]), a = rnd(1,d-2), b = rnd(1,d-1-a), sub = l>=3 && Math.random()<.5;
       const [x,y] = sub ? [a+b, b] : [a, b], r = sub ? a : a+b;
-      return { t:'conta', pic: l<=2 ? D.barraFr(a+b,d) : '', p:'Quanto dá?', s:`Quanto é ${x} sobre ${d} ${sub?'menos':'mais'} ${y} sobre ${d}? Diga o número de cima.`, eq:`${D.fr(x,d)} ${sub?'−':'+'} ${D.fr(y,d)} = ${D.fr('{?}',d)}`, ans:r, ok:`${r}/${d}.`, dica:'O de baixo fica igual. Só faça a conta com os de cima.' }; } });
+      return { t:'conta', pic: l<=2 ? D.barraFr(a+b,d) : '', p:'Quanto dá? Diga o número de cima.', s:`Quanto é ${x} sobre ${d} ${sub?'menos':'mais'} ${y} sobre ${d}? Diga o número de cima.`, eq:`${D.fr(x,d)} ${sub?'−':'+'} ${D.fr(y,d)} = ${D.fr('{?}',d)}`, ans:r, ok:`${r}/${d}.`, dica:'O de baixo fica igual. Só faça a conta com os de cima.' }; } });
   ADD(3, fre5, fsm5);
 
   /* ---------- Módulo 4 · Operações ---------- */

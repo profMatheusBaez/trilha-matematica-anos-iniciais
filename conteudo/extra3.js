@@ -42,7 +42,7 @@ window.TRILHA_CONTEUDO.push(api => {
   const arr3 = U({ ano, id:'arr3', title:'Arredondar na reta', bncc:'EF03MA04, EF03MA05', color:'#6d4c41',
     intro:[ { p:'47 está mais perto do 50', s:'Na reta de quarenta a cinquenta, o quarenta e sete fica mais perto do cinquenta. Arredondando, quarenta e sete vira cinquenta.', html:D.retaN(40,1,10,7,'todos') } ],
     gen(l){ const p = l<=2 ? 10 : 100, a = rnd(1, l<=2?9:9)*p, k = pick([1,2,3,4,6,7,8,9]), n = a + k*p/10, ans = k>=5 ? a+p : a;
-      return { t:'opc', pic: l<=3 ? D.retaN(a, p/10, 10, k, 'pontas') : '', p:`Arredonde ${fmt(n)} para a ${p===10?'dezena':'centena'} mais próxima`, s:`${n} fica mais perto de ${a} ou de ${a+p}?`, opts:[O(String(a),fmt(a)),O(String(a+p),fmt(a+p))], ans:String(ans), cls:'txt', ok:`${fmt(n)} está mais perto de ${fmt(ans)}.`, dica:'Veja de qual ponta da reta o número está mais perto.' }; } });
+      return { t:'opc', pic: l<=3 ? D.retaN(a, p/10, 10, k, 'pontas') : '', p:`Arredonde ${fmt(n)}: fica mais perto de ${fmt(a)} ou de ${fmt(a+p)}?`, s:`${n} fica mais perto de ${a} ou de ${a+p}?`, opts:[O(String(a),fmt(a)),O(String(a+p),fmt(a+p))], ans:String(ans), cls:'txt', ok:`${fmt(n)} está mais perto de ${fmt(ans)}.`, dica:'Veja de qual ponta da reta o número está mais perto.' }; } });
   ADD(2, cps3, arr3);
 
   /* ---------- Módulo 3 · Adição e subtração ---------- */
@@ -50,7 +50,7 @@ window.TRILHA_CONTEUDO.push(api => {
     intro:[ { p:'198 + 305 é perto de 500', s:'Para estimar, arredonde: cento e noventa e oito é quase duzentos, trezentos e cinco é quase trezentos. Duzentos mais trezentos é quinhentos.', html:`<div class="eqbig">198 + 305 ≈ 200 + 300 = 500</div>` } ],
     gen(l){ const p = l<=2?10:100, a = rnd(2,8)*p + rnd(-2,2)*(p/10), b = rnd(1,5)*p + rnd(-2,2)*(p/10), sub = l>=3 && Math.random()<.5;
       const x = sub ? Math.max(a,b)+p : a, y = sub ? Math.min(a,b) : b, r = sub ? x-y : x+y, est = Math.round(r/p)*p;
-      return { t:'opc', p:'Qual é a melhor estimativa?', s:`${x} ${sub?'menos':'mais'} ${y} dá mais ou menos quanto?`, eq:'', pic:`<div class="eqbig">${fmt(x)} ${sub?'−':'+'} ${fmt(y)} ≈ ?</div>`, opts:OP(est, [est+p, est-p, est+2*p], p), ans:String(est), cls:'txt', ok:`${fmt(x)} ${sub?'−':'+'} ${fmt(y)} = ${fmt(r)}, perto de ${fmt(est)}.`, dica:'Arredonde cada número e faça a conta de cabeça.' }; } });
+      return { t:'opc', p:'A conta dá mais ou menos quanto?', s:`${x} ${sub?'menos':'mais'} ${y} dá mais ou menos quanto?`, eq:'', pic:`<div class="eqbig">${fmt(x)} ${sub?'−':'+'} ${fmt(y)} ≈ ?</div>`, opts:OP(est, [est+p, est-p, est+2*p], p), ans:String(est), cls:'txt', ok:`${fmt(x)} ${sub?'−':'+'} ${fmt(y)} = ${fmt(r)}, perto de ${fmt(est)}.`, dica:'Arredonde cada número e faça a conta de cabeça.' }; } });
   ADD(3, est3);
 
   /* ---------- Módulo 4 · Multiplicação ---------- */

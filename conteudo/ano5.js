@@ -137,7 +137,7 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){
       const x = rnd(1,6), y = rnd(1,6), rots = ['A','B','C'];
       if (l<=2){ const ans = `(${x}, ${y})`, ops = [...new Set([ans, `(${y}, ${x})`, `(${x+1}, ${y})`, `(${x}, ${Math.max(0,y-1)})`])].slice(0,3);
-        return { t:'opc', pic:D.plano(7,[{x,y,cor:'#e53935'}]), p:'Coordenadas do ponto vermelho? (primeiro o eixo de baixo)', s:'Quais são as coordenadas do ponto vermelho? Primeiro o eixo de baixo, depois o do lado.', opts:shuffle(ops).map(o=>O(o,o)), ans, cls:'txt', ok:ans, dica:'Primeiro o número de baixo (horizontal), depois o do lado (vertical).' }; }
+        return { t:'opc', pic:D.plano(7,[{x,y,cor:'#e53935'}]), p:'Coordenadas do ponto vermelho? Primeiro o eixo de baixo, depois o do lado.', s:'Quais são as coordenadas do ponto vermelho? Primeiro o eixo de baixo, depois o do lado.', opts:shuffle(ops).map(o=>O(o,o)), ans, cls:'txt', ok:ans, dica:'Primeiro o número de baixo (horizontal), depois o do lado (vertical).' }; }
       if (l===3){ const pts = []; while (pts.length<3){ const p = { x:rnd(0,6), y:rnd(0,6) }; if (!pts.some(q=>q.x===p.x&&q.y===p.y)) pts.push(p); } pts.forEach((p,i)=>{ p.rot = rots[i]; p.cor = ['#e53935','#1e88e5','#43a047'][i]; });
         const i = rnd(0,2); return { t:'opc', pic:D.plano(7,pts), p:`Qual ponto está em (${pts[i].x}, ${pts[i].y})?`, s:`Qual ponto está na posição ${pts[i].x}, ${pts[i].y}?`, opts:rots.map(r=>O(r,r)), ans:rots[i], cls:'mini', ok:`${rots[i]}.`, dica:'Ande no eixo de baixo e depois suba.' }; }
       const dx = rnd(1,3), dy = rnd(1,3), x0 = rnd(0,3), y0 = rnd(0,3);
@@ -210,7 +210,7 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){
       const DIAS = ['seg','ter','qua','qui','sex'], vs = DIAS.map(()=>10*rnd(2,9)), pic = D.barras(DIAS.map((d,i)=>[d,vs[i]]),{passo:10});
       if (l===1){ const i = rnd(0,4); return { t:'conta', pic, p:`Litros na ${DIAS[i]}?`, s:`Quantos litros foram gastos na ${DIAS[i]}?`, eq:'{?}', ans:vs[i], ok:`${vs[i]}.`, dica:'Escala de 10 em 10.' }; }
-      if (l===2){ const [a,b] = umDe([0,1,2,3,4],2), [x,y] = vs[a]>=vs[b]?[a,b]:[b,a]; return { t:'conta', pic, p:`Diferença entre ${DIAS[x]} e ${DIAS[y]}?`, s:`Quantos litros a mais na ${DIAS[x]} do que na ${DIAS[y]}?`, eq:`${vs[x]} − ${vs[y]} = {?}`, ans:vs[x]-vs[y], ok:`${vs[x]-vs[y]}.`, dica:'Subtraia.' }; }
+      if (l===2){ const [a,b] = umDe([0,1,2,3,4],2), [x,y] = vs[a]>=vs[b]?[a,b]:[b,a]; return { t:'conta', pic, p:`Quantos litros a mais na ${DIAS[x]} do que na ${DIAS[y]}?`, s:`Quantos litros a mais na ${DIAS[x]} do que na ${DIAS[y]}?`, eq:`${vs[x]} − ${vs[y]} = {?}`, ans:vs[x]-vs[y], ok:`${vs[x]-vs[y]}.`, dica:'Subtraia.' }; }
       const tot = vs.reduce((a,b)=>a+b,0);
       if (l===3) return { t:'conta', pic, p:'Total da semana?', s:'Quantos litros a escola gastou na semana?', eq:`${vs.join(' + ')} = {?}`, ans:tot, ok:`${tot}.`, dica:'Some todos os dias.' };
       const vs2 = vs.map(v=>v - v%5), t2 = vs2.reduce((a,b)=>a+b,0), media = t2/5;

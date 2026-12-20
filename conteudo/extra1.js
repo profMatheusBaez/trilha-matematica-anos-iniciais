@@ -46,7 +46,7 @@ window.TRILHA_CONTEUDO.push(api => {
   const dif1 = U({ ano, id:'dif1', title:'Quantos a mais?', bncc:'EF01MA03', color:'#3949ab',
     intro:[ { p:'Bia tem 5, Léo tem 3', s:'Bia tem cinco bolinhas e Léo tem três. Ligue uma com uma: sobram duas da Bia. Bia tem duas a mais.', html:`<div class="linhas2"><b>Bia</b>${fileira(5,'#e53935')}<b>Léo</b>${fileira(3,'#1e88e5')}</div>` } ],
     gen(l){ const max = [5,8,10,15][l-1], a = rnd(3,max), b = rnd(1,a-1), [x,y] = pick([['Bia','Léo'],['Ana','Davi'],['Lia','Caio']]);
-      return { t:'conta', pic:`<div class="linhas2"><b>${x}</b>${fileira(a,'#e53935')}<b>${y}</b>${fileira(b,'#1e88e5')}</div>`, p:`Quantas bolinhas ${x} tem a mais que ${y}?`, s:`${x} tem ${a}. ${y} tem ${b}. Quantas bolinhas ${x} tem a mais que ${y}?`, eq:'{?}', ans:a-b, ok:`${a} − ${b} = ${a-b}.`, dica:'Compare uma com uma. Conte as que sobram.' }; } });
+      return { t:'conta', pic:`<div class="linhas2"><b>${x}</b>${fileira(a,'#e53935')}<b>${y}</b>${fileira(b,'#1e88e5')}</div>`, p:`${x} tem ${a} bolinhas; ${y}, ${b}. Quantas ${x} tem a mais?`, s:`${x} tem ${a}. ${y} tem ${b}. Quantas bolinhas ${x} tem a mais que ${y}?`, eq:'{?}', ans:a-b, ok:`${a} − ${b} = ${a-b}.`, dica:'Compare uma com uma. Conte as que sobram.' }; } });
   const est1 = U({ ano, id:'est1', title:'Mais ou menos que 10?', bncc:'EF01MA03', color:'#6d4c41',
     intro:[ { p:'Olhe sem contar uma a uma', s:'Uma fileira inteira tem dez. Se passa da fileira, tem mais de dez. Se não completa, tem menos de dez.', html:`${D.bolinhas(10,'#43a047')}${D.bolinhas(14,'#fb8c00')}` } ],
     gen(l){ let n; do n = [pick([3,4,5,16,17,18]), pick([5,6,7,13,14,15]), rnd(6,14), rnd(8,12)][l-1]; while (n===10);
