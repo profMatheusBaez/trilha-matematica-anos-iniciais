@@ -223,6 +223,50 @@ button.ncard:active{transform:translateY(4px)}
 .confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* módulo 5: separar em grupos e sequências */
+.sortscene{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,34px);width:100%;height:100%}
+.mesa{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(8px,1.6vw,22px);padding:16px 22px;border-radius:26px;background:#f6efe4;border:4px solid #e6d6bd;min-height:clamp(90px,15vh,170px);max-width:min(96%,1100px)}
+.pc{width:clamp(64px,8vw,130px);aspect-ratio:1;display:grid;place-items:center;border-radius:20px;transition:transform .15s}
+.pc svg{width:100%;height:100%;display:block}
+.pc.pequeno svg{width:56%;height:56%}
+button.pc:hover{transform:translateY(-3px)}
+.pc.sel{background:#fff7d6;outline:5px solid #ffb300;outline-offset:2px;animation:pulse .9s infinite}
+.pc.usado{visibility:hidden}
+.pc.right{background:var(--okbg);outline:5px solid var(--ok)}
+.pc.wrong{background:var(--warnbg);outline:5px solid var(--warn);animation:shake .35s}
+.bins{display:flex;gap:clamp(10px,2vw,30px);justify-content:center;width:min(100%,1200px)}
+.bin{flex:1 1 0;max-width:380px;min-height:clamp(150px,24vh,270px);border-radius:26px;border:5px dashed var(--bc,#90a4ae);background:color-mix(in srgb,var(--bc,#90a4ae) 12%,#fff);display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px}
+.bin .rot{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(18px,1.8vw,28px);color:#163040}
+.bin .rot svg{width:clamp(32px,3vw,48px);height:auto}
+.tamico{width:clamp(36px,3.2vw,52px);aspect-ratio:1;display:grid;place-items:center}.bin .rot .tamico svg{width:100%}.bin .rot .tamico.pequeno svg{width:52%}
+.bin-in{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.bin-in .pc{width:clamp(44px,4.6vw,76px);animation:pop .35s}
+.bin.bad{animation:shake .35s;border-color:var(--warn)}
+.bin.ok{border-style:solid}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.odds{display:flex;gap:clamp(12px,3vw,46px);justify-content:center;flex-wrap:wrap}
+.odds .pc{width:clamp(110px,12vw,200px);background:#fff;border:5px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.colar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(4px,.8vw,12px);padding:18px 24px;border-radius:999px;background:#fff;border:4px solid var(--line);position:relative;max-width:96%}
+.colar::before{content:'';position:absolute;left:26px;right:26px;top:50%;height:4px;background:#b0bec5;z-index:0}
+.colar .pc{width:clamp(50px,6.4vw,104px);z-index:1}
+.colar .grupo{display:flex;gap:inherit;padding:6px;border-radius:22px;outline:4px dashed transparent;z-index:1;transition:outline-color .3s}
+.colar .grupo.hl{outline-color:#ffb300;background:#fff7d6}
+.colar .falta{width:clamp(50px,6.4vw,104px);aspect-ratio:1;border-radius:50%;border:5px dashed var(--teal);background:#e0f7fa;display:grid;place-items:center;font-size:clamp(30px,3.4vw,54px);font-weight:900;color:var(--teal);z-index:1}
+.colar .falta .pc{width:100%}
+.colar.nums .numb{min-width:clamp(56px,6vw,96px);aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid #90caf9;display:grid;place-items:center;font-size:clamp(26px,3vw,46px);font-weight:900;z-index:1}
+.opts{display:flex;gap:clamp(12px,2.6vw,40px);justify-content:center}
+.opts .pc{width:clamp(96px,10vw,170px);background:#fff;border:5px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.opts .pc svg{width:78%;height:78%}
+.opts .ncard{min-width:clamp(110px,12vw,190px)}
+.passo{font-size:clamp(18px,1.8vw,26px);font-weight:800;color:#455a64;background:#fff;border-radius:999px;padding:6px 18px;border:3px solid var(--line)}
+@media (orientation:portrait),(max-width:820px){
+  .bins{flex-wrap:wrap}.bin{flex:1 1 28%;min-height:120px;padding:8px 4px}.bin .rot{font-size:15px;gap:4px;flex-direction:column}
+  .mesa{padding:10px;gap:6px}.pc{width:60px}.bin-in .pc{width:36px}
+  .odds{display:grid;grid-template-columns:1fr 1fr;gap:14px}.odds .pc{width:min(38vw,150px)}
+  .colar{border-radius:28px;padding:12px}.colar::before{display:none}.colar .pc,.colar .falta{width:44px}.colar .grupo{padding:3px}
+  .colar.nums .numb{min-width:52px;font-size:24px}
+  .opts .pc{width:min(27vw,110px)}.opts .ncard{min-width:0;flex:1 1 28%}
+}
 </style>
 </head>
 <body>
@@ -320,6 +364,22 @@ const UNITS = [
       { n:'Sem ajuda',  kind:'mm', min:10, max:99, qtd:2, truque:true, ask:['maior','menor'], q:6 },
       { n:'Desafio',    kind:'mm', min:10, max:99, qtd:3, truque:true, ask:['maior','menor'], q:6, corrida:true }
     ]},
+  { id:'grp', mod:'Módulo 5 · Padrões e grupos', bncc:'EF01MA09', title:'Separar em grupos', color:'#c2185b',
+    phases:[
+      { n:'Conheça',    kind:'grpIntro' },
+      { n:'Faça igual', kind:'grp', por:['cor'],   cats:2, itens:4, guia:true, q:3 },
+      { n:'Varie',      kind:'grp', por:['forma'], cats:3, itens:6, distrai:true, q:3 },
+      { n:'Sem ajuda',  kind:'grp', por:['cor','forma','tam'], cats:3, itens:7, distrai:true, q:4 },
+      { n:'Desafio',    kind:'odd', q:6, corrida:true }
+    ]},
+  { id:'seq', mod:'Módulo 5 · Padrões e grupos', bncc:'EF01MA10', title:'Sequências', color:'#5d4037',
+    phases:[
+      { n:'Conheça',    kind:'seqIntro' },
+      { n:'Faça igual', kind:'seq', tipo:['AB'], falta:'fim', guia:true, q:4 },
+      { n:'Varie',      kind:'seq', tipo:['ABC','AAB'], falta:'fim', formas:true, q:5 },
+      { n:'Sem ajuda',  kind:'seq', tipo:['AB','ABC','AAB','ABB'], falta:'meio', formas:true, q:5 },
+      { n:'Desafio',    kind:'seq', tipo:['num'], passos:[1,2,5,10], q:6, corrida:true }
+    ]},
   { id:'som', mod:'Módulo 4 · Juntar e tirar', bncc:'EF01MA06, EF01MA08', title:'Juntar (+)', color:'#7c4dff',
     phases:[
       { n:'Conheça',    kind:'addIntro' },
@@ -350,10 +410,10 @@ const MODULES = [
   { n:'Módulo 1 · Números ao nosso redor', units:['cnt'] },
   { n:'Módulo 2 · Contar e comparar',      units:['cmp'] },
   { n:'Módulo 3 · Números até 100',        units:['dz','rt','mm'] },
-  { n:'Módulo 4 · Juntar e tirar',         units:['som','sub','dez'] }
+  { n:'Módulo 4 · Juntar e tirar',         units:['som','sub','dez'] },
+  { n:'Módulo 5 · Padrões e grupos',       units:['grp','seq'] }
 ];
 const SOON = [
-  ['Módulo 5','Padrões e grupos'],
   ['Módulo 6','Onde está?'],['Módulo 7','Formas ao redor'],['Módulo 8','Medir e o tempo'],['Módulo 9','Dinheiro, chance e gráficos']
 ];
 
@@ -1098,6 +1158,237 @@ const INTRO_MM = {
   html: st => `<div class="addscene"><div class="ncards">${st.nums.map(n=>`<span class="ncard ${n===Math.max(...st.nums)?'right':''}"><b>${n>=10?digits(n):n}</b>${st.dots?`<span class="dots">${'<i></i>'.repeat(n)}</span>`:''}</span>`).join('')}</div>${st.reta?reta(0,{labels:'todos', marks:st.nums}):''}</div>`
 };
 Object.assign(INTROS, { dzIntro:INTRO_DZ, rtIntro:INTRO_RT, mmIntro:INTRO_MM });
+
+/* =====================================================================
+   9c) MÓDULO 5 · PADRÕES E GRUPOS: separar por cor, forma e tamanho; sequências
+   ===================================================================== */
+const CORES = { vermelho:{hex:'#e53935', f:'vermelha', p:'vermelhas'}, azul:{hex:'#1e88e5', f:'azul', p:'azuis'},
+                amarelo:{hex:'#fbc02d', f:'amarela', p:'amarelas'}, verde:{hex:'#43a047', f:'verde', p:'verdes'} };
+const FORMAS = { circulo:{s:'círculo', p:'círculos', um:'um', de:'dos'}, quadrado:{s:'quadrado', p:'quadrados', um:'um', de:'dos'},
+                 triangulo:{s:'triângulo', p:'triângulos', um:'um', de:'dos'}, estrela:{s:'estrela', p:'estrelas', um:'uma', de:'das'} };
+const TAMS = { grande:{f:'grande', p:'grandes'}, pequeno:{f:'pequena', p:'pequenas'} };
+const ATTR = { cor:Object.keys(CORES), forma:Object.keys(FORMAS), tam:Object.keys(TAMS) };
+const POR = { cor:'pela cor', forma:'pela forma', tam:'pelo tamanho' };
+function shapePath(forma){
+  return forma==='circulo' ? '<circle cx="50" cy="50" r="41"/>'
+       : forma==='quadrado' ? '<rect x="11" y="11" width="78" height="78" rx="9"/>'
+       : forma==='triangulo' ? '<path d="M50 9L92 87H8z"/>'
+       : '<path d="M50 6l12.5 27.5 30 3.3-22.4 20.3 6.4 29.6L50 71.5 23.5 86.7l6.4-29.6L7.5 36.8l30-3.3z"/>';
+}
+const shape = (it, line) => `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${line?'#fff':CORES[it.cor].hex}" stroke="${line?'#163040':'rgba(0,0,0,.28)'}" stroke-width="${line?6:5}" stroke-linejoin="round">${shapePath(it.forma)}</g>${line?'':'<ellipse cx="36" cy="34" rx="10" ry="6" fill="#fff" opacity=".35"/>'}</svg>`;
+const pcName = it => `${FORMAS[it.forma].s} ${it.forma==='estrela'?CORES[it.cor].f:CORES[it.cor].f.replace(/a$/,'o')} ${it.tam==='grande'?'grande':it.forma==='estrela'?'pequena':'pequeno'}`;
+const pcBtn = (it, attrs='') => `<button class="pc ${it.tam}" ${attrs} aria-label="${pcName(it)}">${shape(it)}</button>`;
+const pcSpan = it => `<span class="pc ${it.tam}">${shape(it)}</span>`;
+/* como cada caixa se chama e como ela aparece */
+const binName = (por, v) => por==='cor' ? `caixa ${CORES[v].f}` : por==='forma' ? `caixa ${FORMAS[v].de} ${FORMAS[v].p}` : `caixa das ${TAMS[v].p}`;
+const binColor = (por, v) => por==='cor' ? CORES[v].hex : por==='forma' ? '#5c6bc0' : '#8d6e63';
+const binRot = (por, v) => por==='cor' ? `<span>${CORES[v].p}</span>`
+  : por==='forma' ? `${shape({forma:v}, true)}<span>${FORMAS[v].p}</span>`
+  : `<span class="tamico ${v}">${shape({forma:'circulo'}, true)}</span><span>${TAMS[v].p}</span>`;
+const valOf = (it, por) => por==='tam' ? it.tam : it[por];
+const isWord = (por, v) => por==='cor' ? CORES[v].f : por==='forma' ? `${FORMAS[v].um} ${FORMAS[v].s}` : TAMS[v].f;
+
+Object.assign(GEN, {
+  grp(ph, last){
+    let q, t=0;
+    do {
+      const por = pick(ph.por), vals = shuffle(ATTR[por].slice()).slice(0, Math.min(ph.cats, ATTR[por].length));
+      const cats = shuffle([...vals, ...Array.from({length:ph.itens-vals.length}, ()=>pick(vals))]);
+      const items = cats.map(v => {
+        const it = ph.distrai ? { cor:pick(ATTR.cor), forma:pick(ATTR.forma), tam:pick(ATTR.tam) } : { cor:'azul', forma:'circulo', tam:'grande' };
+        if (por==='tam') it.tam = v; else it[por] = v;
+        return it;
+      });
+      if (!ph.distrai && por==='cor') items.forEach((it,i)=>it.forma = ph.formas ? ATTR.forma[i%2] : 'circulo');
+      q = { por, vals, items, key: por+items.map(i=>i.cor[0]+i.forma[0]+i.tam[0]).join('') };
+    } while (last && q.key===last.key && ++t<20);
+    return q;
+  },
+  odd(ph, last){               // 3 iguais num jeito, 1 diferente; o resto é variado para ter uma só resposta
+    let q, t=0;
+    do {
+      const por = pick(['cor','forma','tam']);
+      const [comum, dif] = shuffle(ATTR[por].slice());
+      const cores = shuffle(ATTR.cor.slice()), formas = shuffle(ATTR.forma.slice()), tams = shuffle(['grande','grande','pequeno','pequeno']);
+      const items = [0,1,2,3].map(i => ({ cor:cores[i], forma:formas[i], tam:tams[i] }));
+      const odd = rnd(0,3);
+      items.forEach((it,i) => { const v = i===odd ? dif : comum; if (por==='tam') it.tam = v; else it[por] = v; });
+      q = { por, comum, dif, items, odd, ans:odd, key: por+odd+items.map(i=>i.cor[0]+i.forma[0]).join('') };
+    } while (last && q.key===last.key && ++t<20);
+    return q;
+  },
+  seq(ph, last){
+    let q, t=0;
+    do {
+      const tipo = pick(ph.tipo);
+      if (tipo==='num'){
+        const p = pick(ph.passos);
+        const a = p===1 ? rnd(1,15) : p===2 ? rnd(0,10) : p===5 ? 5*rnd(0,8) : 10*rnd(0,5);
+        const nums = [0,1,2,3].map(i=>a+i*p), ans = a+4*p;
+        const opts = shuffle([ans, ans+p, ans+(p===1?2:1)]);
+        q = { tipo, p, nums, ans, opts, key:'n'+a+'-'+p };
+      } else {
+        const sym = tipo.split('');                                           // AB, ABC, AAB, ABB
+        const letras = [...new Set(sym)];
+        const cores = shuffle(ATTR.cor.slice()), formas = shuffle(ATTR.forma.slice());
+        const S = {}; letras.forEach((l,i)=>S[l] = { cor:cores[i], forma: ph.formas ? formas[i] : 'circulo', tam:'grande' });
+        const extra = { cor:cores[letras.length], forma: ph.formas ? formas[letras.length] : 'circulo', tam:'grande' };
+        const total = sym.length===2 ? 8 : sym.length*3;
+        const seq = Array.from({length:total}, (_,i)=>sym[i%sym.length]);
+        const falta = ph.falta==='fim' ? total-1 : rnd(sym.length, total-2);
+        const opts = shuffle([...letras.map(l=>S[l]), extra].slice(0,3).map((it,i)=>({ it, l: letras[i] || 'X' })));
+        q = { tipo, S, seq, falta, opts, ans: seq[falta], key: tipo+falta+letras.map(l=>S[l].cor).join('') };
+      }
+    } while (last && q.key===last.key && ++t<20);
+    return q;
+  }
+});
+
+/* separar em grupos: toque numa peça, depois na caixa */
+RENDER.grp = (q) => {
+  const ph = L.ph, guia = ph.guia && !q.retry;
+  $('stage').classList.add('full'); $('panel').hidden = true;
+  $('scene').innerHTML = `<div class="sortscene">
+    <div class="mesa" id="mesa">${q.items.map((it,i)=>pcBtn(it, `data-i="${i}"`)).join('')}</div>
+    <div class="bins">${q.vals.map(v=>`<button class="bin" data-cat="${v}" style="--bc:${binColor(q.por,v)}" aria-label="${binName(q.por,v)}">
+      <span class="rot">${binRot(q.por,v)}</span><span class="bin-in"></span></button>`).join('')}</div></div>`;
+  const quantas = q.vals.length===2 ? 'duas' : 'três';
+  setPrompt(`Separe ${POR[q.por]}`, `${q.retry?'Vamos tentar esta de novo. ':''}Separe as peças ${POR[q.por]}. Toque numa peça e depois na caixa certa. São ${quantas} caixas.`);
+  const S = { sel:null, erros:0, feitos:0 };
+  const pcs = [...document.querySelectorAll('#mesa .pc')];
+  const bin = v => document.querySelector(`.bin[data-cat="${v}"]`);
+  const guide = () => {
+    if (!guia) return;
+    if (S.sel===null){ const nx = pcs.find(p=>!p.classList.contains('usado')); nx ? pointAt(nx) : hideHand(); }
+    else pointAt(bin(valOf(q.items[S.sel], q.por)));
+  };
+  pcs.forEach(p => p.addEventListener('click', () => {
+    if (L.state!=='pergunta' || p.classList.contains('usado')) return;
+    pcs.forEach(o=>o.classList.remove('sel'));
+    S.sel = +p.dataset.i; p.classList.add('sel'); SFX.tap(); guide();
+  }));
+  document.querySelectorAll('.bin').forEach(b => b.addEventListener('click', () => {
+    if (L.state!=='pergunta') return;
+    if (S.sel===null){ say('Primeiro toque numa peça.'); return; }
+    const it = q.items[S.sel], v = valOf(it, q.por);
+    if (b.dataset.cat !== v){
+      if (!guia) S.erros++;
+      b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); SFX.bad();
+      say(`Essa peça é ${isWord(q.por, v)}. Ela vai na ${binName(q.por, v)}.`);
+      return guide();
+    }
+    b.querySelector('.bin-in').insertAdjacentHTML('beforeend', pcSpan(it));
+    pcs[S.sel].classList.remove('sel'); pcs[S.sel].classList.add('usado'); S.sel = null; S.feitos++; SFX.pair();
+    if (S.feitos === q.items.length){
+      document.querySelectorAll('.bin').forEach(x=>x.classList.add('ok'));
+      if (S.erros) result(false, 'Quase!', `<br>Algumas peças foram para a caixa errada. Esta vai voltar depois.`);
+      else result(true, pick(['Mandou bem!','Tudo arrumado!','Isso aí!']), `<br>Você separou as peças ${POR[q.por]}.`);
+    }
+    guide();
+  }));
+  setTimeout(guide, 500);
+};
+
+/* qual não combina? */
+RENDER.odd = (q) => {
+  $('stage').classList.add('full'); $('panel').hidden = true;
+  $('scene').innerHTML = `${raceHtml()}<div class="sortscene"><div class="odds">${q.items.map((it,i)=>pcBtn(it, `data-v="${i}"`)).join('')}</div></div>`;
+  setPrompt('Qual <em>não combina</em>?', `${q.retry?'Vamos tentar esta de novo. ':''}Três peças combinam num jeito. Qual peça não combina com as outras?`);
+  const outras = q.por==='cor' ? `As outras são ${CORES[q.comum].p}. Esta é ${CORES[q.dif].f}.`
+               : q.por==='forma' ? `As outras são ${FORMAS[q.comum].p}. Esta é ${FORMAS[q.dif].um} ${FORMAS[q.dif].s}.`
+               : `As outras são ${TAMS[q.comum].p}. Esta é ${TAMS[q.dif].f}.`;
+  document.querySelectorAll('.odds .pc').forEach(c => c.addEventListener('click', () => {
+    if (L.state!=='pergunta') return;
+    const v = +c.dataset.v;
+    document.querySelector(`.odds .pc[data-v="${q.odd}"]`).classList.add('right');
+    if (v===q.odd) result(true, pick(['Mandou bem!','Achou!']), `<br>${outras}`);
+    else { c.classList.add('wrong'); result(false, 'Quase!', `<br>A diferente é a outra, marcada de verde. ${outras}`); }
+  }));
+};
+
+/* sequências: o que vem no lugar do ? */
+function colar(q, opts={}){
+  if (q.tipo==='num') return `<div class="colar nums">${q.nums.map(n=>`<span class="numb">${n}</span>`).join('')}<span class="falta" id="falta">${opts.show?q.ans:'?'}</span></div>`;
+  const n = q.tipo.length, out = [];
+  for (let i=0;i<q.seq.length;i+=n){
+    const parte = q.seq.slice(i, i+n).map((l,k)=> i+k===q.falta ? `<span class="falta" id="falta">${opts.show?pcSpan(q.S[l]):'?'}</span>` : pcSpan(q.S[l])).join('');
+    out.push(`<span class="grupo ${opts.hl?'hl':''}">${parte}</span>`);
+  }
+  return `<div class="colar">${out.join('')}</div>`;
+}
+const seqWord = it => CORES[it.cor].f + (it.forma!=='circulo' ? ' ' + FORMAS[it.forma].s : '');
+RENDER.seq = (q) => {
+  const ph = L.ph;
+  $('stage').classList.add('full'); $('panel').hidden = true;
+  const num = q.tipo==='num';
+  const opts = num ? q.opts.map(v=>`<button class="ncard" data-v="${v}"><b>${v}</b></button>`).join('')
+                   : q.opts.map(o=>`<button class="pc grande" data-v="${o.l}" aria-label="${seqWord(o.it)}">${shape(o.it)}</button>`).join('');
+  $('scene').innerHTML = `${raceHtml()}<div class="sortscene">${colar(q, {hl: q.retry && !num})}${num&&q.retry?`<span class="passo">de ${q.p} em ${q.p}</span>`:''}<div class="opts">${opts}</div></div>`;
+  setPrompt(num ? 'Que número vem depois?' : 'O que vai no lugar do <em>?</em>',
+    `${q.retry?'Vamos tentar esta de novo. ':''}` + (num ? `${q.nums.map(ptNum).join(', ')}. Que número vem depois?` : 'Olhe o que se repete. O que vai no lugar da interrogação?'));
+  if (ph.guia && L.done===0 && !q.retry) setTimeout(()=>pointAt(document.querySelector(`.opts [data-v="${q.ans}"]`)), 900);
+  document.querySelectorAll('.opts [data-v]').forEach(c => c.addEventListener('click', () => {
+    if (L.state!=='pergunta') return;
+    const v = c.dataset.v, ok = v===String(q.ans);
+    $('falta').innerHTML = num ? q.ans : pcSpan(q.S[q.ans]);
+    document.querySelector(`.opts [data-v="${q.ans}"]`).classList.add('right');
+    if (!ok) c.classList.add('wrong');
+    if (num){
+      if (ok) result(true, pick(['Mandou bem!','Isso mesmo!']), `<br>Vai de ${q.p} em ${q.p}: ${q.nums.join(', ')}, ${q.ans}.`);
+      else result(false, 'Quase!', `<br>Cada número é ${q.p} a mais que o anterior. Depois do ${q.nums[3]} vem o ${q.ans}.`);
+    } else {
+      const parte = q.tipo.split('').map(l=>seqWord(q.S[l])).join(', ');
+      if (ok) result(true, pick(['Mandou bem!','Acertou!']), `<br>A parte que se repete é: ${parte}.`);
+      else { document.querySelectorAll('.colar .grupo').forEach(g=>g.classList.add('hl')); result(false, 'Quase!', `<br>Veja a parte que se repete: ${parte}.`); }
+    }
+  }));
+};
+
+/* Conheça: a Bia arruma as peças */
+const GRP_DEMO = [ {cor:'vermelho',forma:'circulo',tam:'grande'}, {cor:'azul',forma:'quadrado',tam:'grande'}, {cor:'azul',forma:'circulo',tam:'grande'},
+                   {cor:'vermelho',forma:'quadrado',tam:'grande'}, {cor:'vermelho',forma:'circulo',tam:'grande'}, {cor:'azul',forma:'quadrado',tam:'grande'} ];
+const INTRO_GRP = {
+  steps:[
+    { p:'A Bia vai arrumar as peças', s:'A Bia tem peças misturadas e duas caixas: uma vermelha e uma azul.', dentro:[] },
+    { p:'Vermelhas na caixa vermelha', s:'Ela põe cada peça vermelha na caixa vermelha. Uma, duas, três.', dentro:[], mover:'vermelho' },
+    { p:'Azuis na caixa azul', s:'E cada peça azul na caixa azul. A forma não importa aqui: ela separou pela cor.', dentro:['vermelho'], mover:'azul' },
+    { p:'Dá para separar de outro jeito', s:'As mesmas peças também podem ser separadas pela forma: os círculos numa caixa e os quadrados na outra.', forma:true }
+  ],
+  practice: { kind:'grp', por:['cor'], cats:2, itens:4, guia:true, q:2 },
+  html: st => {
+    const por = st.forma ? 'forma' : 'cor', vals = st.forma ? ['circulo','quadrado'] : ['vermelho','azul'];
+    const fora = GRP_DEMO.map((it,i)=>({it,i})).filter(o=>!st.forma && !st.dentro.includes(o.it.cor));
+    return `<div class="sortscene"><div class="mesa">${fora.map(o=>`<span class="pc grande" data-i="${o.i}" data-cor="${o.it.cor}">${shape(o.it)}</span>`).join('')}</div>
+      <div class="bins">${vals.map(v=>`<div class="bin" data-cat="${v}" style="--bc:${binColor(por,v)}"><span class="rot">${binRot(por,v)}</span>
+        <span class="bin-in">${GRP_DEMO.filter(it=> st.forma ? it.forma===v : st.dentro.includes(v) && it.cor===v).map(pcSpan).join('')}</span></div>`).join('')}</div></div>`;
+  },
+  depois(st, I){
+    if (!st.mover) return;
+    [...document.querySelectorAll(`.mesa [data-cor="${st.mover}"]`)].forEach((el,k)=>later(I, 1100+k*800, ()=>{
+      const dest = document.querySelector(`.bin[data-cat="${st.mover}"] .bin-in`);
+      if (!dest || !el.isConnected) return;
+      el.classList.add('usado');
+      dest.insertAdjacentHTML('beforeend', pcSpan(GRP_DEMO[+el.dataset.i]));
+      SFX.pair();
+    }));
+  }
+};
+/* Conheça: o colar da Bia */
+const SEQ_DEMO = { tipo:'AB', S:{ A:{cor:'vermelho',forma:'circulo',tam:'grande'}, B:{cor:'azul',forma:'circulo',tam:'grande'} }, seq:'ABABABAB'.split('') };
+const INTRO_SEQ = {
+  steps:[
+    { p:'O colar da Bia', s:'A Bia fez um colar com contas vermelhas e azuis.', falta:-1 },
+    { p:'O que se repete?', s:'Olhe: vermelha, azul. Vermelha, azul. Essa parte se repete o tempo todo. Isso é uma sequência.', falta:-1, hl:true },
+    { p:'Qual vem no lugar do ?', s:'Faltou uma conta no fim. A última que aparece é vermelha. Depois da vermelha, sempre vem a azul. Então é a azul!', falta:7, show:true }
+  ],
+  practice: { kind:'seq', tipo:['AB'], falta:'fim', guia:true, q:2 },
+  html: st => `<div class="sortscene">${colar(Object.assign({}, SEQ_DEMO, {falta:st.falta}), {hl:st.hl})}</div>`,
+  depois(st, I){
+    if (st.hl){ const gs = [...document.querySelectorAll('.colar .grupo')]; gs.forEach(g=>g.classList.remove('hl')); gs.forEach((g,k)=>later(I, 1200+k*700, ()=>{ if (!g.isConnected) return; g.classList.add('hl'); SFX.tap(); })); }
+    if (st.show){ const f = $('falta'); f.innerHTML = '?'; later(I, 5200, ()=>{ if (f.isConnected) f.innerHTML = pcSpan(SEQ_DEMO.S.B); SFX.ok(); }); }
+  }
+};
+Object.assign(INTROS, { grpIntro:INTRO_GRP, seqIntro:INTRO_SEQ });
 
 /* =====================================================================
    11) EVENTOS (mouse, toque e teclado)

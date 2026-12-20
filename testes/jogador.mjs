@@ -16,7 +16,7 @@ for (const [name, opt] of Object.entries(devs)) {
   const shot = async (n) => page.screenshot({ path:`${OUT}/${name}-${n}.png` });
   await shot('00-home');
   const clickSel = async s => { await page.locator(s).first().click(); await page.waitForTimeout(120); };
-  for (const [uid, nph] of [['cnt',5],['cmp',5],['dz',5],['rt',5],['mm',5],['som',5],['sub',5],['dez',5]]) {
+  for (const [uid, nph] of [['cnt',5],['cmp',5],['dz',5],['rt',5],['mm',5],['grp',5],['seq',5],['som',5],['sub',5],['dez',5]]) {
     for (let pi=0; pi<nph; pi++) {
       await clickSel(`[data-go="${uid}:${pi}"]`); await page.waitForTimeout(300);
       // intro steps
@@ -47,6 +47,23 @@ for (const [name, opt] of Object.entries(devs)) {
           if (n===1) await shot(`${uid}${pi}-q`);
           let v = q.t; if (!wrongDone) { v = q.t===q.S+1 ? q.t+1 : q.t-1; wrongDone=true; }
           await clickSel(`.tk[data-v="${v}"]`);
+        } else if (st.kind==='grp') {
+          if (n===1) await shot(`${uid}${pi}-q`);
+          for (let i=0;i<q.items.length;i++){
+            const it = q.items[i], v = q.por==='tam' ? it.tam : it[q.por];
+            await clickSel(`#mesa .pc[data-i="${i}"]`);
+            if (pi===3 && !wrongDone){ const w = q.vals.find(x=>x!==v); await clickSel(`.bin[data-cat="${w}"]`); if (n===1) await shot(`${uid}${pi}-errou`); wrongDone=true; }
+            await clickSel(`.bin[data-cat="${v}"]`);
+          }
+        } else if (st.kind==='odd') {
+          if (n===1) await shot(`${uid}${pi}-q`);
+          let v = q.odd; if (!wrongDone){ v = (q.odd+1)%4; wrongDone=true; }
+          await clickSel(`.odds .pc[data-v="${v}"]`);
+        } else if (st.kind==='seq') {
+          if (n===1) await shot(`${uid}${pi}-q`);
+          let v = String(q.ans);
+          if (pi===2 && !wrongDone){ v = q.tipo==='num' ? String(q.opts.find(x=>x!==q.ans)) : q.opts.find(o=>o.l!==q.ans).l; wrongDone=true; }
+          await clickSel(`.opts [data-v="${v}"]`);
         } else if (st.kind==='mm') {
           if (n===1) await shot(`${uid}${pi}-q`);
           let v = q.ask==='maior' ? Math.max(...q.nums) : Math.min(...q.nums);
