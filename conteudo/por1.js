@@ -93,4 +93,18 @@ window.TRILHA_CONTEUDO.push(api => {
     return questao(p,{pic,opts:txt3(w.v,todas),ans:w.v,cls:'txt',ok:w.frase,dica:`Junte ${w.v[0].toUpperCase()} com ${w.v[1].toUpperCase()}: ${w.v.toUpperCase()}.`,ajuda:D.palavra([...w.v])});
   });
 
+
+  /* M1 · CFP1 B1 p.4. Inclui K, W e Y. */
+  const ALFABETO='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const ord1p = unidade('ord1p','Ordem do alfabeto','EF01LP10',1,[
+    passo('As letras têm uma ordem: A, B, C, D.',D.palavra(['A','B','C','D'])),
+    passo('Depois de B vem C. Antes de C vem B.',D.palavra(['A','B','C','D'],2))
+  ],l=>{
+    const i=pick(l===1?[0,1,2,3,4]:Array.from({length:l===4?23:24},(_,j)=>j+1));
+    const ans=ALFABETO[l===3?i-1:i+1];
+    const p=l===3?`Qual letra vem antes de ${ALFABETO[i]}?`:l===4?`Qual letra fica entre ${ALFABETO[i]} e ${ALFABETO[i+2]}?`:`Qual letra vem depois de ${ALFABETO[i]}?`;
+    return questao(p,{pic:l===1?D.palavra([...ALFABETO.slice(i,i+3)],-1,1):l===4?D.palavra([ALFABETO[i],'?',ALFABETO[i+2]]):D.letras(ALFABETO[i]),opts:txt3(ans,[...ALFABETO.slice(Math.max(0,i-2),i+4)]),ans,cls:'txt',ok:`A ordem é ${[...ALFABETO.slice(Math.max(0,i-1),i+3)].join(' · ')}.`,dica:'Siga as letras na ordem do alfabeto.',ajuda:D.palavra([...ALFABETO.slice(Math.max(0,i-1),i+3)])});
+  });
+  MOD(1,'Módulo 1 · Letras e vogais',[alf1p,vog1p,vjn1p,ord1p],'por');
+
 });
