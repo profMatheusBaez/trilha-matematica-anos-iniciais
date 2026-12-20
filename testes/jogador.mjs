@@ -16,6 +16,7 @@ if (process.env.DEV) devs = { [process.env.DEV]: devs[process.env.DEV] };
 const errs = [];
 const launch = process.env.CHROME ? { executablePath:process.env.CHROME, args:['--no-sandbox'] } : { args:['--no-sandbox'] };
 const LAYOUT = process.env.LAYOUT !== '0';
+const DISC = process.env.DISC || 'mat';   // disciplina: mat, por, ...
 const cortes = [];
 // algo da lição fica fora da tela? (parte da cena cortada, ou a página maior que a janela)
 const CORTE = () => {
@@ -39,9 +40,9 @@ for (const [name, opt] of Object.entries(devs)) {
   const clickSel = async s => { await page.locator(s).first().click(); await page.waitForTimeout(90); };
   let fases = 0;
   for (const ano of ANOS) {
-    await page.evaluate(a => { const P = __trilha.P(); P.ano = a; __trilha.home(); }, ano);
+    await page.evaluate(([a,d]) => { const P = __trilha.P(); P.ano = a; P.disc = d; __trilha.home(); }, [ano, DISC]);
     await shot(`a${ano}-00-home`);
-    const units = await page.evaluate(a => __trilha.MODULES.filter(m=>(m.ano||1)===a).flatMap(m=>m.units), ano);
+    const units = await page.evaluate(([a,d]) => __trilha.MODULES.filter(m=>(m.ano||1)===a && (m.disc||'mat')===d).flatMap(m=>m.units), [ano, DISC]);
     for (const uid of units) {
       if (SO && !SO.includes(uid)) continue;
       const nph = await page.evaluate(id => __trilha.UNITS.find(u=>u.id===id).phases.length, uid);

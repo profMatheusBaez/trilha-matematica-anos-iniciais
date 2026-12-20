@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Trilha Mat">
 <link rel="apple-touch-icon" href="icone-180.png">
-<title>Trilha de Matemática · Anos iniciais</title>
+<title>Trilhas de aprendizagem · Ensino Fundamental</title>
 <meta name="claude:search" content="Protótipo de app de matemática para crianças do 1º ano no estilo Duolingo: uma trilha de fases com narração em voz. A criança compara pratos de frutas (tem mais, tem menos, tem igual) ligando uma fruta à outra e resolve contas de juntar num teclado numérico grande, terminando com uma mini-corrida de kart. Visual claro em azul-petróleo, com mascote, para PC e celular.">
 <meta name="theme-color" content="#0097a7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -62,6 +62,17 @@ h2.sec{font-size:22px;margin:28px 4px 12px;font-weight:900}
 .node:active .c{transform:translateY(4px)}
 .node[disabled]{cursor:not-allowed}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.discs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.disc{background:var(--card);border-radius:24px;padding:14px 16px 16px;box-shadow:0 3px 0 var(--line);border-top:8px solid var(--dc)}
+.disc .dtop{display:flex;align-items:center;gap:12px}
+.disc .dart{width:96px;height:82px;flex:none;background:color-mix(in srgb,var(--dc) 14%,#fff);border-radius:18px;padding:4px}
+.disc h3{margin:0;font-size:22px;font-weight:900;color:var(--ink)}
+.dyears{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dy{min-width:52px;height:46px;border-radius:14px;font-size:19px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;background:var(--dc);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--dc) 70%,#000)}
+.dy.off{background:#eef3f6;color:#9fb0ba;box-shadow:none;border:2px dashed #cfdbe2}
+.dsoon{margin:8px 0 0;color:var(--muted);font-weight:800;font-size:14px}
+.anos .volta{background:#fff;color:var(--teal2,#00707c);border-color:#fff}
+@media (max-width:560px){.discs{grid-template-columns:1fr 1fr;gap:10px}.disc{padding:10px}.disc .dtop{flex-direction:column;align-items:flex-start;gap:6px}.disc .dart{width:100%;height:70px}.disc h3{font-size:17px}.dy{min-width:40px;height:40px;font-size:16px}}
 .soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .soon div{background:#f4f9fc;border:2px dashed var(--line);border-radius:18px;padding:14px;color:var(--muted);font-size:15px}
 .soon b{display:block;color:var(--ink);font-size:16px}
@@ -635,7 +646,8 @@ function unitOpen(u){                       // a unidade abre quando a anterior 
   return k===0 || unitDone(unitById(m.units[k-1]));
 }
 const isOpen = (u,i) => P.prof || (i===0 ? unitOpen(u) : isDone(u,i-1));
-const anoMods = () => MODULES.filter(m=>(m.ano||1)===(P.ano||1));
+const discOf = m => m.disc||'mat';
+const anoMods = () => MODULES.filter(m=>(m.ano||1)===(P.ano||1) && discOf(m)===(P.disc||'mat'));
 const ORDERf = () => anoMods().flatMap(m=>m.units.map(unitById));
 const totalPh = () => ORDERf().reduce((s,u)=>s+u.phases.length,0);
 const doneCount = () => ORDERf().reduce((s,u)=>s+u.phases.filter((_,i)=>isDone(u,i)).length,0);
@@ -660,16 +672,72 @@ function telaCheiaAviso(){
   if (toque && (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) return `<div class="telacheia"><button class="btn green" data-act="telacheia">⛶ Tela cheia</button><span>Para jogar com a tela toda. No menu do navegador também dá para <b>"Instalar app"</b>.</span><button class="x" data-act="tcfechar" aria-label="Fechar">×</button></div>`;
   return '';
 }
-function home(){
-  hideHand(); L = null;
-  const nx = nextPhase(), dc = doneCount(), totalPhases = totalPh(), ano = P.ano||1;
+/* =====================================================================
+   6a) PÁGINA INICIAL: todas as disciplinas, separadas em anos iniciais e finais.
+       Cada disciplina tem uma ilustração e os botões das séries.
+       Série com módulos registrados (MOD com disc) abre a trilha; as outras ficam "em breve".
+   ===================================================================== */
+const DISC = [
+  { id:'mat', nome:'Matemática',        cor:'#0097a7', anos:[1,2,3,4,5,6,7,8,9] },
+  { id:'por', nome:'Língua Portuguesa', cor:'#e65100', anos:[1,2,3,4,5,6,7,8,9] },
+  { id:'cie', nome:'Ciências',          cor:'#2e7d32', anos:[1,2,3,4,5,6,7,8,9] },
+  { id:'his', nome:'História',          cor:'#8d5524', anos:[1,2,3,4,5,6,7,8,9] },
+  { id:'geo', nome:'Geografia',         cor:'#1565c0', anos:[1,2,3,4,5,6,7,8,9] },
+  { id:'art', nome:'Arte',              cor:'#ad1457', anos:[1,2,3,4,5,6,7,8,9] },
+  { id:'edf', nome:'Educação Física',   cor:'#ef6c00', anos:[1,2,3,4,5,6,7,8,9] },
+  { id:'ing', nome:'Inglês',            cor:'#5e35b1', anos:[6,7,8,9] }
+];
+const discNome = id => (DISC.find(d=>d.id===id)||DISC[0]).nome;
+const temTrilha = (disc, ano) => MODULES.some(m=>discOf(m)===disc && (m.ano||1)===ano);
+const SK = 'stroke="#163040" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const DISC_ART = {
+  mat:`<rect x="14" y="44" width="34" height="34" rx="6" fill="#ffca28" ${SK}/><rect x="52" y="24" width="34" height="34" rx="6" fill="#4fc3f7" ${SK}/><rect x="90" y="44" width="34" height="34" rx="6" fill="#ef5350" ${SK}/><text x="31" y="70" text-anchor="middle" font-size="26" font-weight="900" fill="#163040">+</text><text x="69" y="50" text-anchor="middle" font-size="26" font-weight="900" fill="#163040">×</text><text x="107" y="70" text-anchor="middle" font-size="26" font-weight="900" fill="#163040">=</text><path d="M20 96h100" ${SK}/>`,
+  por:`<path d="M70 30c-14-10-36-12-54-8v66c18-4 40-2 54 8z" fill="#fff" ${SK}/><path d="M70 30c14-10 36-12 54-8v66c-18-4-40-2-54 8z" fill="#ffe0b2" ${SK}/><path d="M70 30v66" ${SK}/><text x="42" y="66" text-anchor="middle" font-size="26" font-weight="900" fill="#e65100">Aa</text><path d="M84 46h28M84 58h28M84 70h20" ${SK} stroke-width="3"/>`,
+  cie:`<path d="M54 18h28M60 18v26L34 92a8 8 0 0 0 7 12h54a8 8 0 0 0 7-12L76 44V18" fill="#e3f2fd" ${SK}/><path d="M44 74h48l10 18a8 8 0 0 1-7 12H41a8 8 0 0 1-7-12z" fill="#66bb6a" ${SK}/><circle cx="60" cy="86" r="4" fill="#fff"/><circle cx="76" cy="92" r="3" fill="#fff"/><path d="M112 36c-16 0-24 10-22 26 16 0 24-10 22-26z" fill="#a5d6a7" ${SK}/>`,
+  his:`<path d="M44 16h52M44 104h52M50 16c0 26 20 30 20 44s-20 18-20 44M90 16c0 26-20 30-20 44s20 18 20 44" fill="none" ${SK}/><path d="M56 30h28l-14 22zM70 80l16 18H54z" fill="#ffca28" ${SK} stroke-width="3"/><path d="M104 104V50h18v54M102 50h22" fill="#d7ccc8" ${SK}/>`,
+  geo:`<circle cx="66" cy="60" r="42" fill="#4fc3f7" ${SK}/><path d="M40 34c10 6 4 16 14 20s4 16-6 20M78 20c-4 10 6 14 14 12s12 10 4 18-14 2-16 14 8 14 0 20" fill="#81c784" ${SK} stroke-width="3"/><path d="M108 22l6 14 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#ffca28" ${SK} stroke-width="3"/>`,
+  art:`<path d="M70 18c-30 0-52 20-52 44 0 22 18 38 40 38 10 0 10-8 6-14s0-14 10-12c22 4 48-6 48-26 0-18-24-30-52-30z" fill="#ffe0b2" ${SK}/><circle cx="46" cy="50" r="7" fill="#ef5350"/><circle cx="68" cy="36" r="7" fill="#42a5f5"/><circle cx="94" cy="40" r="7" fill="#66bb6a"/><circle cx="40" cy="74" r="7" fill="#ffca28"/><path d="M112 60l18-40" ${SK} stroke-width="6"/><path d="M110 62l-6 14 12-8" fill="#ab47bc" ${SK} stroke-width="3"/>`,
+  edf:`<circle cx="56" cy="64" r="36" fill="#fff" ${SK}/><path d="M56 40l16 12-6 18H46l-6-18z" fill="#163040"/><path d="M56 28v12M72 52l16-6M66 70l10 14M46 70l-10 14M40 52l-16-6" ${SK} stroke-width="3"/><path d="M100 30v58M100 30h22l-6 9 6 9h-22" fill="#ffca28" ${SK}/>`,
+  ing:`<path d="M18 26h76a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H50l-18 16V80H18A10 10 0 0 1 8 70V36a10 10 0 0 1 10-10z" fill="#ede7f6" ${SK}/><text x="56" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#5e35b1">Hi!</text><path d="M96 54h20a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-4v12l-12-12h-4a8 8 0 0 1-8-8" fill="#fff" ${SK}/><text x="108" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#e65100">Oi</text>`
+};
+const discArt = id => `<svg class="dart" viewBox="0 0 140 120" aria-hidden="true">${DISC_ART[id]||''}</svg>`;
+function portal(){
+  hideHand(); L = null; P.disc = null; save();
+  const bloco = (titulo, anos) => `<h2 class="sec">${titulo}</h2><div class="discs">${DISC.filter(d=>d.anos.some(a=>anos.includes(a))).map(d=>`
+    <section class="disc" style="--dc:${d.cor}">
+      <div class="dtop">${discArt(d.id)}<h3>${d.nome}</h3></div>
+      <div class="dyears">${d.anos.filter(a=>anos.includes(a)).map(a=> temTrilha(d.id,a)
+        ? `<button class="dy" data-disc="${d.id}" data-ano="${a}" aria-label="${d.nome}, ${a}º ano">${a}º</button>`
+        : `<span class="dy off" title="Em breve">${a}º</span>`).join('')}</div>
+      ${d.anos.filter(a=>anos.includes(a)).some(a=>temTrilha(d.id,a)) ? '' : '<p class="dsoon">Em breve</p>'}
+    </section>`).join('')}</div>`;
   app.innerHTML = `<main class="home">
     ${telaCheiaAviso()}
     <section class="hero">
       ${mascot('happy')}
       <div>
-        <nav class="anos" aria-label="Escolha o ano">${[...new Set(MODULES.map(m=>m.ano||1))].sort((x,y)=>x-y).map(a=>`<button data-ano="${a}" class="${a===ano?'on':''}" aria-pressed="${a===ano}">${a}º ano</button>`).join('')}</nav>
-        <h1>Trilha de Matemática · ${ano}º ano</h1>
+        <h1>Trilhas de aprendizagem</h1>
+        <p>Oi! Eu sou o Tuca. Escolha a disciplina e a sua série.</p>
+        ${P.ultima ? `<div class="stats"><button class="btn go" data-disc="${P.ultima[0]}" data-ano="${P.ultima[1]}">Continuar: ${discNome(P.ultima[0])} · ${P.ultima[1]}º ano<span class="k">ENTER</span></button><span>${P.xp} XP</span></div>` : ''}
+      </div>
+    </section>
+    ${bloco('Anos iniciais · 1º ao 5º ano', [1,2,3,4,5])}
+    ${bloco('Anos finais · 6º ao 9º ano', [6,7,8,9])}
+    <p class="note">As séries com número apagado ainda estão em construção.</p>
+  </main>`;
+}
+function home(){
+  if (!P.disc) return portal();
+  hideHand(); L = null;
+  const disc = P.disc, nx = nextPhase(), dc = doneCount(), totalPhases = totalPh()||1, ano = P.ano||1;
+  P.ultima = [disc, ano]; save();
+  app.innerHTML = `<main class="home">
+    ${telaCheiaAviso()}
+    <section class="hero">
+      ${mascot('happy')}
+      <div>
+        <nav class="anos" aria-label="Escolha o ano"><button class="volta" data-act="portal" aria-label="Voltar para as disciplinas">← Disciplinas</button>${[...new Set(MODULES.filter(m=>discOf(m)===disc).map(m=>m.ano||1))].sort((x,y)=>x-y).map(a=>`<button data-ano="${a}" class="${a===ano?'on':''}" aria-pressed="${a===ano}">${a}º ano</button>`).join('')}</nav>
+        <h1>${discNome(disc)} · ${ano}º ano</h1>
         <p>${dc===0?'Oi! Eu sou o Tuca. Vamos aprender brincando?':dc===totalPhases?`Você terminou todas as fases do ${ano}º ano!`:'Que bom te ver de novo!'}</p>
         <div class="stats">
           ${nx?`<button class="btn go" data-go="${nx[0].id}:${nx[1]}">Continuar: ${nx[0].phases[nx[1]].n}<span class="k">ENTER</span></button>`:''}
@@ -688,7 +756,7 @@ function home(){
         return `<button class="node ${d?'done':''} ${o?'open':''} ${n?'next':''}" ${o?`data-go="${u.id}:${i}"`:'disabled'} aria-label="${ph.n}${d?' (feita)':o?'':' (bloqueada)'}">
           <span class="c">${ic}</span><span class="t">${ph.n}</span></button>`}).join('')}
       </div></section>`).join('')}`).join('')}
-    ${SOON.filter(x=>(x[2]||1)===ano).length?`<h2 class="sec">Em breve</h2>
+    ${disc==='mat'&&SOON.filter(x=>(x[2]||1)===ano).length?`<h2 class="sec">Em breve</h2>
     <div class="soon">${SOON.filter(x=>(x[2]||1)===ano).map(([m,t])=>`<div>${m}<b>${t}</b></div>`).join('')}</div>`:''}
     <div class="prof"><button class="sw" role="switch" aria-checked="${!P.mudo}" data-act="mute" aria-label="Som e voz"></button>Som e voz ${P.mudo?'desligados':'ligados'}</div>
     <div class="prof" style="margin-top:12px"><button class="sw" role="switch" aria-checked="${!P.semVidas}" data-act="vidas" aria-label="Vidas"></button>Vidas (5 corações por fase) ${P.semVidas?'desligadas':'ligadas'}</div>
@@ -1565,7 +1633,7 @@ function U(sp){
     html: st => `<div class="addscene gscene">${typeof st.html==='function' ? st.html(st) : (st.html||'')}</div>`, depois: sp.depois };
   return u;
 }
-function MOD(ano, n, units){ MODULES.push({ ano, n, units: units.map(u=>u.id||u) }); }
+function MOD(ano, n, units, disc='mat'){ MODULES.push({ ano, n, disc, units: units.map(u=>u.id||u) }); }
 GEN.G = (ph, last, i) => {
   let q, t=0;
   do { q = GENS[ph.g](ph.lvl, i, ph); q.key = q.key || String(q.p)+'|'+String(q.eq||'')+'|'+q.ans+'|'+String(q.pic||'').length; }
@@ -1606,7 +1674,7 @@ RENDER.G = (q) => {
    ===================================================================== */
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-go],[data-act],[data-k],[data-ano]'); if (!t) return;
-  if (t.dataset.ano){ P.ano = +t.dataset.ano; save(); SFX.tap(); return home(); }
+  if (t.dataset.ano){ if (t.dataset.disc) P.disc = t.dataset.disc; P.ano = +t.dataset.ano; save(); SFX.tap(); scrollTo(0,0); return home(); }
   if (t.dataset.go){ if (toque && !ehIOS) entrarTelaCheia(); const [u,i] = t.dataset.go.split(':'); return startPhase(u, +i); }
   if (t.dataset.k) return keyIn(t.dataset.k);
   const a = t.dataset.act;
@@ -1625,16 +1693,17 @@ document.addEventListener('click', e => {
   if (a==='back') return stepMove(-1);
   if (a==='telacheia'){ entrarTelaCheia(); return; }
   if (a==='tcfechar'){ sessionStorage.setItem('semAvisoTC','1'); return home(); }
+  if (a==='portal'){ SFX.tap(); scrollTo(0,0); return portal(); }
   if (a==='prof'){ P.prof = !P.prof; save(); return home(); }
   if (a==='vidas'){ P.semVidas = !P.semVidas; save(); return home(); }
-  if (a==='reset'){ P = { done:{}, xp:0, prof:P.prof, ano:P.ano, semVidas:P.semVidas }; save(); return home(); }
+  if (a==='reset'){ P = { done:{}, xp:0, prof:P.prof, ano:P.ano, disc:P.disc, semVidas:P.semVidas }; save(); return home(); }
 });
 document.addEventListener('keydown', e => {
   if (/^[0-9]$/.test(e.key)) return keyIn(e.key);
   if (e.key===',' || e.key==='.') return keyIn(',');
   if (e.key==='Backspace') return keyIn('del');
   if (e.key==='Enter' || e.key===' ' || e.key==='ArrowRight'){
-    const b = document.querySelector('[data-act="continue"],[data-act="nextstep"],.end [data-go],.hero [data-go]');
+    const b = document.querySelector('[data-act="continue"],[data-act="nextstep"],.end [data-go],.hero [data-go],.hero [data-disc]');
     if (b && !(e.key==='ArrowRight' && b.dataset.act==='continue')){ e.preventDefault(); b.click(); }
   }
   if (e.key==='ArrowLeft'){ const b=document.querySelector('[data-act="back"]'); if(b&&b.style.visibility!=='hidden') b.click(); }

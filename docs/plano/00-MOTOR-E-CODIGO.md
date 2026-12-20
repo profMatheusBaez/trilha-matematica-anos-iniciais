@@ -13,13 +13,13 @@ Arquivos de plano:
 | Arquivo | O que tem |
 | --- | --- |
 | `index.html` | Motor, telas, sons, vidas, tela cheia, 1º ano M1–M5. Não mexa fora do que a seção 6 manda. |
-| `index.html` linha ~1559 | `function U(sp)`: cria uma unidade de 5 fases. |
-| `index.html` linha ~1568 | `function MOD(ano, nome, unidades)`: registra um módulo. |
-| `index.html` linha ~1569 | `GEN.G`: chama o seu `gen`, evita questão repetida e **valida** a resposta (erro no console se `ans` for inválido). |
-| `index.html` linha ~1582 | `RENDER.G`: desenha a questão (`conta` = teclado; `opc` = botões). |
-| `index.html` linha ~963 | `function pad(virg)`: teclado numérico. |
-| `index.html` linha ~1024 | `function keyIn(k)`: digitação e correção automática. |
-| `index.html` linha ~1647 | `const API = {...}`: o que o seu arquivo recebe (`U, MOD, MODULES, rnd, pick, shuffle, ...`). |
+| `index.html` linha ~1627 | `function U(sp)`: cria uma unidade de 5 fases. |
+| `index.html` linha ~1636 | `function MOD(ano, nome, unidades, disc)`: registra um módulo; `disc` = disciplina (`'mat'` padrão, `'por'` Português...). |
+| `index.html` linha ~1637 | `GEN.G`: chama o seu `gen`, evita questão repetida e **valida** a resposta (erro no console se `ans` for inválido). |
+| `index.html` linha ~1650 | `RENDER.G`: desenha a questão (`conta` = teclado; `opc` = botões). |
+| `index.html` linha ~1031 | `function pad(virg)`: teclado numérico. |
+| `index.html` linha ~1092 | `function keyIn(k)`: digitação e correção automática. |
+| `index.html` linha ~1716 | `const API = {...}`: o que o seu arquivo recebe (`U, MOD, MODULES, rnd, pick, shuffle, ...`). |
 | `conteudo/desenhos.js` | `api.D`: todos os desenhos SVG (lista na seção 4). |
 | `conteudo/ano1.js` … `ano5.js` | Unidades de cada ano, com `MOD(...)`. |
 | `conteudo/extra1.js` … `extra5.js` | Unidades extras, adicionadas aos módulos com `ADD(k, ...)`. |
@@ -241,11 +241,11 @@ Antes de escrever uma unidade, abra o modelo indicado no plano do ano. Os mais u
 
 Hoje só existe a tecla vírgula. Faça a tecla "−" do mesmo jeito:
 
-1. `index.html`, `function pad(virg)` (linha ~963): passe a receber `pad(virg, menos)` e, quando `menos`, troque o `<span></span>` vazio (ou acrescente uma linha) por `<button data-k="-" aria-label="menos">−</button>`.
-2. Onde o teclado é montado (`$('panel').innerHTML = pad(L.cur && L.cur.virgula)`, linha ~971): passe também `L.cur && L.cur.menos`.
-3. `function keyIn(k)` (linha ~1024): aceite `k==='-'` só se `q.menos` e se ainda não houver nada digitado (`t.v===''`). O tamanho de `ans` já inclui o "-", então a correção automática continua funcionando.
-4. Evento de teclado (`keydown`, linha ~1632): `if (e.key==='-') return keyIn('-');`.
-5. `GEN.G` (linha ~1574): troque o regex por `/^-?\d+(,\d+)?$/`.
+1. `index.html`, `function pad(virg)` (linha ~1031): passe a receber `pad(virg, menos)` e, quando `menos`, troque o `<span></span>` vazio (ou acrescente uma linha) por `<button data-k="-" aria-label="menos">−</button>`.
+2. Onde o teclado é montado (`$('panel').innerHTML = pad(L.cur && L.cur.virgula)`, linha ~1039): passe também `L.cur && L.cur.menos`.
+3. `function keyIn(k)` (linha ~1092): aceite `k==='-'` só se `q.menos` e se ainda não houver nada digitado (`t.v===''`). O tamanho de `ans` já inclui o "-", então a correção automática continua funcionando.
+4. Evento de teclado (`keydown`, linha ~1701): `if (e.key==='-') return keyIn('-');`.
+5. `GEN.G` (linha ~1642): troque o regex por `/^-?\d+(,\d+)?$/`.
 6. `testes/jogador.mjs` e `testes/fuzz.mjs`: onde a resposta é digitada, clique em `[data-k="-"]` quando `ans` começar com "-"; ajuste o mesmo regex.
 7. Na questão: `{ t:'conta', ans:'-7', menos:true, ... }` (resposta negativa sempre como **texto**).
 
@@ -267,7 +267,7 @@ node testes/audio.mjs                  # compara fala × tela: corrija o que for
 Depois:
 1. Abra os prints em `testes/prints/` (PC e celular) e confira se cada tela se entende **sem som**.
 2. `sw.js`: acrescente `conteudo/ano6.js` em `FILES` e aumente `CACHE` (`'trilha-v5'` → `'trilha-v6'`).
-3. `index.html`: `<script src="conteudo/ano6.js"></script>` depois de `extra5.js` (linha ~377).
+3. `index.html`: `<script src="conteudo/ano6.js"></script>` depois de `extra5.js` (linha ~388).
 4. `README.md`: acrescente a linha do ano na tabela de unidades.
 5. Commit na branch `desenvolvimento`, merge na `main`, push. O GitHub Pages publica sozinho.
 
