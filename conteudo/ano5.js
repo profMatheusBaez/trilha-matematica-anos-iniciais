@@ -19,7 +19,7 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){
       const n = rnd(100000, 999999);
       if (l===1) return { t:'conta', pic:D.ordens(n,6), p:'Que número está no quadro?', s:'Leia o quadro. Que número é?', eq:'= {?}', ans:n, ok:fmt(n), dica:'Leia a classe dos milhares e depois a das unidades.' };
-      const k = rnd(0,5), d = Math.floor(n/10**k)%10, val = d*10**k;
+      let k = rnd(0,5); while (Math.floor(n/10**k)%10===0) k = (k+1)%6; const d = Math.floor(n/10**k)%10, val = d*10**k;
       if (l===2) return { t:'opc', pic:`<div class="eqbig">${fmt(n).split('').map((c,i,a)=>{ const pos = a.slice(i+1).filter(x=>x!=='.').length; return c!=='.'&&pos===k?`<u style="color:#e53935">${c}</u>`:c; }).join('')}</div>`, p:'Quanto vale o algarismo vermelho?', s:'Quanto vale o algarismo sublinhado?', opts:tres(val,[d, d*10**((k+1)%6), d*10**((k+5)%6)]).map(v=>O(String(v), fmt(v))), ans:String(val), ok:`Vale ${fmt(val)}.`, dica:'U, D, C, UM, DM, CM: da direita para a esquerda.' };
       if (l===3){ const a = rnd(100000,999999); let b = Number(String(a).slice(0,3)+String(rnd(100,999))); if (a===b) b++; const q = pick(['maior','menor']), ans = q==='maior'?Math.max(a,b):Math.min(a,b);
         return { t:'opc', p:`Qual é o <em>${q}</em>?`, s:`Qual é o ${q}: ${a} ou ${b}?`, opts:[O(String(a),fmt(a)),O(String(b),fmt(b))], ans:String(ans), ok:fmt(ans), dica:'Compare da esquerda para a direita, ordem por ordem.' }; }
@@ -170,7 +170,7 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){
       const C = [['km','m',1000],['m','cm',100],['cm','mm',10],['kg','g',1000],['L','mL',1000],['t','kg',1000]], [g,p,f] = pick(C);
       if (l<=2){ const a = rnd(2,15); return l===1 ? { t:'conta', p:`${a} ${g} = ? ${p}`, s:`${a} ${g} são quantos ${p}?`, eq:`${a} ${g} = {?} ${p}`, ans:a*f, ok:`${a} × ${f}.`, dica:`1 ${g} = ${f} ${p}.` } : { t:'conta', p:`${a*f} ${p} = ? ${g}`, s:`${a*f} ${p} são quantos ${g}?`, eq:`${fmt(a*f)} ${p} = {?} ${g}`, ans:a, ok:`÷ ${f}.`, dica:`Divida por ${f}.` }; }
-      if (f<100) return { t:'conta', p:`${rnd(2,9)} ${g} = ? ${p}`.replace(/^(\d+)/, x=>x), s:`Quantos ${p} cabem em 1 ${g}?`, eq:`1 ${g} = {?} ${p}`, ans:f, ok:`${f}.`, dica:`1 ${g} = ${f} ${p}.` };
+      if (f<100) return { t:'conta', p:`1 ${g} = ? ${p}`, s:`Quantos ${p} cabem em 1 ${g}?`, eq:`1 ${g} = {?} ${p}`, ans:f, ok:`${f}.`, dica:`1 ${g} = ${f} ${p}.` };
       const a = rnd(1,9), m = pick([0.5,0.25,1.5,2.5]);
       if (l===3) return { t:'conta', p:`${dec(m, m%0.5?2:1)} ${g} = ? ${p}`, s:`${dec(m, m%0.5?2:1)} ${g} são quantos ${p}?`, eq:`${dec(m, m%0.5?2:1)} ${g} = {?} ${p}`, ans:m*f, ok:`${m*f}.`, dica:`Multiplique por ${f}.` };
       const b = rnd(1, f-1); return { t:'conta', virgula:f>=100, p:`${a} ${g} e ${b} ${p} em ${g}`, s:`Escreva ${a} ${g} e ${b} ${p} só em ${g}, com vírgula.`, eq:`{?} ${g}`, ans:decS(a + b/f), ok:`${decS(a + b/f)} ${g}.`, dica:`${b} ${p} = ${decS(b/f)} ${g}.` };
@@ -185,7 +185,7 @@ window.TRILHA_CONTEUDO.push(api => {
       const l2 = rnd(2,6), wq = w+l2; return { t:'conta', pic:D.malha(wq+1,h+1,[...Array.from({length:w*h},(_,i)=>[i%w,Math.floor(i/w)]), ...Array.from({length:l2*2},(_,i)=>[w+i%l2, Math.floor(i/l2)])],{zoom:.9}), p:'Área da figura (em L)?', s:'Qual é a área desta figura em quadradinhos?', eq:'{?}', ans:w*h+l2*2, ok:`${w*h} + ${l2*2} = ${w*h+l2*2}.`, dica:'Divida em dois retângulos e some as áreas.' };
     } });
   const cubos = (a,b,c) => { let s = ''; const u = 22; for (let z=0;z<c;z++) for (let y=0;y<b;y++) for (let x=0;x<a;x++){ const X = 30+x*u+y*u*.5, Y = 30+(b-1-y)*u*.5+(c-1-z)*u+ (b-1)*0; s += `<g transform="translate(${X},${Y})"><path d="M0 ${u*.5}l${u*.5} -${u*.5}h${u}l-${u*.5} ${u*.5}z" fill="#ffe082" stroke="#163040" stroke-width="1.5"/><path d="M${u} ${u*.5}l${u*.5} -${u*.5}v${u}l-${u*.5} ${u*.5}z" fill="#ffb300" stroke="#163040" stroke-width="1.5"/><rect x="0" y="${u*.5}" width="${u}" height="${u}" fill="#ffca28" stroke="#163040" stroke-width="1.5"/></g>`; }
-    return `<svg class="dsn" viewBox="0 0 ${60+a*22+b*11+22} ${60+c*22+b*11}" style="width:min(70%,calc(${(60+a*22+b*11)*1.6}px*var(--z)))">${s}</svg>`; };
+    return `<svg class="dsn" viewBox="0 0 ${60+a*22+b*11+22} ${60+c*22+b*11}" style="width:min(80%,calc(${(60+a*22+b*11)*3}px*var(--z)))">${s}</svg>`; };
   const vol5 = U({ ano, id:'vol5', title:'Volume com cubinhos', bncc:'EF05MA21', color:'#ef6c00',
     intro:[ { p:'Volume', s:'Volume é quantos cubinhos cabem dentro. Este bloco tem 3 de comprimento, 2 de largura e 2 de altura: 3 vezes 2 vezes 2, doze cubinhos.', html:`${cubos(3,2,2)}<div class="eqbig">3 × 2 × 2 = 12</div>` } ],
     gen(l){

@@ -20,7 +20,7 @@ window.TRILHA_CONTEUDO.push(api => {
       const n = l===1 ? 1000*rnd(1,3)+100*rnd(0,5)+10*rnd(0,5)+rnd(0,9) : rnd(1000, 9999);
       if (l===1) return { t:'conta', pic:D.dourado(n), p:'Que número é este?', s:'Que número o material dourado mostra?', eq:'= {?}', ans:n, ajuda:'cubo = 1000 · placa = 100 · barra = 10 · cubinho = 1', ok:`${fmt(n)}.`, dica:'Conte os cubos grandes, as placas, as barras e os cubinhos.' };
       if (l===2) return { t:'conta', pic:D.ordens(n,4), p:'Que número está no quadro?', s:'Leia o quadro de ordens. Que número é?', eq:'= {?}', ans:n, ok:`${fmt(n)}.`, dica:'Leia da esquerda para a direita: milhar, centena, dezena, unidade.' };
-      const k = rnd(0,3), d = Math.floor(n/10**k)%10, val = d*10**k, nomes = ['unidades','dezenas','centenas','unidades de milhar'];
+      let k = rnd(0,3); while (Math.floor(n/10**k)%10===0) k = (k+1)%4; const d = Math.floor(n/10**k)%10, val = d*10**k, nomes = ['unidades','dezenas','centenas','unidades de milhar'];
       if (l===3) return { t:'opc', pic:`<div class="eqbig">${String(n).split('').map((c,i)=>i===3-k?`<u style="color:#e53935">${c}</u>`:c).join('')}</div>`, p:'Quanto vale o algarismo vermelho?', s:`No número ${n}, quanto vale o algarismo ${d} sublinhado?`, opts: tres(val, [d, d*10**((k+1)%4), d*10**((k+3)%4)]).map(v=>O(String(v), fmt(v))), ans:String(val), ok:`Ele está nas ${nomes[k]}: vale ${fmt(val)}.`, dica:'Conte a posição da direita para a esquerda: unidade, dezena, centena, milhar.' };
       const ant = Math.random()<.5, k2 = pick([1,10,100,1000]);
       return { t:'conta', p:`${ant?'Antes':'Depois'}: ${ant?'−':'+'}${k2}`, s:`Quanto é ${n} ${ant?'menos':'mais'} ${k2}?`, eq:`${n} ${ant?'−':'+'} ${k2} = {?}`, ans:ant?n-k2:n+k2, ok:`${fmt(ant?n-k2:n+k2)}.`, dica:`Só muda o algarismo da ordem do ${k2} (às vezes vai um).` };
@@ -215,10 +215,10 @@ window.TRILHA_CONTEUDO.push(api => {
       if (l<=2){ const fs = ['triangulo','quadrado','retangulo','pentagono','hexagono','trapezio','losango'], f = pick(l===1?fs.slice(0,3):fs);
         return { t:'opc', pic:D.plana(f,'#81d4fa',160), p:'Qual é o nome desta figura?', s:'Qual é o nome desta figura?', opts:shuffle(umDe(fs.filter(x=>x!==f),2).concat(f)).map(x=>O(x, D.PLNOME[x])), ans:f, cls:'txt', ok:`${D.PLNOME[f]}: ${D.LADOS[f]} lados.`, dica:'Conte os lados: 3 triângulo, 4 quadriláteros, 5 pentágono, 6 hexágono.' }; }
       const f = pick(['triangulo','retangulo','trapezio','pentagono']), rot = pick([0,90,180,45]);
-      const certo = `<span style="display:inline-block;transform:rotate(${rot}deg)">${D.plana(f,'#a5d6a7',100)}</span>`;
-      const maior = `<span style="display:inline-block">${D.plana(f,'#a5d6a7',140)}</span>`;
-      const outro = `<span style="display:inline-block">${D.plana(pick(['quadrado','hexagono','losango']),'#a5d6a7',100)}</span>`;
-      return { t:'opc', pic:`<div class="objrow">${D.plana(f,'#a5d6a7',100)}</div>`, p:'Qual é congruente a esta figura?', s:'Qual figura tem a mesma forma e o mesmo tamanho?', opts:shuffle([O('c',certo,'mesma forma e tamanho'),O('m',maior,'maior'),O('o',outro,'outra forma')]), ans:'c', ok:'Mesma forma e mesmo tamanho, só virada.', dica:'Congruente: mesma forma E mesmo tamanho. Virar não muda.' };
+      const certo = `<span style="display:inline-block;transform:rotate(${rot}deg)">${D.plana(f,'#a5d6a7',70)}</span>`;
+      const maior = `<span style="display:inline-block;transform:scale(1.5)">${D.plana(f,'#a5d6a7',70)}</span>`;
+      const outro = `<span style="display:inline-block">${D.plana(pick(['quadrado','hexagono','losango']),'#a5d6a7',70)}</span>`;
+      return { t:'opc', pic:`<div style="display:inline-block">${D.plana(f,'#a5d6a7',70)}</div>`, p:'Qual é congruente a esta figura?', s:'Qual figura tem a mesma forma e o mesmo tamanho?', opts:shuffle([O('c',certo,'mesma forma e tamanho'),O('m',maior,'maior'),O('o',outro,'outra forma')]), ans:'c', ok:'Mesma forma e mesmo tamanho, só virada.', dica:'Congruente: mesma forma E mesmo tamanho. Virar não muda.' };
     } });
   MOD(ano, 'Módulo 7 · Localização e figuras', [mapa3, sol3, cong3]);
 

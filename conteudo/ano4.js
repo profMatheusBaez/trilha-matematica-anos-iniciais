@@ -17,7 +17,7 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){
       const n = rnd(10000, 99999);
       if (l===1) return { t:'conta', pic:D.ordens(n,5), p:'Que número está no quadro?', s:'Leia o quadro de ordens. Que número é?', eq:'= {?}', ans:n, ok:fmt(n), dica:'Leia da esquerda: dezena de milhar, unidade de milhar, centena, dezena, unidade.' };
-      const k = rnd(0,4), d = Math.floor(n/10**k)%10, val = d*10**k;
+      let k = rnd(0,4); while (Math.floor(n/10**k)%10===0) k = (k+1)%5; const d = Math.floor(n/10**k)%10, val = d*10**k;
       if (l===2) return { t:'opc', pic:`<div class="eqbig">${String(n).split('').map((c,i)=>i===4-k?`<u style="color:#e53935">${c}</u>`:c).join('')}</div>`, p:'Quanto vale o algarismo vermelho?', s:'Quanto vale o algarismo sublinhado?', opts:tres(val,[d, d*10**((k+1)%5), d*10**((k+4)%5)]).map(v=>O(String(v), fmt(v))), ans:String(val), ok:`Vale ${fmt(val)}.`, dica:'Posição da direita para a esquerda: U, D, C, UM, DM.' };
       if (l===3){ const p = [10000,1000,100,10,1].map(x=>Math.floor(n/x)%10*x), i = rnd(0,4); return { t:'conta', p:'Complete a decomposição', s:`${n} é igual a quanto?`, eq:`${fmt(n)} = ${p.map((v,j)=>j===i?'{?}':fmt(v)).join(' + ')}`, ans:p[i], ok:p.map(fmt).join(' + '), dica:'Cada algarismo vale conforme a posição.' }; }
       const ant = Math.random()<.5, k2 = pick([1000,10000,100]);
@@ -200,7 +200,7 @@ window.TRILHA_CONTEUDO.push(api => {
       const ops = [['s', D.malha(C,R,cheia,{eixo:4,zoom:.9})], ['n', D.malha(C,R,(l===1?errado:torto),{eixo:4,zoom:.9})]];
       if (l===3) ops.push(['x', D.malha(C,R,errado,{eixo:4,zoom:.9})]);
       if (JSON.stringify(cheia.slice().sort())===JSON.stringify(errado.slice().sort())) return { t:'conta', pic:D.malha(C,R,meia,{eixo:4}), p:'Quantos quadradinhos terá a figura completa?', s:'Completando como num espelho, quantos quadradinhos ao todo?', eq:'{?}', ans:cheia.length, ok:`${cheia.length}.`, dica:'O espelho copia a mesma quantidade.' };
-      return { t:'opc', p:'Qual figura é <em>simétrica</em>?', s:'Em qual figura as duas metades se encaixam como num espelho na linha vermelha?', opts:shuffle(ops.map(([v,h])=>O(v,h))), ans:'s', ok:'Os dois lados são o reflexo um do outro.', dica:'Dobre na linha vermelha: os quadradinhos precisam coincidir.' };
+      return { t:'opc', p:'Qual figura é <em>simétrica</em>?', s:'Em qual figura as duas metades se encaixam como num espelho na linha vermelha?', opts:shuffle(ops.map(([v,h])=>O(v,h))), ans:'s', cls:'grandes', ok:'Os dois lados são o reflexo um do outro.', dica:'Dobre na linha vermelha: os quadradinhos precisam coincidir.' };
     } });
   const pri4 = U({ ano, id:'pri4', title:'Prismas e pirâmides', bncc:'EF04MA17', color:'#d81b60',
     intro:[ { p:'Prisma ou pirâmide?', s:'O prisma tem duas bases iguais, uma em cima e outra embaixo. A pirâmide tem uma base e termina numa ponta.', html:`<div class="objrow">${D.solido('paralelepipedo')}${D.solido('piramide')}</div>` } ],
