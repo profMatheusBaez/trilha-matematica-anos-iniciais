@@ -134,4 +134,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const fd1p=familia('fd1p', 'Família D', 2, ["da","de","di","do","du"], ["da-do","de-do","do-mi-nó"], 'B3 p.15');
   MOD(1,'Módulo 2 · Sílabas e as primeiras famílias',[sil1p,fb1p,fc1p,fd1p],'por');
 
+
+  /* M3 · CFP1 B4 p.16–17. */
+  const ff1p=familia('ff1p', 'Família F', 3, ["fa","fe","fi","fo","fu"], ["fa-ca","fo-ca","fi-ta","fo-go"], 'B4 p.16–17');
+  
+
 });
