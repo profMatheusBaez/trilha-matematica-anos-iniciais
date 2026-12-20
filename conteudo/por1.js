@@ -222,4 +222,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const qu1p=ortografia('qu1p', 'QUA, QUE e QUI', 6, [["qua-dro","qua",["ca","cua"]],["quei-jo","que",["ce","qe"]],["qui-a-bo","qui",["ci","qi"]],["a-quá-rio","quá",["cá","cuá"]]], "QUADRO tem QUA. QUEIJO começa com QUE.");
   MOD(1,'Módulo 6 · Letras especiais',[kwy1p,fh1p,cc1p,qu1p],'por');
 
+
+  /* M7 · CFP1 B13 p.61–64. */
+  const gg1p=ortografia('gg1p', 'GE, GI, GUE e GUI', 7, [["ge-lo","ge",["je","gue"]],["gi-ra-fa","gi",["ji","gui"]],["fo-gue-te","gue",["ge","güe"]],["gui-tar-ra","gui",["gi","güi"]]], "Compare GELO e FOGUETE: GE e GUE.");
+  
+
 });
