@@ -293,4 +293,24 @@ window.TRILHA_CONTEUDO.push(api => {
     return {t:'conta',p,s:p,pic:l===1?D.palavra(palavras):D.leitura(frase),eq:'{?}',ans:palavras.length,ok:`São ${palavras.length} palavras, separadas por espaços.`,dica:'Conte os grupos separados por espaços. Não conte o ponto.',ajuda:D.palavra(palavras)};
   });
 
+
+  /* M9 · EF01LP14. Intenção explícita na tela evita respostas ambíguas. */
+  const FALAS=[
+    {f:'O GATO DORMIU',s:'.',tipo:'contar algo',nome:'ponto final'},
+    {f:'BIA TEM UMA BOLA',s:'.',tipo:'contar algo',nome:'ponto final'},
+    {f:'ONDE ESTÁ A PIPA',s:'?',tipo:'fazer uma pergunta',nome:'ponto de interrogação'},
+    {f:'VOCÊ VIU O GATO',s:'?',tipo:'fazer uma pergunta',nome:'ponto de interrogação'},
+    {f:'QUE FLOR LINDA',s:'!',tipo:'mostrar admiração',nome:'ponto de exclamação'},
+    {f:'VIVA, GANHAMOS',s:'!',tipo:'mostrar alegria',nome:'ponto de exclamação'}
+  ];
+  const pon1p=unidade('pon1p','Pontuação','EF01LP14',9,[
+    passo('O ponto final termina uma frase que conta algo.',D.balao('A BOLA ROLOU.')),
+    passo('O ponto de interrogação marca uma pergunta.',D.balao('ONDE ESTÁ A BOLA?')),
+    passo('O ponto de exclamação pode mostrar alegria ou admiração.',D.balao('QUE BOLA LINDA!'))
+  ],l=>{
+    const f=pick(FALAS), p=l===1?`Para ${f.tipo}, use ${f.nome}. Toque no sinal.`:l===2?`Qual é o ${f.nome}?`:`Tuca quer ${f.tipo}. Qual sinal completa a fala?`;
+    return questao(p,{pic:D.balao(f.f+(l===1?f.s:' __')),opts:shuffle(['.','?','!']).map(x=>O(x,`<span style="font-size:calc(40px*var(--z))">${x}</span>`)),ans:f.s,cls:'mini',ok:`${f.f}${f.s} — ${f.nome}.`,dica:`Para ${f.tipo}, usamos ${f.nome}.`,ajuda:'. conta · ? pergunta · ! exclama'});
+  });
+  MOD(1,'Módulo 9 · Encontros e frases',[bl1p,br1p,fra1p,pon1p],'por');
+
 });
