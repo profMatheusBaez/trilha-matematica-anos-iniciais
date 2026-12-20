@@ -1,0 +1,80 @@
+# Instruções para a IA que assumir este projeto (ChatGPT, Codex, Claude ou outra)
+
+Leia este arquivo inteiro antes de mexer em qualquer coisa. Responda ao professor sempre em **português do Brasil**, curto e conversacional.
+
+## 1. O que é
+"Duolingo de matemática dos anos iniciais" do professor **Matheus** (GitHub `profMatheusBaez`).
+- Alunos do 1º ao 5º ano (6 a 11 anos). O 1º ano **não lê**: toda tela tem narração por voz.
+- Usado no laboratório da escola (PC, monitor 23", 1920×1080) e no celular em casa. Tudo tem que funcionar nos dois.
+- Site publicado: https://profmatheusbaez.github.io/trilha-matematica-anos-iniciais/ (GitHub Pages, branch `main`, pasta raiz). **Cada push na `main` republica o site.**
+- Conteúdo segue a BNCC (códigos EF0xMAyy em cada unidade).
+
+## 2. Método (obrigatório) — veja `skills/trilha-gamificada-escolar/SKILL.md`
+- Trilha estilo Duolingo. **Cada módulo = 4 unidades × 5 fases = 20 fases** (pedido do Matheus em 20/12/2026).
+- As 5 fases de toda unidade: **Conheça → Faça igual → Varie → Sem ajuda → Desafio** (a ajuda some aos poucos; o Desafio tem a corrida de kart).
+- **Vidas**: 5 corações por fase; errar perde um; acabou, a fase recomeça. Não perde vida no "Conheça". O professor pode desligar na tela inicial. (Isso substitui a regra antiga "sem vidas" da skill.)
+- Com sons e voz; sem timer; sem modal com blur; nunca mostrar "aperte 1 2 3" nas opções.
+- Nenhuma fase exige arrastar: tocar e depois tocar no destino.
+- Erro: a mesma questão volta mais tarde na fila, com dica.
+- Inspiração em mecânicas do GCompris (GPL): **só ideias**, código e arte próprios.
+- Estrutura herdada da "Corrida Matemática" do Matheus (mod do SuperTuxKart): config da lição (operação + nível) → gerador paramétrico → fila → ciclo de resposta → recompensa desacoplada.
+
+## 3. Como o código está organizado (sem build, HTML/JS puro)
+- `index.html`: motor inteiro (CSS + JS) + 1º ano módulos 1–5 com mecânicas próprias (cmp, dz, rt, mm, som, sub, dez, grp, seq).
+- `conteudo/desenhos.js`: desenhos SVG reutilizáveis em `api.D` (relógio, dinheiro, frações, malha, gráficos, sólidos, balança...).
+- `conteudo/ano1.js` … `ano5.js`: unidades de cada ano usando o **motor genérico**.
+- `sw.js`: PWA (offline). Ao adicionar arquivo novo, inclua em `FILES` e suba o número do `CACHE`.
+- Progresso no `localStorage` (chave `trilha-mat-1ano-v1`, objeto `P`: done, xp, prof, ano, semVidas).
+
+### Criar uma unidade nova (motor genérico)
+```js
+window.TRILHA_CONTEUDO.push(api => {
+  const { U, MOD, rnd, pick, shuffle, D } = api;
+  const u = U({ ano:3, id:'xyz3', title:'Título curto', bncc:'EF03MA07', color:'#00897b',
+    intro:[ { p:'Texto na tela', s:'Frase falada pela voz.', html:D.arranjo(3,4) } ],
+    gen(nivel){                     // nivel 1 = Faça igual, 2 = Varie, 3 = Sem ajuda, 4 = Desafio
+      const a = rnd(2,9), b = rnd(2,9);
+      return { t:'conta', p:'Quanto é?', s:`Quanto é ${a} vezes ${b}?`, eq:`${a} × ${b} = {?}`, ans:a*b,
+               ok:'frase de acerto', dica:'frase de ajuda no erro', ajuda:'dica visível no nível 1' };
+      // ou múltipla escolha:
+      // { t:'opc', pic:'<svg..>', p, s, opts:[{v:'12',h:'12'},{v:'15',h:'15'}], ans:'12', ok, dica, cls:'txt' }
+    } });
+  MOD(3, 'Módulo X · Nome', [u, /* mais 3 unidades */]);
+});
+```
+- `t:'conta'`: teclado numérico; confere sozinho quando o nº de dígitos digitados = dígitos da resposta. `virgula:true` mostra a tecla vírgula (resposta como `'3,5'`).
+- `t:'opc'`: tocar numa opção ou em qualquer elemento `[data-v]` do desenho.
+- `p` = texto na tela; `s` = frase falada. Sempre os dois.
+- Unidade abre quando a anterior do módulo termina; "Modo professor" libera tudo.
+
+## 4. Testes (rode antes de publicar)
+```bash
+npm i playwright   # se precisar
+node testes/fuzz.mjs                 # gera milhares de questões e confere respostas/opções (N=200 para mais)
+ANO=3 SHOTS=0 node testes/jogador.mjs          # joga todas as fases do 3º ano no PC e no celular
+UNID=tab3,div4 DEV=pc node testes/jogador.mjs  # só algumas unidades; prints em testes/prints/
+```
+O jogador erra de propósito uma vez por unidade para testar a dica e as vidas. Resultado esperado: `errors: none`.
+Revise os prints com o checklist de `skills/revisor-pedagogico-fpga-edu/SKILL.md` (nada cortado, nada sobreposto, legível no 23" e no celular).
+
+## 5. Fluxo de trabalho com o Matheus
+- Trabalhe na branch `desenvolvimento`; quando estiver testado, faça merge na `main` (publica).
+- Ele prefere: testar tudo localmente e publicar em blocos grandes (economiza tempo).
+- Mecânica ou animação NOVA: mostre o plano antes e espere o "pode".
+- Quando ele corrigir algo numa tela, procure o mesmo problema em todos os módulos e corrija tudo junto.
+- Correções que ele já fez: o alto-falante liga/desliga o som (repetir a fala é outro botão); no "ligar um a um" as frutas ficam empilhadas com ligações retas e paralelas.
+
+## 6. Situação em 20/12/2026 e o que falta
+- Publicado: 1º ao 5º ano, 45 módulos, 102 unidades, vidas.
+- **FALTA (pedido do Matheus): completar cada módulo até 4 unidades (20 fases).** Hoje a maioria tem 2 ou 3 unidades. Faltam ~78 unidades. Rode no navegador `__trilha.MODULES.map(m=>[m.ano,m.n,m.units.length])` para ver quais.
+  Sugestão: novas unidades em `conteudo/extraN.js` que acrescentam ao módulo existente:
+  `api.MODULES.find(m=>(m.ano||1)===ano && m.n.startsWith('Módulo 4 ')).units.push(u.id)`.
+  Use as habilidades BNCC do ano que ainda não têm unidade própria e problemas do dia a dia.
+- Em aberto: voz gravada x sintetizada; relatório do professor on-line; nome do app e mascote (hoje: Tuca, com Bia e Léo).
+
+## 7. Skills (método do professor)
+A pasta `skills/` tem as instruções que o Claude usava neste projeto. Leia como guia de estilo:
+- `trilha-gamificada-escolar` — método, estrutura da trilha, regras de interface (a mais importante).
+- `revisor-pedagogico-fpga-edu` — checklist de revisão de cada tela.
+- `webapp-testing` — testes com Playwright.
+- `offline-gamified-webapp` — padrões de app offline com gamificação.

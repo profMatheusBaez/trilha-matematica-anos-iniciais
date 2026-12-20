@@ -72,6 +72,12 @@ h2.sec{font-size:22px;margin:28px 4px 12px;font-weight:900}
 .icon svg{width:28px}
 .prog{flex:1;height:20px;border-radius:10px;background:#d4e6ef;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--ok);border-radius:10px;transition:width .4s}
+.vidas{display:flex;gap:3px;flex:none;align-items:center}
+.vidas svg{width:clamp(24px,2.2vw,32px);transition:transform .3s,opacity .3s}
+.vidas .vazio{opacity:.28;filter:grayscale(1)}
+.vidas .perdeu{animation:perde .7s}
+@keyframes perde{0%{transform:scale(1)}30%{transform:scale(1.5) rotate(-12deg)}60%{transform:scale(.7)}100%{transform:scale(1)}}
+.semvida .coracao svg{width:110px;animation:perde 1.2s}
 .phase-name{font-size:14px;color:var(--muted);font-weight:800;white-space:nowrap}
 .prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:2px 16px 8px;text-align:center;font-size:clamp(22px,3.2vw,38px);font-weight:900;line-height:1.15}
 .prompt .mini{width:clamp(44px,5vw,64px);flex:none}
@@ -85,6 +91,7 @@ h2.sec{font-size:22px;margin:28px 4px 12px;font-weight:900}
   .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:4px 12px 10px;gap:10px}
   .top{padding:10px 12px;gap:10px}.icon{width:46px;height:46px}
   .phase-name{display:none}
+  .vidas svg{width:20px}.vidas{gap:1px}
 }
 
 /* comparar */
@@ -385,6 +392,7 @@ const kid = (who) => who==='Bia'
 const kartSvg = `<svg viewBox="0 0 110 60"><rect x="10" y="22" width="86" height="22" rx="10" fill="#ff7043"/><path d="M30 22l10-12h26l10 12z" fill="#ff8a65"/><circle cx="53" cy="12" r="10" fill="#0097a7" stroke="#fff" stroke-width="2"/><circle cx="50" cy="10" r="2" fill="#fff"/><circle cx="57" cy="10" r="2" fill="#fff"/><path d="M51 15h5l-2.5 3z" fill="#ffb300"/><circle cx="28" cy="46" r="10" fill="#263238"/><circle cx="28" cy="46" r="4" fill="#90a4ae"/><circle cx="80" cy="46" r="10" fill="#263238"/><circle cx="80" cy="46" r="4" fill="#90a4ae"/><rect x="92" y="26" width="10" height="6" rx="2" fill="#ffd54f"/></svg>`;
 
 const ICON = {
+  heart:`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ef3b4f" stroke="#b71c2c" stroke-width="1.2"/><path d="M8 7.5q-2 .5-2 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
   close:`<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#5b7486" stroke-width="3" stroke-linecap="round"/></svg>`,
   mute:`<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#9bb0bd"/><path d="M16 9l6 6M22 9l-6 6" stroke="#e8780c" stroke-width="2.6" stroke-linecap="round"/></svg>`,
   replay:`<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1" stroke="#0097a7" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M3.5 3.5v5h5" stroke="#0097a7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -653,6 +661,7 @@ function home(){
     ${SOON.filter(x=>(x[2]||1)===ano).length?`<h2 class="sec">Em breve</h2>
     <div class="soon">${SOON.filter(x=>(x[2]||1)===ano).map(([m,t])=>`<div>${m}<b>${t}</b></div>`).join('')}</div>`:''}
     <div class="prof"><button class="sw" role="switch" aria-checked="${!P.mudo}" data-act="mute" aria-label="Som e voz"></button>Som e voz ${P.mudo?'desligados':'ligados'}</div>
+    <div class="prof" style="margin-top:12px"><button class="sw" role="switch" aria-checked="${!P.semVidas}" data-act="vidas" aria-label="Vidas"></button>Vidas (5 corações por fase) ${P.semVidas?'desligadas':'ligadas'}</div>
     <div class="prof" style="margin-top:12px"><button class="sw" role="switch" aria-checked="${P.prof}" data-act="prof" aria-label="Modo professor"></button>Modo professor: liberar todas as fases</div>
     <div class="note">Protótipo · voz sintetizada do aparelho · progresso salvo só neste navegador. <button data-act="reset" style="text-decoration:underline;color:inherit;font-size:13px">Apagar progresso</button></div>
   </main>`;
@@ -662,6 +671,25 @@ function home(){
    7) MOTOR DA FASE: fila, ciclo de resposta, recompensa desacoplada
    ===================================================================== */
 let L = null;               // estado da fase
+/* VIDAS: 5 corações por fase. Errou, perde um (a questão volta depois). Acabou, a fase recomeça.
+   Não perde vida no "Conheça" (é a explicação). O professor pode desligar na tela inicial. */
+const VIDAS = 5;
+const vidasOn = () => !P.semVidas && L && !INTROS[L.ph.kind];
+const vidasHtml = () => vidasOn() ? `<div class="vidas" id="vidas" aria-label="${L.vidas} vidas">${Array.from({length:VIDAS},(_,i)=>`<span class="${i<L.vidas?'':'vazio'}">${ICON.heart}</span>`).join('')}</div>` : '';
+function vidasPinta(perdeu){ const el = $('vidas'); if (!el) return; el.outerHTML = vidasHtml(); if (perdeu){ const s = $('vidas')?.children[L.vidas]; if (s) s.classList.add('perdeu'); } }
+function semVidas(){
+  hideHand(); try{speechSynthesis.cancel()}catch(e){}
+  const [u,pi] = [L.u, L.pi]; L.cleanup && L.cleanup(); L = null;
+  app.innerHTML = `<div class="end semvida" style="background:linear-gradient(160deg,#ff8a65,#e8780c)">
+    <div class="coracao">${ICON.heart}</div>
+    <h2>Acabaram as vidas!</h2>
+    <p style="font-size:22px;max-width:520px;text-align:center;margin:0">Errar faz parte de aprender. Vamos treinar esta fase de novo, com 5 vidas novinhas.</p>
+    <div class="row">
+      <button class="btn go" data-go="${u.id}:${pi}">Tentar de novo<span class="k">ENTER</span></button>
+      <button class="btn white" data-act="home">Voltar para a trilha</button>
+    </div></div>`;
+  SFX.bad(); say('Acabaram as vidas! Errar faz parte de aprender. Vamos tentar esta fase de novo.');
+}
 const listeners = [];       // recompensa só escuta acerto/erro
 const onResult = fn => listeners.push(fn);
 const emit = (ok) => listeners.forEach(fn => { try { fn(ok); } catch(e){} });
@@ -669,7 +697,7 @@ const emit = (ok) => listeners.forEach(fn => { try { fn(ok); } catch(e){} });
 function startPhase(uid, pi){
   audio();
   const u = UNITS.find(x=>x.id===uid), ph = u.phases[pi];
-  L = { u, pi, ph, queue:[], done:0, total:0, misses:0, streak:0, best:0, last:null, cur:null, state:'idle' };
+  L = { u, pi, ph, queue:[], done:0, total:0, misses:0, streak:0, best:0, last:null, cur:null, state:'idle', vidas:VIDAS };
   listeners.length = 0;
   if (INTROS[ph.kind]) return intro(INTROS[ph.kind]);
   L.total = ph.q;
@@ -687,6 +715,7 @@ function shell(stepTxt){
       <button class="icon" data-act="exit" aria-label="Sair da fase">${ICON.close}</button>
       <span class="phase-name">${L.u.title} · ${ph.n}</span>
       <div class="prog"><i id="prog" style="width:0%"></i></div>
+      ${vidasHtml()}
       <button class="icon" data-act="repeat" aria-label="Ouvir de novo" title="Ouvir de novo">${ICON.replay}</button>
       <button class="icon" data-act="mute" id="mutebtn" aria-pressed="${!!P.mudo}" aria-label="${P.mudo?'Ligar o som':'Desligar o som'}" title="${P.mudo?'Ligar o som':'Desligar o som'}">${P.mudo?ICON.mute:ICON.sound}</button>
     </div>
@@ -715,6 +744,7 @@ function result(ok, title, text){
   L.state = 'feedback'; hideHand();
   if (ok){ L.done++; L.streak++; L.best = Math.max(L.best, L.streak); SFX.ok(); }
   else { L.misses++; L.streak = 0; SFX.bad();
+         if (vidasOn()){ L.vidas = Math.max(0, L.vidas-1); vidasPinta(true); }
          const back = Object.assign({}, L.cur, {retry:true});      // a mesma questão volta, mas não logo em seguida
          L.queue.splice(Math.min(2, L.queue.length), 0, back); }
   emit(ok);
@@ -722,7 +752,7 @@ function result(ok, title, text){
   const fb = $('fb');
   fb.className = 'fb ' + (ok?'ok':'bad');
   fb.innerHTML = `<div class="msg">${mascot(ok?'happy':'think')}<div><b>${title}</b>${text||''}</div></div>
-    <button class="btn ${ok?'green':'orange'}" data-act="continue">${ok?'CONTINUAR':'ENTENDI'}<span class="k">ENTER</span></button>`;
+    <button class="btn ${ok?'green':'orange'}" data-act="continue">${ok?'CONTINUAR':L.vidas===0&&vidasOn()?'VER':'ENTENDI'}<span class="k">ENTER</span></button>`;
   fb.hidden = false;
   say(title + '. ' + (text||'').replace(/<[^>]+>/g,''));
 }
@@ -741,6 +771,7 @@ function finish(){
     <div class="row">
       <div class="chip"><b>+${xp}</b>XP</div>
       ${L.total?`<div class="chip"><b>${L.best}</b>acertos seguidos</div>`:''}
+      ${vidasOn()&&L.total?`<div class="chip"><b>${L.vidas} ${ICON.heart.replace('<svg','<svg style="width:26px;vertical-align:-4px"')}</b>vidas que sobraram</div>`:''}
     </div>
     <div class="row">
       ${nxt!==null?`<button class="btn go" data-go="${u.id}:${nxt}">Próxima: ${u.phases[nxt].n}<span class="k">ENTER</span></button>`:''}
@@ -1547,11 +1578,12 @@ document.addEventListener('click', e => {
     if (!L) home();
     return;
   }
-  if (a==='continue'){ L.cleanup && L.cleanup(); L.cleanup=null; return nextQ(); }
+  if (a==='continue'){ if (L.vidas===0 && vidasOn()) return semVidas(); L.cleanup && L.cleanup(); L.cleanup=null; return nextQ(); }
   if (a==='nextstep') return stepMove(1);
   if (a==='back') return stepMove(-1);
   if (a==='prof'){ P.prof = !P.prof; save(); return home(); }
-  if (a==='reset'){ P = { done:{}, xp:0, prof:P.prof, ano:P.ano }; save(); return home(); }
+  if (a==='vidas'){ P.semVidas = !P.semVidas; save(); return home(); }
+  if (a==='reset'){ P = { done:{}, xp:0, prof:P.prof, ano:P.ano, semVidas:P.semVidas }; save(); return home(); }
 });
 document.addEventListener('keydown', e => {
   if (/^[0-9]$/.test(e.key)) return keyIn(e.key);
