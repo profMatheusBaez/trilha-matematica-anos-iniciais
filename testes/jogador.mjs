@@ -15,6 +15,19 @@ let devs = { pc:{viewport:{width:1920,height:1080}}, cel:{viewport:{width:390,he
 if (process.env.DEV) devs = { [process.env.DEV]: devs[process.env.DEV] };
 const errs = [];
 const launch = process.env.CHROME ? { executablePath:process.env.CHROME, args:['--no-sandbox'] } : { args:['--no-sandbox'] };
+const LAYOUT = process.env.LAYOUT !== '0';
+const cortes = [];
+// algo da lição fica fora da tela? (parte da cena cortada, ou a página maior que a janela)
+const CORTE = () => {
+  const vw = innerWidth, vh = innerHeight, sc = document.getElementById('scene'); const out = [];
+  if (document.documentElement.scrollHeight > vh + 2 || document.documentElement.scrollWidth > vw + 2) out.push('página rola');
+  if (sc) { const r = sc.getBoundingClientRect();
+    if (sc.scrollHeight > sc.clientHeight + 3 || sc.scrollWidth > sc.clientWidth + 3) out.push(`cena ${sc.scrollWidth}x${sc.scrollHeight} > ${sc.clientWidth}x${sc.clientHeight}`);
+    for (const el of sc.querySelectorAll('svg,button,.eq,.basket,table,img,.gopt')) { const b = el.getBoundingClientRect(); if (!b.width) continue;
+      if (b.top < r.top-3 || b.bottom > r.bottom+3 || b.left < r.left-3 || b.right > r.right+3) { out.push('fora: '+(el.className.baseVal ?? el.className)); break; } } }
+  for (const id of ['pad','prompt']) { const e = document.getElementById(id); if (e && e.offsetParent){ const b = e.getBoundingClientRect(); if (b.bottom > vh+2 || b.right > vw+2) out.push(id+' fora'); } }
+  return out.join('; ');
+};
 const browser = await chromium.launch(launch);
 for (const [name, opt] of Object.entries(devs)) {
   const ctx = await browser.newContext(opt); const page = await ctx.newPage();
@@ -35,7 +48,7 @@ for (const [name, opt] of Object.entries(devs)) {
       for (let pi=0; pi<nph; pi++) {
         await page.evaluate(([u,i]) => __trilha.startPhase(u,i), [uid, pi]); await page.waitForTimeout(250);
         let s=0;
-        while (await page.locator('[data-act="nextstep"]').count()) { if (s<4) await shot(`a${ano}-${uid}${pi}-intro${s}`); await page.waitForTimeout(uid==='cmp'?2600:900); await clickSel('[data-act="nextstep"]'); s++; }
+        while (await page.locator('[data-act="nextstep"]').count()) { if (LAYOUT) { const c = await page.evaluate(CORTE); if (c) cortes.push(`${name} ${uid}${pi} intro${s}: ${c}`); } if (s<4) await shot(`a${ano}-${uid}${pi}-intro${s}`); await page.waitForTimeout(uid==='cmp'?2600:900); await clickSel('[data-act="nextstep"]'); s++; }
         let n=0, wrongDone=false;
         while (!(await page.locator('.end').count()) && n<80) {
           n++;
@@ -44,6 +57,7 @@ for (const [name, opt] of Object.entries(devs)) {
           if (st.state==='feedback') { if (n<4) await shot(`a${ano}-${uid}${pi}-fb${n}`); await clickSel('[data-act="continue"]'); continue; }
           const q = st.cur;
           if (n===1) await shot(`a${ano}-${uid}${pi}-q`);
+          if (LAYOUT) { const c = await page.evaluate(CORTE); if (c) { cortes.push(`${name} ${uid}${pi} q${n}: ${c}`); await page.screenshot({ path:`${OUT}/corte-${name}-${uid}${pi}-${n}.png` }); } }
           if (st.kind==='G') {
             const errar = pi===3 && !wrongDone;
             if (q.t==='conta') {
@@ -105,4 +119,5 @@ for (const [name, opt] of Object.entries(devs)) {
   await ctx.close();
 }
 await browser.close();
+if (LAYOUT) { fs.writeFileSync(path.join(OUT,'cortes.txt'), cortes.join('\n')); console.log('cortes:', cortes.length); }
 console.log('errors:', errs.length ? errs : 'none');

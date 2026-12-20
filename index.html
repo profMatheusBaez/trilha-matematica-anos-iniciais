@@ -2,8 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trilha de Matemática 1º ano</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trilha Mat">
+<link rel="apple-touch-icon" href="icone-180.png">
+<title>Trilha de Matemática · Anos iniciais</title>
 <meta name="claude:search" content="Protótipo de app de matemática para crianças do 1º ano no estilo Duolingo: uma trilha de fases com narração em voz. A criança compara pratos de frutas (tem mais, tem menos, tem igual) ligando uma fruta à outra e resolve contas de juntar num teclado numérico grande, terminando com uma mini-corrida de kart. Visual claro em azul-petróleo, com mascote, para PC e celular.">
 <meta name="theme-color" content="#0097a7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,7 +26,9 @@ svg{display:block}
 [hidden]{display:none!important}
 
 /* ---------- HOME ---------- */
-.home{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.home{max-width:1240px;margin:0 auto;padding:env(safe-area-inset-top) 16px 40px}
+.telacheia{display:flex;align-items:center;gap:12px;background:#fff;border:3px dashed var(--teal);border-radius:18px;padding:10px 14px;margin:12px 0;font-size:16px}
+.telacheia b{color:var(--teal2)}.telacheia .btn{flex:none}.telacheia .x{margin-left:auto;font-size:22px;padding:4px 10px}
 .hero{background:var(--teal);color:#fff;margin:0 -16px;padding:22px 24px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;border-radius:0 0 28px 28px}
 .hero .mascot{width:clamp(90px,14vw,150px)}
 .hero h1{margin:0;font-size:clamp(28px,4vw,46px);line-height:1.05;font-weight:900}
@@ -66,7 +73,7 @@ h2.sec{font-size:22px;margin:28px 4px 12px;font-weight:900}
 .note{font-size:13px;color:var(--muted);margin-top:8px}
 
 /* ---------- LESSON ---------- */
-.lesson{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--bg)}
+.lesson{position:fixed;inset:0;height:100dvh;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--bg)}
 .top{display:flex;align-items:center;gap:14px;padding:12px 16px}
 .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 var(--line);flex:none}
 .icon svg{width:28px}
@@ -82,10 +89,11 @@ h2.sec{font-size:22px;margin:28px 4px 12px;font-weight:900}
 .prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:2px 16px 8px;text-align:center;font-size:clamp(22px,3.2vw,38px);font-weight:900;line-height:1.15}
 .prompt .mini{width:clamp(44px,5vw,64px);flex:none}
 .prompt em{font-style:normal;color:var(--warn)}
+.prompt .legenda{flex-basis:100%;font-size:clamp(16px,1.6vw,24px);font-weight:700;color:#37505f;max-width:1100px;margin:0 auto}
 .prompt .step{font-size:14px;background:#fff;border-radius:10px;padding:3px 10px;color:var(--muted);font-weight:800;white-space:nowrap}
 .stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;padding:6px 20px 14px;min-height:0}
 .stage.full{grid-template-columns:minmax(0,1fr)}
-.scene{position:relative;background:#fff;border-radius:26px;box-shadow:0 4px 0 var(--line);min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.scene{position:relative;background:#fff;border-radius:26px;box-shadow:0 4px 0 var(--line);min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:safe center;justify-content:safe center;padding:14px}
 .panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
 @media (orientation:portrait),(max-width:820px){
   .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:4px 12px 10px;gap:10px}
@@ -301,7 +309,8 @@ button.pc:hover{transform:translateY(-3px)}
 .gopts.txt .gopt{font-size:clamp(20px,2vw,32px)}
 .gopts.fila{flex-wrap:nowrap;width:100%}.gopts.fila .gopt{min-width:0;flex:1 1 0;padding:6px}.gopts.fila .gopt .dsn{width:calc(120px*var(--z))!important}
 @media (orientation:portrait),(max-width:820px){.gopts.fila{gap:4px}.gopts.fila .gopt{padding:2px;border-width:3px}.gopts.fila .gopt .dsn{width:58px!important}.perto .gopt{flex:none!important;padding:2px;border-width:3px}.perto .gopt .dsn{width:48px!important}.perto .crianca{width:80px!important}.addscene .barras{max-height:30vh}}
-.perto .crianca{width:calc(110px*var(--z))!important;flex:none}.perto .gopt{min-width:0;padding:4px}.perto .gopt .dsn{width:calc(90px*var(--z))!important}
+.objrow.fila1{flex-wrap:nowrap;gap:clamp(6px,2vw,30px)}.objrow.fila1 .dsn{width:min(calc(130px*var(--z)),20vw)!important}
+.perto{padding:0 6px;justify-content:flex-start!important;gap:6px!important}.perto .crianca{width:calc(110px*var(--z))!important;flex:none}.perto .gopt{min-width:0;padding:4px}.perto .gopt .dsn{width:calc(90px*var(--z))!important}
 .linhas2{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px 18px;width:min(100%,900px)}.linhas2 b{font-size:clamp(20px,2.2vw,34px)}.linhas2 .dsn{justify-self:start}
 .gopts.mini .gopt{min-width:clamp(80px,7vw,120px);min-height:70px;font-size:clamp(24px,2.4vw,38px)}
 #scene .right{outline:5px solid var(--ok);outline-offset:2px;background:var(--okbg)}
@@ -640,10 +649,22 @@ const handEl = document.getElementById('hand');
 function hideHand(){ handEl.hidden = true; }
 function pointAt(el){ if(!el){ hideHand(); return; } const r = el.getBoundingClientRect(); handEl.style.left = (r.left + r.width*.5) + 'px'; handEl.style.top = (r.top + r.height*.55) + 'px'; handEl.hidden = false; }
 
+/* TELA CHEIA: Android/PC usam a Fullscreen API; o iPhone só fica em tela cheia pelo ícone na Tela de Início */
+const standalone = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+const ehIOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const toque = matchMedia('(pointer:coarse)').matches;
+function entrarTelaCheia(){ const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen; if (f && !document.fullscreenElement && !document.webkitFullscreenElement) { try { const r = f.call(d, { navigationUI:'hide' }); r && r.catch && r.catch(()=>{}); } catch(e){} } }
+function telaCheiaAviso(){
+  if (standalone() || sessionStorage.getItem('semAvisoTC')) return '';
+  if (ehIOS) return `<div class="telacheia">⬆<span><b>Tela cheia no iPhone:</b> toque em Compartilhar <b>⬆</b> e depois em <b>"Adicionar à Tela de Início"</b>. Abra o app pelo ícone.</span><button class="x" data-act="tcfechar" aria-label="Fechar">×</button></div>`;
+  if (toque && (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) return `<div class="telacheia"><button class="btn green" data-act="telacheia">⛶ Tela cheia</button><span>Para jogar com a tela toda. No menu do navegador também dá para <b>"Instalar app"</b>.</span><button class="x" data-act="tcfechar" aria-label="Fechar">×</button></div>`;
+  return '';
+}
 function home(){
   hideHand(); L = null;
   const nx = nextPhase(), dc = doneCount(), totalPhases = totalPh(), ano = P.ano||1;
   app.innerHTML = `<main class="home">
+    ${telaCheiaAviso()}
     <section class="hero">
       ${mascot('happy')}
       <div>
@@ -734,6 +755,16 @@ function shell(stepTxt){
   </div>`;
 }
 const $ = id => document.getElementById(id);
+/* AJUSTE À TELA: se o desenho da lição não cabe na cena (celular pequeno), encolhe até caber */
+function fitScene(){
+  const sc = $('scene'); if (!sc) return;
+  const alvo = [...sc.children].filter(e=>!e.classList.contains('track'));
+  alvo.forEach(e=>e.style.zoom='');
+  let z = 1;
+  const sobra = () => sc.scrollHeight > sc.clientHeight + 1 || sc.scrollWidth > sc.clientWidth + 1 || alvo.some(e=>e.scrollWidth > e.clientWidth + 1 || [...e.children].some(c=>c.scrollWidth > c.clientWidth + 1));
+  for (let k=0; k<14 && sobra() && z>0.4; k++){ z = +(z*0.92).toFixed(3); alvo.forEach(e=>e.style.zoom = z); }
+}
+addEventListener('resize', () => { clearTimeout(fitScene.t); fitScene.t = setTimeout(fitScene, 120); });
 function setPrompt(html, speech, mood){ $('prompt').innerHTML = `<span class="mini">${mascot(mood||'ok')}</span><span>${html}</span>`; say(speech); }
 function progress(){ const el=$('prog'); if(el) el.style.width = (L.total? L.done/L.total*100 : 0) + '%'; }
 
@@ -745,6 +776,7 @@ function nextQ(){
   L.state = 'pergunta';
   progress();
   RENDER[L.ph.kind](L.cur);
+  fitScene(); setTimeout(fitScene, 450);
 }
 
 /* ciclo: pergunta → respondendo → certo/errado → próxima */
@@ -1115,10 +1147,11 @@ function showStep(){
   hideHand(); L.cleanup && L.cleanup(); L.cleanup = null;
   $('fb').hidden = true;
   $('stage').classList.add('full'); $('panel').hidden = true;
-  $('prompt').innerHTML = `<span class="mini">${mascot()}</span><span>${st.p}</span><span class="step">passo ${L.step+1} de ${n}</span>`;
+  $('prompt').innerHTML = `<span class="mini">${mascot()}</span><span>${st.p}</span><span class="step">passo ${L.step+1} de ${n}</span>${st.s?`<span class="legenda">${st.s}</span>`:''}`;
   say(st.s);
   $('scene').innerHTML = I.html(st);
   I.depois && I.depois(st, I);
+  fitScene(); setTimeout(fitScene, 450);
   const fb = $('fb');
   fb.className = 'fb intro';
   fb.innerHTML = `<button class="btn white" data-act="back" ${L.step===0?'style="visibility:hidden"':''} aria-label="Voltar">←</button>
@@ -1574,7 +1607,7 @@ RENDER.G = (q) => {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-go],[data-act],[data-k],[data-ano]'); if (!t) return;
   if (t.dataset.ano){ P.ano = +t.dataset.ano; save(); SFX.tap(); return home(); }
-  if (t.dataset.go){ const [u,i] = t.dataset.go.split(':'); return startPhase(u, +i); }
+  if (t.dataset.go){ if (toque && !ehIOS) entrarTelaCheia(); const [u,i] = t.dataset.go.split(':'); return startPhase(u, +i); }
   if (t.dataset.k) return keyIn(t.dataset.k);
   const a = t.dataset.act;
   if (a==='exit' || a==='home'){ try{speechSynthesis.cancel()}catch(e){} L&&L.cleanup&&L.cleanup(); return home(); }
@@ -1590,6 +1623,8 @@ document.addEventListener('click', e => {
   if (a==='continue'){ if (L.vidas===0 && vidasOn()) return semVidas(); L.cleanup && L.cleanup(); L.cleanup=null; return nextQ(); }
   if (a==='nextstep') return stepMove(1);
   if (a==='back') return stepMove(-1);
+  if (a==='telacheia'){ entrarTelaCheia(); return; }
+  if (a==='tcfechar'){ sessionStorage.setItem('semAvisoTC','1'); return home(); }
   if (a==='prof'){ P.prof = !P.prof; save(); return home(); }
   if (a==='vidas'){ P.semVidas = !P.semVidas; save(); return home(); }
   if (a==='reset'){ P = { done:{}, xp:0, prof:P.prof, ano:P.ano, semVidas:P.semVidas }; save(); return home(); }

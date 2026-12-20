@@ -137,7 +137,7 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){
       const x = rnd(1,6), y = rnd(1,6), rots = ['A','B','C'];
       if (l<=2){ const ans = `(${x}, ${y})`, ops = [...new Set([ans, `(${y}, ${x})`, `(${x+1}, ${y})`, `(${x}, ${Math.max(0,y-1)})`])].slice(0,3);
-        return { t:'opc', pic:D.plano(7,[{x,y,cor:'#e53935'}]), p:'Quais são as coordenadas do ponto?', s:'Quais são as coordenadas do ponto vermelho? Primeiro o eixo de baixo, depois o do lado.', opts:shuffle(ops).map(o=>O(o,o)), ans, cls:'txt', ok:ans, dica:'Primeiro o número de baixo (horizontal), depois o do lado (vertical).' }; }
+        return { t:'opc', pic:D.plano(7,[{x,y,cor:'#e53935'}]), p:'Coordenadas do ponto vermelho? (primeiro o eixo de baixo)', s:'Quais são as coordenadas do ponto vermelho? Primeiro o eixo de baixo, depois o do lado.', opts:shuffle(ops).map(o=>O(o,o)), ans, cls:'txt', ok:ans, dica:'Primeiro o número de baixo (horizontal), depois o do lado (vertical).' }; }
       if (l===3){ const pts = []; while (pts.length<3){ const p = { x:rnd(0,6), y:rnd(0,6) }; if (!pts.some(q=>q.x===p.x&&q.y===p.y)) pts.push(p); } pts.forEach((p,i)=>{ p.rot = rots[i]; p.cor = ['#e53935','#1e88e5','#43a047'][i]; });
         const i = rnd(0,2); return { t:'opc', pic:D.plano(7,pts), p:`Qual ponto está em (${pts[i].x}, ${pts[i].y})?`, s:`Qual ponto está na posição ${pts[i].x}, ${pts[i].y}?`, opts:rots.map(r=>O(r,r)), ans:rots[i], cls:'mini', ok:`${rots[i]}.`, dica:'Ande no eixo de baixo e depois suba.' }; }
       const dx = rnd(1,3), dy = rnd(1,3), x0 = rnd(0,3), y0 = rnd(0,3);
