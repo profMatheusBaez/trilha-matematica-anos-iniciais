@@ -94,7 +94,7 @@ window.TRILHA_CONTEUDO.push(api => {
       return { t:'opc', p:`Qual é múltiplo de ${k}?`, s:`Qual destes números divide por ${k} sem sobrar?`, opts:shuffle([sim, ...al.slice(0,2)]).map(v=>O(String(v),String(v))), ans:String(sim), cls:'txt', ok:`${sim} = ${k} × ${sim/k}.`, dica:`Divida cada um por ${k} e veja qual não sobra nada.` }; } });
   const eqd4 = U({ ano, id:'eqd4', title:'Os dois lados iguais', bncc:'EF04MA14, EF04MA15', color:'#1565c0',
     intro:[ { p:'35 + ? = 50 − 5', s:'O sinal de igual é como uma balança equilibrada. Do lado direito, cinquenta menos cinco dá quarenta e cinco. Então trinta e cinco mais dez equilibra.', html:`${D.balanca('35 + ?','50 − 5',0)}<div class="eqbig">35 + 10 = 50 − 5</div>` } ],
-    gen(l){ const a = rnd(10, l<=2?50:200), b = rnd(5, 60), c = rnd(2, 30), dir = a+b;
+    gen(l){ const a = rnd(10, l<=2?50:200), b = rnd(5, 60), dir = a+b, c = rnd(2, Math.min(30,dir));
       if (l<=2) return { t:'conta', p:'Equilibre a igualdade', s:`${a} mais quanto é igual a ${dir+c} menos ${c}?`, eq:`${a} + {?} = ${dir+c} − ${c}`, ans:b, ok:`Os dois lados dão ${dir}.`, dica:`Calcule o lado direito primeiro: ${dir+c} − ${c}.` };
       if (l===3){ const x = rnd(2,9), y = rnd(2,9); return { t:'conta', p:'Equilibre a igualdade', s:`${x} vezes ${y*2} é igual a ${x*2} vezes quanto?`, eq:`${x} × ${y*2} = ${x*2} × {?}`, ans:y, ok:`Os dois lados dão ${x*y*2}.`, dica:'Se um fator dobra, o outro cai pela metade.' }; }
       return { t:'conta', p:'Equilibre a igualdade', s:`Quanto falta? ${a} mais ${b} é igual a quanto mais ${c}?`, eq:`${a} + ${b} = {?} + ${c}`, ans:dir-c, ok:`Os dois lados dão ${dir}.`, dica:`Some ${a} + ${b} e tire ${c}.` }; } });
