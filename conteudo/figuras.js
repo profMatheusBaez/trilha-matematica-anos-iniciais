@@ -144,6 +144,8 @@ window.TRILHA_CONTEUDO.push(api => {
   F.peixe = fish('#ffb74d');
   F.telefone = path('M22 15q15-6 20 14l-6 18q12 28 34 35l19-9q20 2 18 22-7 23-30 17Q13 88 8 35q-3-16 14-20z','#66bb6a');
 
+  F.coelho = ellipse(41,29,13,25,'#fff8e1')+ellipse(79,29,13,25,'#fff8e1')+ellipse(41,29,5,18,'#ef9a9a')+ellipse(79,29,5,18,'#ef9a9a')+ellipse(60,76,39,34,'#fff8e1')+eye(45,68)+eye(75,68)+path('M54 83h12l-6 7z','#ef9a9a')+rect(50,94,10,13,'#fff',1)+rect(60,94,10,13,'#fff',1);
+  F.alface = path('M60 110Q9 112 14 80-20 60 17 42 4 10 40 22 60-8 78 21 117 8 106 42 138 63 106 80q2 31-46 30z','#81c784')+path('M60 109V27M60 77L29 46m31 18l29-27M60 91l35-23m-35 32L24 76');
   D.figNomes = Object.freeze([...antigos, ...Object.keys(F)]);
   D.fig = (nome,tam=110) => {
     if (antigos.includes(nome)) return D.objeto(nome,tam);
