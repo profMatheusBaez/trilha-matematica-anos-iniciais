@@ -2,6 +2,12 @@
 
 Este plano é para a IA que vai continuar o projeto (ChatGPT, Codex ou outra). **Leia antes o [`AGENTS.md`](../AGENTS.md)** e a skill [`skills/trilha-gamificada-escolar`](../skills/trilha-gamificada-escolar/SKILL.md).
 
+> **Plano detalhado (use este):** pasta [`docs/plano/`](plano/).
+> 1. [`00-MOTOR-E-CODIGO.md`](plano/00-MOTOR-E-CODIGO.md): como o código funciona, desenhos que existem, modelos para copiar e testes.
+> 2. [`6ano.md`](plano/6ano.md), [`7ano.md`](plano/7ano.md), [`8ano.md`](plano/8ano.md), [`9ano.md`](plano/9ano.md): cada unidade com as páginas do livro, os tipos de exercício, o Conheça e o que cada nível (N1–N4) pede.
+>
+> Este arquivo é o resumo. Se algo aqui for diferente do detalhado, vale o detalhado.
+
 Fontes usadas:
 - BNCC 6º–9º ano, a partir dos planejamentos do prof. Leonardo Portal que o Matheus enviou.
 - Caderno do Futuro, 6º–9º ano (IBEP), como banco de exercícios.
