@@ -63,4 +63,15 @@ window.TRILHA_CONTEUDO.push(api => {
     return questao(p,{pic:l===2?D.leitura(c):D.fig(w.nome)+(l===1?D.letras(w.nome,0):''),opts:txt3(c.toUpperCase(),['B','D','P','G','M','S','L','F']),ans:c.toUpperCase(),cls:'txt',ok:`${c.toUpperCase()} e ${c}: a mesma letra.`,dica:`${w.nome.toUpperCase()} começa com ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
   });
 
+
+  /* M1 · CFP1 B2 p.6–8. */
+  const vog1p = unidade('vog1p','Vogais','EF01LP07, EF01LP08',1,[
+    passo('UVA começa com U.',D.fig('uva')+D.letras('UVA',0)),
+    passo('A, E, I, O e U são vogais.',D.palavra(['A','E','I','O','U']))
+  ],l=>{
+    const w=pick(BANCO.filter(w=>['abelha','elefante','ilha','ovo','uva','urso','anel'].includes(w.nome))), c=w.nome[0];
+    if(l===4) return questao('Qual nome começa com a vogal destacada?',{pic:D.letras(c,0),opts:figuras(w.nome,n=>'aeiou'.includes(n[0])&&n[0]!==c),ans:w.nome,cls:'cenas',ok:w.nome.toUpperCase(),dica:`${w.nome.toUpperCase()} começa com ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
+    return questao(l===3?'Complete o nome com a primeira vogal.':'Qual é a primeira vogal do nome do desenho?',{pic:D.fig(w.nome)+(l===1?D.letras(w.nome,0):l===3?D.leitura('_'+w.nome.slice(1).toUpperCase()):''),opts:txt3(c,['a','e','i','o','u']),ans:c,cls:'txt',ok:w.nome.toUpperCase(),dica:`A primeira letra de ${w.nome.toUpperCase()} é ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
+  });
+
 });
