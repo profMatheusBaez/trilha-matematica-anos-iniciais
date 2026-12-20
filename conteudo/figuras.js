@@ -32,7 +32,7 @@ window.TRILHA_CONTEUDO.push(api => {
   F['dominó'] = rect(29,9,62,102,'#fff',9)+path('M30 60h60')+circle(60,32,5,ink)+circle(46,77,5,ink)+circle(74,95,5,ink);
   F.faca = path('M59 15q40 14 5 69H48V24z','#cfd8dc')+rect(44,76,22,36,'#8d6e63',5);
   F.foca = path('M21 85Q7 26 45 23q31 0 29 42l36 23-22 12-20-7-29 8z','#90a4ae')+ellipse(37,48,24,20,'#b0bec5')+eye(27,42)+eye(46,42)+path('M31 53h13l-7 7z',ink)+path('M12 53h16m-13 9l14-5m15-4h19m-18 4l17 6M39 89l23 15');
-  F.fita = ellipse(60,39,35,22,'#ef5350')+ellipse(60,39,17,10,'#fff')+path('M25 40v52q30 27 70 0V40M84 83q-4 23 28 25','#ef5350');
+  F.fita = path('M17 40v34q30 29 69 0V40z','#ffcc80')+ellipse(51,40,34,23,'#ffe082')+ellipse(51,40,19,12,'#fff')+path('M85 44v35q0 17 25 16v16q-42 4-42-31V58','#ffe082');
   F.fogo = path('M58 9q8 34 28 45l9-18q32 65-33 74Q2 104 22 53l15 14q-2-35 21-58z','#ff7043')+path('M60 55q-24 27-6 46 31 2 22-24z','#ffe082');
   F.gato = cat('#ffcc80');
   F.gota = path('M60 9Q8 69 31 98q30 30 58 0Q113 69 60 9z','#4fc3f7')+path('M36 75q-6 12 6 20','none','stroke="#fff" stroke-width="7"');
@@ -71,11 +71,10 @@ window.TRILHA_CONTEUDO.push(api => {
   F.tucano = bird(ink)+path('M85 30q28-14 32 19L94 60z','#ffb74d')+ellipse(67,76,14,19,'#fff');
   F['xícara'] = path('M85 42q34-8 23 22L89 73')+ellipse(60,103,47,8,'#90caf9')+path('M27 39h62v37q-4 25-31 25-29 0-31-25z','#90caf9')+ellipse(58,39,31,8,'#6d4c41');
   F.xarope = bottle('#ffb74d')+path('M50 73h20m-10-8v16','none','stroke="#ef5350" stroke-width="5"')+ellipse(106,87,8,12,'#cfd8dc')+path('M106 99v14');
-  F.xadrez = rect(10,10,100,100,'#fff',1)+Array.from({length:16},(_,i)=>((i%4+Math.floor(i/4))%2===0?rect(10+i%4*25,10+Math.floor(i/4)*25,25,25,'#455a64',0):'')).join('');
+  F.xadrez = rect(8,8,104,104,'#fff',1)+Array.from({length:64},(_,i)=>((i%8+Math.floor(i/8))%2===0?rect(8+i%8*13,8+Math.floor(i/8)*13,13,13,'#455a64',0):'')).join('')+path('M39 29h10v12h8V29h8v12h8V29h10v25H73v30l12 12H37l12-12V54H39z','#fff8e1');
   F['zíper'] = rect(23,8,74,104,'#90caf9',2)+path('M52 8v104m16-104v104')+Array.from({length:8},(_,i)=>rect(i%2?53:60,12+i*12,8,6,'#cfd8dc',0)).join('')+rect(49,35,23,32,'#cfd8dc',4)+rect(54,42,13,16,'#fff',3);
   F.zebra = F.cavalo.replaceAll('#bc8b63','#fff')+path('M30 53l12 31m4-36l12 38m4-39l12 34m8-57l15 6m-16 7l20 6','none','stroke-width="7"');
   F.abelha = ellipse(40,32,20,24,'#b3e5fc')+ellipse(80,32,20,24,'#b3e5fc')+ellipse(60,70,37,27,'#ffdf58')+path('M49 47v46m20-46v46','none','stroke-width="10"')+eye(88,65)+path('M23 71L7 76l17 6z',ink);
-  F['zangão'] = F.abelha.replaceAll('#ffdf58','#ffb74d')+path('M83 48l7-17m-5 16l15-11');
   F.elefante = ellipse(57,68,37,31,'#90a4ae')+path('M27 83v27h17V85m28 0v25h17V79','#90a4ae')+circle(77,42,25,'#90a4ae')+ellipse(56,41,22,29,'#b0bec5')+path('M95 42v40q12 20 19-2','none','stroke="#90a4ae" stroke-width="14"')+eye(85,36);
   F.ilha = ellipse(60,96,53,16,'#4fc3f7')+ellipse(60,90,37,13,'#ffe082')+path('M57 88Q69 53 55 32','none','stroke="#a1887f" stroke-width="9"')+path('M55 34Q20 10 14 41q18-11 41-7Q30 52 25 65q24-5 30-31Q86 3 108 32q-26-5-53 2 37 4 40 26-23-16-40-26z','#66bb6a');
   F.ovo = path('M60 11C23 11 7 108 60 109c54 0 35-98 0-98z','#fff8e1');
@@ -83,7 +82,6 @@ window.TRILHA_CONTEUDO.push(api => {
   F.urso = circle(31,25,17,'#a1887f')+circle(88,25,17,'#a1887f')+ellipse(60,64,44,43,'#a1887f')+eye(43,53)+eye(77,53)+ellipse(60,78,24,18,'#d7ccc8')+ellipse(60,72,9,6,ink)+path('M60 79v9m-9 0q9 7 18 0');
   F['helicóptero'] = path('M8 15h105M60 15v20M30 97h65M40 84v13m39-13v13')+ellipse(64,60,39,27,'#ffb74d')+path('M28 54L8 34v35l23 4z','#ffb74d')+path('M67 35v29h34Q102 41 67 35z','#b3e5fc');
   F['hipopótamo'] = circle(33,22,12,'#b0bec5')+circle(86,22,12,'#b0bec5')+ellipse(60,55,38,36,'#b0bec5')+eye(42,44)+eye(77,44)+ellipse(60,79,48,29,'#cfd8dc')+circle(34,72,5,ink)+circle(86,72,5,ink)+path('M28 91h64')+rect(41,92,12,14,'#fff',2)+rect(68,92,12,14,'#fff',2);
-  F.hiena = cat('#bcaaa4','M27 40Q13 5 39 17l9 13M74 29q16-31 26-13l-7 24')+[[36,76],[55,95],[76,80],[68,26],[30,50]].map(([x,y])=>circle(x,y,4,'#795548')).join('');
   F.cenoura = path('M45 34q18-18 36 7l-50 71z','#ff9800')+path('M55 31L38 9m27 21L69 7m4 29L95 12','none','stroke="#66bb6a" stroke-width="10"')+path('M45 53l18 7m-25 9l16 5');
   F.cidade = rect(8,37,30,70,'#90caf9',1)+rect(44,13,31,94,'#ffcc80',1)+rect(81,45,30,62,'#a5d6a7',1)+[20,56,93].map((x,i)=>[52,70,88].map(y=>rect(x,y-(i===1?20:0),9,10,'#fff',1)).join('')).join('');
   F['laço'] = path('M53 48Q1 5 11 72q8 24 42-8L28 108l26-8 7-35 7 35 26 8-27-44q43 34 45 2 4-56-45-18z','#f48fb1')+circle(60,57,13,'#ec407a');
@@ -162,7 +160,7 @@ window.TRILHA_CONTEUDO.push(api => {
   F.jegue = F.cavalo.replaceAll('#bc8b63','#b0bec5')+path('M83 23L75 3l14 17m6 4l3-20 7 25','#b0bec5');
   F.joaninha = circle(60,66,40,'#ef5350')+circle(60,25,17,ink)+path('M60 37v69M49 15L38 5m33 10l11-10')+[[40,52],[80,52],[35,77],[85,77],[46,94],[74,94]].map(([x,y])=>circle(x,y,6,ink)).join('');
   F.juba = F['leão']+path('M7 18l22 5m-7-8l7 8-9 5','none','stroke="#e65100"');
-  F.violino = path('M78 8l14 7-17 41q15 15 1 22 20 19-6 33-23 15-37-8-8-15 8-26-12-13 6-22l20-3z','#bc8b63')+path('M46 93l37-70M96 29l-7 77','none','stroke-width="5"');
+  F.violino = path('M44 47q-20 0-17 15 3 13 13 9-1 11-17 14-4 26 37 26 39 0 35-26-16-3-17-14 10 4 13-9 3-15-17-15z','#bc8b63')+rect(54,17,12,55,'#8d6e63',2)+rect(51,6,18,19,'#bc8b63',4)+path('M47 12h5m16 7h7M43 81q-8 5-3 13m39-13q8 5 3 13M53 88h15M59 29v67M104 18v91','none','stroke-width="3"');
   F['vulcão'] = path('M8 111L46 42h28l38 69z','#a1887f')+path('M46 42h28l10 30-16-5-9 18-10-17-18 1z','#ff7043')+path('M51 27L39 8m26 18l3-21m10 24l20-17','none','stroke="#ff7043" stroke-width="7"');
   F.tijolo = path('M12 44l24-26h63l10 18v53l-25 20H12z','#ef9a9a')+path('M12 44h72l25-8M84 44v65M29 31h16m9 0h16m9 0h15','none','stroke-width="6"');
   D.figNomes = Object.freeze([...antigos, ...Object.keys(F)]);

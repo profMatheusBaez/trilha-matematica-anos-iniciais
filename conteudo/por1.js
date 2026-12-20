@@ -10,7 +10,7 @@ window.TRILHA_CONTEUDO.push(api => {
   const O = (v,h=v,a=v) => ({v,h,a});
   const passo = (p,html) => ({p,s:p,html});
   const ficha = sil => ({nome:sil.replaceAll('-',''),sil:sil.split('-')});
-  const BANCO = ['bo-la','bo-ne-ca','ba-na-na','bu-le','ca-sa','co-po','cu-bo','da-do','de-do','do-mi-nó','fa-ca','fo-ca','fi-ta','fo-go','ga-to','go-ta','ga-lo','ja-ne-la','ji-pe','ja-ca-ré','la-ta','le-ão','lu-pa','lu-a','ma-la','me-sa','mi-lho','mo-la','mu-ro','na-vi-o','nu-vem','na-riz','pa-to','pi-pa','pe-ra','po-te','ra-to','re-de','ro-da','rá-di-o','sa-po','si-no','so-pa','se-lo','ta-tu','to-ma-te','va-ca','ve-la','tu-ca-no','xa-drez','xí-ca-ra','xa-ro-pe','ze-bra','zí-per','zan-gão','a-be-lha','e-le-fan-te','i-lha','o-vo','u-va','ur-so','he-li-cóp-te-ro','hi-po-pó-ta-mo','ce-nou-ra','ci-da-de','la-ço','po-ço','a-çú-car','qua-dro','quei-jo','qui-a-bo','a-quá-rio','ge-lo','gi-ra-fa','fo-gue-te','gui-tar-ra','car-ro','a-ra-ra','por-ta','ár-vo-re','pás-sa-ro','os-so','vas-sou-ra','ro-sa','cha-ve','chi-ne-lo','ni-nho','fo-lha','con-cha','lâm-pa-da','tam-pa','pen-te','tin-ta','pão','ma-çã','li-mão','a-vi-ão','co-ra-ção','mãe','a-nel','sol','fu-nil','pul-ga','tá-xi','e-xa-me','blu-sa','cli-pe','flor','glo-bo','plan-ta','pra-to','bró-co-lis','cra-vo','dra-gão','gri-lo','trem','li-vro','pa-lha-ço','ca-chor-ro','pei-xe','te-le-fo-ne'].map(ficha);
+  const BANCO = ['bo-la','bo-ne-ca','ba-na-na','bu-le','ca-sa','co-po','cu-bo','da-do','de-do','do-mi-nó','fa-ca','fo-ca','fi-ta','fo-go','ga-to','go-ta','ga-lo','ja-ne-la','ji-pe','ja-ca-ré','la-ta','le-ão','lu-pa','lu-a','ma-la','me-sa','mi-lho','mo-la','mu-ro','na-vi-o','nu-vem','na-riz','pa-to','pi-pa','pe-ra','po-te','ra-to','re-de','ro-da','rá-di-o','sa-po','si-no','so-pa','se-lo','ta-tu','to-ma-te','va-ca','ve-la','tu-ca-no','xa-drez','xí-ca-ra','xa-ro-pe','ze-bra','zí-per','a-be-lha','e-le-fan-te','i-lha','o-vo','u-va','ur-so','he-li-cóp-te-ro','hi-po-pó-ta-mo','ce-nou-ra','ci-da-de','la-ço','po-ço','a-çú-car','qua-dro','quei-jo','qui-a-bo','a-quá-rio','ge-lo','gi-ra-fa','fo-gue-te','gui-tar-ra','car-ro','a-ra-ra','por-ta','ár-vo-re','pás-sa-ro','os-so','vas-sou-ra','ro-sa','cha-ve','chi-ne-lo','ni-nho','fo-lha','con-cha','lâm-pa-da','tam-pa','pen-te','tin-ta','pão','ma-çã','li-mão','a-vi-ão','co-ra-ção','mãe','a-nel','sol','fu-nil','pul-ga','tá-xi','e-xa-me','blu-sa','cli-pe','flor','glo-bo','plan-ta','pra-to','bró-co-lis','cra-vo','dra-gão','gri-lo','trem','li-vro','pa-lha-ço','ca-chor-ro','pei-xe','te-le-fo-ne'].map(ficha);
   const txt3 = (certa,erradas) => shuffle([certa,...shuffle([...new Set(erradas)].filter(x=>x!==certa)).slice(0,2)]).map(v=>O(v,v.toUpperCase()));
   const desenho = nome => O(nome,D.fig(nome,110),nome);
   const figuras = (nome,filtro=()=>true,preferidas=[]) => {
@@ -199,7 +199,7 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* M5 · CFP1 B7. */
-  const fz1p=familia('fz1p', 'Família Z', 5, ["za","ze","zi","zo","zu"], ["ze-bra","zí-per","zan-gão"], 'B7');
+  const fz1p=familia('fz1p', 'Família Z', 5, ["za","ze","zi","zo","zu"], ["ze-bra","zí-per"], 'B7');
   MOD(1,'Módulo 5 · Famílias S, T, V, X, Z',[fs1p,ft1p,fx1p,fz1p],'por');
 
 
