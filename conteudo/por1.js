@@ -194,4 +194,17 @@ window.TRILHA_CONTEUDO.push(api => {
   const fz1p=familia('fz1p', 'Família Z', 5, ["za","ze","zi","zo","zu"], ["ze-bra","zí-per","zan-gão"], 'B7');
   MOD(1,'Módulo 5 · Famílias S, T, V, X, Z',[fs1p,ft1p,fx1p,fz1p],'por');
 
+
+  /* M6 · CFP1 B9 p.47–49. Nomes fictícios para estudar K, W, Y. */
+  const NOMES_KWY=['Kauê','Karina','Wesley','William','Yara','Yasmin'];
+  const kwy1p=unidade('kwy1p','K, W e Y em nomes','EF01LP10, EF01LP11',6,[
+    passo('K, W e Y também fazem parte do alfabeto.',D.palavra(['K','W','Y'])),
+    passo('Veja nomes que começam com essas letras.',D.leitura('Kauê · Wesley · Yara'))
+  ],l=>{
+    const nome=pick(NOMES_KWY), c=nome[0];
+    if(l===4){const letras=['K','W','Y'], alvo=pick(letras), ops=letras.map(x=>pick(NOMES_KWY.filter(n=>n[0]===x)));const ans=ops.find(x=>x[0]===alvo);return questao(`Qual nome começa com ${alvo}?`,{opts:shuffle(ops).map(x=>O(x,x)),ans,cls:'txt',ok:ans,dica:`Observe a primeira letra: ${alvo}.`,ajuda:D.letras(alvo)});}
+    const p=l===1?`Qual é a primeira letra de ${nome}?`:l===2?'Qual maiúscula combina com a minúscula?':`Complete o nome ${nome}.`;
+    return questao(p,{pic:l===2?D.leitura(c.toLowerCase()):l===3?D.leitura('_'+nome.slice(1)):D.letras(nome,0),opts:txt3(c,['K','W','Y']),ans:c,cls:'txt',ok:`${nome} começa com ${c}.`,dica:`Maiúscula e minúscula: ${c} e ${c.toLowerCase()}.`,ajuda:D.letras(nome,0)});
+  });
+
 });
