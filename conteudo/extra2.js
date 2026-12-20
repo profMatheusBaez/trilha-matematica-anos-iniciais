@@ -20,8 +20,8 @@ window.TRILHA_CONTEUDO.push(api => {
     intro:[ { p:'Trezentos e quarenta e cinco', s:'Trezentos são três centenas. Quarenta são quatro dezenas. Cinco são cinco unidades. Escreve-se três, quatro, cinco.', html:`<div class="eqbig">trezentos e quarenta e cinco = 345</div>` } ],
     gen(l){ const n = [rnd(20,99), rnd(100,199), rnd(200,999), rnd(101,999)][l-1];
       if (l===4){ const c = Math.floor(n/100), d = Math.floor(n/10)%10, u = n%10; const al = [c*100+u*10+d, c*100+u, c*10+d, n+100, n-100].filter(v=>v!==n && v>0);
-        return { t:'opc', p:`<em>${ext(n)}</em>`, s:`Qual é o número ${ext(n)}?`, opts:OP(n, al), ans:String(n), cls:'txt', ok:`${ext(n)} = ${n}.`, dica:'Centenas, depois dezenas, depois unidades.' }; }
-      return { t:'conta', p:`<em>${ext(n)}</em>`, s:`Escreva com algarismos: ${ext(n)}.`, eq:'{?}', ans:n, ok:`${n}.`, dica:'Primeiro as centenas, depois as dezenas, depois as unidades.' }; } });
+        return { t:'opc', pic:`<div class="eqbig" style="color:#e8780c">${ext(n)}</div>`, p:'Qual é este número?', s:`Qual é o número ${ext(n)}?`, opts:OP(n, al), ans:String(n), cls:'txt', ok:`${ext(n)} = ${n}.`, dica:'Centenas, depois dezenas, depois unidades.' }; }
+      return { t:'conta', pic:`<div class="eqbig" style="color:#e8780c">${ext(n)}</div>`, p:'Escreva com algarismos', s:`Escreva com algarismos: ${ext(n)}.`, eq:'{?}', ans:n, ok:`${n}.`, dica:'Primeiro as centenas, depois as dezenas, depois as unidades.' }; } });
   const cre2 = U({ ano, id:'cre2', title:'Do menor para o maior', bncc:'EF02MA01', color:'#00897b',
     intro:[ { p:'Ordem crescente', s:'Na ordem crescente, começamos pelo menor e vamos até o maior, como uma escada que sobe: 125, 210, 340.', html:`<div class="eqbig">125 → 210 → 340</div>` } ],
     gen(l){ const max = [99,300,999,999][l-1]; let ns; do ns = [rnd(10,max), rnd(10,max), rnd(10,max)]; while (new Set(ns).size<3);

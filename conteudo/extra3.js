@@ -22,8 +22,8 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){ const n = [rnd(1000,1999), rnd(1000,9999), rnd(1001,9999), rnd(1001,9999)][l-1];
       if (l>=3){ const m = Math.floor(n/1000), c = Math.floor(n/100)%10, d = Math.floor(n/10)%10, u = n%10;
         const al = [m*1000+d*100+c*10+u, m*100+c*10+d, n+1000>9999?n-1000:n+1000, m*1000+c*100+u*10+d].filter(v=>v!==n && v>0);
-        return { t:'opc', p:`<em>${ext(n)}</em>`, s:`Qual é o número ${ext(n)}?`, opts:OP(n, al), ans:String(n), cls:'txt', ok:`${fmt(n)}.`, dica:'Milhar, centena, dezena, unidade: um algarismo para cada.' }; }
-      return { t:'conta', p:`<em>${ext(n)}</em>`, s:`Escreva com algarismos: ${ext(n)}.`, eq:'{?}', ans:n, ok:`${fmt(n)}.`, dica:'Comece pelo milhar. Se faltar alguma ordem, use zero.' }; } });
+        return { t:'opc', pic:`<div class="eqbig" style="color:#e8780c">${ext(n)}</div>`, p:'Qual é este número?', s:`Qual é o número ${ext(n)}?`, opts:OP(n, al), ans:String(n), cls:'txt', ok:`${fmt(n)}.`, dica:'Milhar, centena, dezena, unidade: um algarismo para cada.' }; }
+      return { t:'conta', pic:`<div class="eqbig" style="color:#e8780c">${ext(n)}</div>`, p:'Escreva com algarismos', s:`Escreva com algarismos: ${ext(n)}.`, eq:'{?}', ans:n, ok:`${fmt(n)}.`, dica:'Comece pelo milhar. Se faltar alguma ordem, use zero.' }; } });
   const viz3 = U({ ano, id:'viz3', title:'Mais 1, mais 10, mais 100, mais 1000', bncc:'EF03MA01, EF03MA04', color:'#00897b',
     intro:[ { p:'Só uma ordem muda', s:'Somando cem a dois mil quatrocentos e trinta, só o algarismo das centenas muda: fica dois mil quinhentos e trinta.', html:`<div class="eqbig">2.430 + 100 = 2.530</div>` } ],
     gen(l){ const k = [pick([1,10]), pick([10,100]), pick([1,10,100,1000]), pick([10,100,1000])][l-1], n = rnd(1000, 8900), mais = l<3 || Math.random()<.5;
