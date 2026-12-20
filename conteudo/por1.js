@@ -1,0 +1,54 @@
+/* LÍNGUA PORTUGUESA · 1º ano · docs/PLANO-PORTUGUES.md, seção 3.
+   Conteúdo próprio; referências de páginas indicam o tipo de atividade.
+   U() cria Conheça → Faça igual → Varie → Sem ajuda → Desafio.
+   Exceções de letras/sílabas/contagens aprovadas pelo professor na conversa.
+   Não há mecânica nova nem dependência de áudio para responder. */
+window.TRILHA_CONTEUDO.push(api => {
+  const { U, MOD, pick, shuffle, D } = api;
+  const ano = 1;
+  const CORES = ['#1565c0','#2e7d32','#e65100','#6a1b9a','#c2185b','#00838f','#5d4037','#3949ab','#558b2f'];
+  const O = (v,h=v,a=v) => ({v,h,a});
+  const passo = (p,html) => ({p,s:p,html});
+  const ficha = sil => ({nome:sil.replaceAll('-',''),sil:sil.split('-')});
+  const BANCO = ['bo-la','bo-ne-ca','ba-na-na','bu-le','ca-sa','co-po','cu-bo','da-do','de-do','do-mi-nó','fa-ca','fo-ca','fi-ta','fo-go','ga-to','go-ta','ga-lo','ja-ne-la','ji-pe','ja-ca-ré','la-ta','le-ão','lu-pa','lu-a','ma-la','me-sa','mi-lho','mo-la','mu-ro','na-vi-o','nu-vem','na-riz','pa-to','pi-pa','pe-ra','po-te','ra-to','re-de','ro-da','rá-di-o','sa-po','si-no','so-pa','se-lo','ta-tu','to-ma-te','va-ca','ve-la','tu-ca-no','xa-drez','xí-ca-ra','xa-ro-pe','ze-bra','zí-per','zan-gão','a-be-lha','e-le-fan-te','i-lha','o-vo','u-va','ur-so','he-li-cóp-te-ro','hi-po-pó-ta-mo','ce-nou-ra','ci-da-de','la-ço','po-ço','a-çú-car','qua-dro','quei-jo','qui-a-bo','a-quá-rio','ge-lo','gi-ra-fa','fo-gue-te','gui-tar-ra','car-ro','a-ra-ra','por-ta','ár-vo-re','pás-sa-ro','os-so','vas-sou-ra','ro-sa','cha-ve','chi-ne-lo','ni-nho','fo-lha','con-cha','lâm-pa-da','tam-pa','pen-te','tin-ta','pão','ma-çã','li-mão','a-vi-ão','co-ra-ção','mãe','a-nel','sol','fu-nil','pul-ga','tá-xi','e-xa-me','blu-sa','cli-pe','flor','glo-bo','plan-ta','pra-to','bró-co-lis','cra-vo','dra-gão','gri-lo','trem','li-vro','pa-lha-ço','ca-chor-ro','pei-xe','te-le-fo-ne'].map(ficha);
+  const txt3 = (certa,erradas) => shuffle([certa,...shuffle([...new Set(erradas)].filter(x=>x!==certa)).slice(0,2)]).map(v=>O(v,v.toUpperCase()));
+  const desenho = nome => O(nome,D.fig(nome,110),nome);
+  const figuras = (nome,filtro=()=>true,preferidas=[]) => {
+    const candidatas = [...new Set([...preferidas,...shuffle(BANCO.map(w=>w.nome))])].filter(n=>n!==nome&&filtro(n));
+    return shuffle([nome,...candidatas.slice(0,2)]).map(desenho);
+  };
+  const questao = (p,resto) => ({t:'opc',p,s:p,...resto});
+  const unidade = (id,title,bncc,mod,intro,gen) => U({ano,id,title,bncc,color:CORES[mod-1],intro,gen});
+  const TODAS = ['ba','be','bi','bo','bu','ca','co','cu','da','de','di','do','du','fa','fe','fi','fo','fu','ga','go','gu','ja','je','ji','jo','ju','la','le','li','lo','lu','ma','me','mi','mo','mu','na','ne','ni','no','nu','pa','pe','pi','po','pu','ra','re','ri','ro','ru','sa','se','si','so','su','ta','te','ti','to','tu','va','ve','vi','vo','vu','xa','xe','xi','xo','xu','za','ze','zi','zo','zu'];
+  function familia(id,titulo,mod,silabas,palavras,paginas){
+    const banco = palavras.map(ficha), exemplo=banco[0], outro=banco[1];
+    return unidade(id,titulo,'EF01LP05, EF01LP08, EF01LP09, EF12LP01',mod,[
+      passo(`${exemplo.nome.toUpperCase()} começa com a letra ${exemplo.nome[0].toUpperCase()}.`,D.fig(exemplo.nome)+D.palavra(exemplo.sil,0)),
+      passo('A consoante se junta às vogais e forma sílabas.',D.palavra(silabas)),
+      passo('Observe a primeira sílaba de cada palavra.',`<div style="display:flex;gap:12px;align-items:center"><div>${D.fig(exemplo.nome,90)}${D.palavra(exemplo.sil,0)}</div><div>${D.fig(outro.nome,90)}${D.palavra(outro.sil,0)}</div></div>`)
+    ],l=>{
+      const w=pick(banco), inicial=w.sil[0];
+      if(l===1) return questao('Qual nome começa com a sílaba destacada?',{pic:D.palavra([inicial],0),opts:figuras(w.nome,n=>!n.startsWith(inicial)),ans:w.nome,cls:'cenas',ajuda:D.palavra(w.sil,0),ok:`${w.nome.toUpperCase()}: ${w.sil.join(' · ').toUpperCase()}.`,dica:`A primeira sílaba de ${w.nome.toUpperCase()} é ${inicial.toUpperCase()}.`});
+      if(l===2) return questao('Qual é a primeira sílaba do nome do desenho?',{pic:D.fig(w.nome,125),opts:txt3(inicial,silabas),ans:inicial,cls:'txt',ok:w.sil.join(' · ').toUpperCase(),dica:`Leia devagar: ${w.sil.join(' · ').toUpperCase()}.`,ajuda:D.palavra(w.sil,0)});
+      if(l===3) return questao('Complete o nome do desenho.',{pic:D.fig(w.nome,110)+D.palavra(w.sil,-1,0),opts:txt3(inicial,TODAS),ans:inicial,cls:'txt',ok:w.nome.toUpperCase(),dica:`Falta ${inicial.toUpperCase()} em ${w.nome.toUpperCase()}.`,ajuda:D.palavra(w.sil,0)});
+      return questao(`Toque no desenho de ${w.nome.toUpperCase()}.`,{opts:figuras(w.nome,()=>true,banco.filter(x=>x.nome!==w.nome).map(x=>x.nome)),ans:w.nome,cls:'cenas',ok:w.nome.toUpperCase(),dica:`Leia por partes: ${w.sil.join(' · ').toUpperCase()}.`,ajuda:D.palavra(w.sil,0)});
+    });
+  }
+  // Linhas: palavra separada em sílabas, trecho estudado, dois distratores.
+  // O desenho fixa o significado: não se pressupõe que todo distrator seja uma palavra inexistente.
+  function ortografia(id,titulo,mod,linhas,explicacao){
+    const banco=linhas.map(([sil,alvo,erradas])=>({...ficha(sil),alvo,erradas})), e=banco[0], f=banco[1];
+    return unidade(id,titulo,'EF01LP05, EF01LP08, EF01LP13, EF12LP01',mod,[
+      passo(explicacao,D.fig(e.nome)+D.palavra(e.sil)),
+      passo(`Observe a escrita de ${e.nome.toUpperCase()} e ${f.nome.toUpperCase()}.`,D.leitura(`${e.nome.toUpperCase()} · ${f.nome.toUpperCase()}`))
+    ],l=>{
+      const w=pick(banco), i=w.nome.indexOf(w.alvo), a=w.nome.slice(0,i), b=w.nome.slice(i+w.alvo.length);
+      if(l===1) return questao('Qual nome tem a parte destacada?',{pic:D.palavra([w.alvo],0),opts:figuras(w.nome,n=>!n.includes(w.alvo)),ans:w.nome,cls:'cenas',ajuda:w.nome.toUpperCase(),ok:w.nome.toUpperCase(),dica:`Procure ${w.alvo.toUpperCase()} em ${w.nome.toUpperCase()}.`});
+      if(l===2) return questao('Complete o nome do desenho.',{pic:D.fig(w.nome,110)+D.leitura(`${a.toUpperCase()}__${b.toUpperCase()}`),opts:txt3(w.alvo,w.erradas),ans:w.alvo,cls:'txt',ok:w.nome.toUpperCase(),dica:`A escrita é ${w.nome.toUpperCase()}.`,ajuda:D.palavra(w.sil)});
+      if(l===3) return questao('Qual é a escrita correta do nome do desenho?',{pic:D.fig(w.nome,120),opts:txt3(w.nome,w.erradas.map(x=>a+x+b)),ans:w.nome,cls:'txt',ok:w.nome.toUpperCase(),dica:`Compare as partes de ${w.sil.join(' · ').toUpperCase()}.`,ajuda:D.palavra(w.sil)});
+      return questao(`Toque no desenho de ${w.nome.toUpperCase()}.`,{opts:figuras(w.nome,()=>true,banco.filter(x=>x.nome!==w.nome).map(x=>x.nome)),ans:w.nome,cls:'cenas',ok:w.nome.toUpperCase(),dica:`Leia por partes: ${w.sil.join(' · ').toUpperCase()}.`,ajuda:D.palavra(w.sil)});
+    });
+  }
+
+  // UNIDADES: inseridas na ordem exata da seção 3 do plano.
+});
