@@ -144,4 +144,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const fg1p=familia('fg1p', 'Família G', 3, ["ga","go","gu"], ["ga-to","go-ta","ga-lo"], 'B4 p.18–20');
   
 
+
+  /* M3 · CFP1 B4 p.20–22. */
+  const fj1p=familia('fj1p', 'Família J', 3, ["ja","je","ji","jo","ju"], ["ja-ne-la","ji-pe","ja-ca-ré"], 'B4 p.20–22');
+  
+
 });
