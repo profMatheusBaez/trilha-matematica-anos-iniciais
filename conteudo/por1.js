@@ -237,4 +237,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const ss1p=ortografia('ss1p', 'S e SS', 7, [["pás-sa-ro","ss",["s","ç"]],["os-so","ss",["s","ç"]],["vas-sou-ra","ss",["s","ç"]],["ro-sa","s",["ss","z"]],["ca-sa","s",["ss","z"]]], "ROSA tem um S. OSSO tem dois: SS.");
   
 
+
+  /* M7 · CFP1 B17 p.73–80. */
+  const dg1p=ortografia('dg1p', 'CH, NH e LH', 7, [["cha-ve","ch",["x","c"]],["chi-ne-lo","ch",["x","c"]],["ni-nho","nh",["n","lh"]],["fo-lha","lh",["l","nh"]],["co-e-lho","lh",["l","nh"]]], "CHAVE, NINHO e FOLHA têm CH, NH e LH.");
+  MOD(1,'Módulo 7 · Dois sons, duas letras',[gg1p,rr1p,ss1p,dg1p],'por');
+
 });
