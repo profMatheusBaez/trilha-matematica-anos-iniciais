@@ -71,7 +71,7 @@ window.TRILHA_CONTEUDO.push(api => {
   ],l=>{
     const w=pick(BANCO.filter(w=>['abelha','elefante','ilha','ovo','uva','urso','anel'].includes(w.nome))), c=w.nome[0];
     if(l===4) return questao('Qual nome começa com a vogal destacada?',{pic:D.letras(c,0),opts:figuras(w.nome,n=>'aeiou'.includes(n[0])&&n[0]!==c),ans:w.nome,cls:'cenas',ok:w.nome.toUpperCase(),dica:`${w.nome.toUpperCase()} começa com ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
-    return questao(l===3?'Complete o nome com a primeira vogal.':'Qual é a primeira vogal do nome do desenho?',{pic:D.fig(w.nome)+(l===1?D.letras(w.nome,0):l===3?D.leitura('_'+w.nome.slice(1).toUpperCase()):''),opts:txt3(c,['a','e','i','o','u']),ans:c,cls:'txt',ok:w.nome.toUpperCase(),dica:`A primeira letra de ${w.nome.toUpperCase()} é ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
+    return questao(l===3?'Complete o nome com a primeira vogal.':'Qual é a primeira vogal do nome do desenho?',{pic:D.fig(w.nome)+(l===3?D.leitura('_'+w.nome.slice(1).toUpperCase()):''),opts:txt3(c,['a','e','i','o','u']),ans:c,cls:'txt',ok:w.nome.toUpperCase(),dica:`A primeira letra de ${w.nome.toUpperCase()} é ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
   });
 
 
@@ -88,8 +88,16 @@ window.TRILHA_CONTEUDO.push(api => {
     passo('Observe estas vogais juntas.',D.palavra(['ai','ei','oi','au','eu']))
   ],l=>{
     const w=pick(JUNCOES), todas=JUNCOES.map(x=>x.v);
-    const p=l===1?'Qual junção estas duas vogais formam?':l===2?'Qual junção aparece no começo da fala?':l===3?'Complete com a junção do modelo.':'Qual junção maiúscula é igual ao modelo?';
-    const pic=l===1?D.palavra([...w.v]):l===2?D.balao(w.frase):l===3?D.leitura(w.v.toUpperCase())+D.balao(w.lacuna):D.leitura(w.v);
+    if(l===3){
+      const ans=w.v[1];
+      return questao('Qual vogal completa a fala?',{pic:D.balao(w.frase.replace(w.v.toUpperCase(),w.v[0].toUpperCase()+'_')),opts:txt3(ans,['a','e','i','o','u']),ans,cls:'txt',ok:w.frase,dica:`As duas vogais são ${w.v[0].toUpperCase()} e ${w.v[1].toUpperCase()}.`,ajuda:D.palavra([...w.v])});
+    }
+    if(l===4){
+      const outras=shuffle(JUNCOES.filter(x=>x.v!==w.v)).slice(0,2);
+      return questao('Qual fala começa com a junção destacada?',{pic:D.palavra([w.v],0),opts:shuffle([w,...outras]).map(x=>O(x.v,x.frase)),ans:w.v,cls:'txt',ok:w.frase,dica:'Leia as duas primeiras letras de cada fala.',ajuda:D.palavra([...w.v])});
+    }
+    const p=l===1?'Qual junção estas duas vogais formam?':'Qual junção aparece no começo da fala?';
+    const pic=l===1?D.palavra([...w.v]):D.balao(w.frase);
     return questao(p,{pic,opts:txt3(w.v,todas),ans:w.v,cls:'txt',ok:w.frase,dica:`Junte ${w.v[0].toUpperCase()} com ${w.v[1].toUpperCase()}: ${w.v.toUpperCase()}.`,ajuda:D.palavra([...w.v])});
   });
 
@@ -121,7 +129,7 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* M2 · CFP1 B3 p.9–12. */
-  const fb1p=familia('fb1p', 'Família B', 2, ["ba","be","bi","bo","bu"], ["bo-la","ba-na-na","bu-le","bo-ne-ca"], 'B3 p.9–12');
+  const fb1p=familia('fb1p', 'Família B', 2, ["ba","be","bi","bo","bu"], ["bo-la","ba-na-na","be-bê","bi-co","bu-le","bo-ne-ca"], 'B3 p.9–12');
   
 
 
@@ -131,7 +139,7 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* M2 · CFP1 B3 p.15. */
-  const fd1p=familia('fd1p', 'Família D', 2, ["da","de","di","do","du"], ["da-do","de-do","do-mi-nó"], 'B3 p.15');
+  const fd1p=familia('fd1p', 'Família D', 2, ["da","de","di","do","du"], ["da-do","de-do","di-nhei-ro","do-mi-nó","du-en-de"], 'B3 p.15');
   MOD(1,'Módulo 2 · Sílabas e as primeiras famílias',[sil1p,fb1p,fc1p,fd1p],'por');
 
 
@@ -146,7 +154,7 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* M3 · CFP1 B4 p.20–22. */
-  const fj1p=familia('fj1p', 'Família J', 3, ["ja","je","ji","jo","ju"], ["ja-ne-la","ji-pe","ja-ca-ré"], 'B4 p.20–22');
+  const fj1p=familia('fj1p', 'Família J', 3, ["ja","je","ji","jo","ju"], ["ja-ne-la","je-gue","ji-pe","jo-a-ni-nha","ju-ba","ja-ca-ré"], 'B4 p.20–22');
   
 
 
@@ -166,7 +174,7 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* M4 · CFP1 B6 p.31–32. */
-  const fp1p=familia('fp1p', 'Família P', 4, ["pa","pe","pi","po","pu"], ["pa-to","pe-ra","pi-pa","po-te"], 'B6 p.31–32');
+  const fp1p=familia('fp1p', 'Família P', 4, ["pa","pe","pi","po","pu"], ["pa-to","pe-ra","pi-pa","po-te","pu-dim"], 'B6 p.31–32');
   
 
 
@@ -181,7 +189,7 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* M5 · CFP1 B7 p.37–41. */
-  const ft1p=familia('ft1p', 'Famílias T e V', 5, ["ta","te","ti","to","tu","va","ve","vi","vo","vu"], ["ta-tu","te-le-fo-ne","to-ma-te","tu-ca-no","va-ca","ve-la"], 'B7 p.37–41');
+  const ft1p=familia('ft1p', 'Famílias T e V', 5, ["ta","te","ti","to","tu","va","ve","vi","vo","vu"], ["ta-tu","te-le-fo-ne","ti-jo-lo","to-ma-te","tu-ca-no","va-ca","ve-la","vi-o-li-no","vul-cão"], 'B7 p.37–41');
   
 
 
@@ -209,12 +217,12 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* M6 · CFP1 B10 p.50–51. */
-  const fh1p=ortografia('fh1p', 'H no começo', 6, [["he-li-cóp-te-ro","he",["e","re"]],["hi-po-pó-ta-mo","hi",["i","ri"]],["hi-e-na","hi",["i","li"]]], "Em HELICÓPTERO, o H inicial não tem som.");
+  const fh1p=ortografia('fh1p', 'H no começo', 6, [["he-li-cóp-te-ro","he",["e","re"]],["hi-po-pó-ta-mo","hi",["i","ri"]]], "Em HELICÓPTERO, o H inicial não tem som.");
   
 
 
   /* M6 · CFP1 B11 p.52–56. */
-  const cc1p=ortografia('cc1p', 'CE, CI e cedilha', 6, [["ce-nou-ra","ce",["se","çe"]],["ci-da-de","ci",["si","çi"]],["la-ço","ço",["so","co"]],["po-ço","ço",["so","co"]],["a-çú-car","çú",["sú","cú"]]], "CENOURA começa com CE. LAÇO tem Ç.");
+  const cc1p=ortografia('cc1p', 'CE, CI e cedilha', 6, [["ce-nou-ra","ce",["se","çe"]],["ci-da-de","ci",["si","çi"]],["la-ço","ço",["so","co"]],["po-ço","ço",["so","co"]],["a-çú-car","çú",["sú","tú"]],["ta-ça","ça",["sa","ca"]],["a-çu-ca-rei-ro","çu",["su","tu"]]], "CENOURA começa com CE. LAÇO tem Ç.");
   
 
 
@@ -244,12 +252,12 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* M8 · CFP1 B19 p.83–87. */
-  const nas1p=ortografia('nas1p', 'Sons nasais', 8, [["lâm-pa-da","âm",["ân","ã"]],["tam-pa","am",["an","ã"]],["pen-te","en",["em","e"]],["tin-ta","in",["im","i"]],["con-cha","on",["om","o"]]], "Antes de P e B, usamos M: TAMPA.");
+  const nas1p=ortografia('nas1p', 'Sons nasais', 8, [["lâm-pa-da","âm",["ân","ã"]],["tam-pa","am",["an","ã"]],["pen-te","en",["em","e"]],["tin-ta","in",["im","i"]],["con-cha","on",["om","o"]],["an-ta","an",["am","a"]],["em-pa-da","em",["en","e"]],["ca-rim-bo","im",["in","i"]],["bom-bom","om",["on","o"]],["um-bi-go","um",["un","u"]],["mun-do","un",["um","u"]]], "Antes de P e B, usamos M: TAMPA.");
   
 
 
   /* M8 · CFP1 B20 p.88–89. */
-  const til1p=ortografia('til1p', 'O til', 8, [["pão","ão",["ao","am"]],["ma-çã","ã",["a","an"]],["li-mão","ão",["ao","am"]],["mãe","ãe",["ae","ai"]],["a-vi-ão","ão",["ao","am"]]], "O til marca o som nasal: PÃO, MAÇÃ, MÃE.");
+  const til1p=ortografia('til1p', 'O til', 8, [["pão","ão",["ao","am"]],["ma-çã","ã",["a","an"]],["li-mão","ão",["ao","am"]],["mãe","ãe",["ae","ai"]],["a-vi-ão","ão",["ao","am"]],["a-vi-ões","ões",["oes","ãos"]],["le-ões","ões",["oes","ãos"]]], "O til marca o som nasal: PÃO, MAÇÃ, MÃE.");
   
 
 
@@ -267,10 +275,11 @@ window.TRILHA_CONTEUDO.push(api => {
   ];
   const sx1p=unidade('sx1p','Sons do X','EF01LP08, EF01LP13',8,[
     passo('Em XÍCARA, X tem o som de CH em CHAVE.',D.fig('xícara')+D.leitura('XÍCARA · CHAVE')),
-    passo('Em TÁXI, X soa como KS. Em EXAME, soa como Z.',D.leitura('TÁXI → KS · EXAME → Z'))
+    passo('Em TÁXI, X soa como KS. Em EXAME, soa como Z.',D.leitura('TÁXI → KS · EXAME → Z')),
+    passo('Esta imagem mostra um exame de raio X.',D.fig('exame')+D.leitura('EXAME'))
   ],l=>{
     const w=pick(XSONS), p=l===1?`Toque em ${w.pal}. O X tem som de ${w.som}.`:l===2?`Qual nome tem X com som de ${w.som}?`:l===3?(w.som==='KS'?'Qual nome tem X com dois sons: K e S?':`Qual nome tem X com o som de ${w.som} em ${w.ref.toUpperCase()}?`):`Leia e toque no desenho de ${w.pal}.`;
-    return questao(p,{opts:shuffle(XSONS.map(x=>desenho(x.nome))),ans:w.nome,cls:'cenas',ok:`${w.pal}: X com som de ${w.som}.`,dica:`${w.pal} tem X com som de ${w.som}.`,ajuda:D.leitura('XÍCARA → CH · TÁXI → KS · EXAME → Z')});
+    return questao(p,{opts:shuffle(XSONS.map(x=>x.nome==='exame'?O(x.nome,D.fig(x.nome,110)+'<small>exame de raio X</small>',x.nome):desenho(x.nome))),ans:w.nome,cls:'cenas',ok:`${w.pal}: X com som de ${w.som}.`,dica:`${w.pal} tem X com som de ${w.som}.`,ajuda:D.leitura('XÍCARA → CH · TÁXI → KS · EXAME → Z')});
   });
   MOD(1,'Módulo 8 · Sons nasais e do X',[nas1p,til1p,al1p,sx1p],'por');
 
@@ -280,7 +289,7 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* M9 · CFP1 B21 p.94–96. */
-  const br1p=ortografia('br1p', 'BR, CR, DR, FR, GR, PR e TR', 9, [["bró-co-lis","br",["b","bl"]],["cra-vo","cr",["c","cl"]],["dra-gão","dr",["d","dl"]],["fru-ta","fr",["f","fl"]],["gri-lo","gr",["g","gl"]],["pra-to","pr",["p","pl"]],["trem","tr",["t","tl"]]], "Em PRATO, P e R ficam juntos na mesma sílaba.");
+  const br1p=ortografia('br1p', 'BR, CR, DR, FR, GR, PR e TR', 9, [["bró-co-lis","br",["b","bl"]],["cra-vo","cr",["c","cl"]],["dra-gão","dr",["d","dl"]],["fral-da","fr",["f","fl"]],["gri-lo","gr",["g","gl"]],["pra-to","pr",["p","pl"]],["trem","tr",["t","tl"]]], "Em PRATO, P e R ficam juntos na mesma sílaba.");
 
 
   /* M9 · EF01LP12. Frases próprias; espaços, não sílabas, separam palavras. */
