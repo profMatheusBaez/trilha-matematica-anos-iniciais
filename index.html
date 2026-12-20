@@ -135,6 +135,13 @@ svg.lines line{stroke:#ffb300;stroke-width:5;stroke-linecap:round;stroke-dasharr
 .frame{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px;background:#f3f8fb;border-radius:18px;border:3px solid var(--line);width:min(100%,420px)}
 .frame span{aspect-ratio:1;border-radius:12px;background:#fff;border:3px solid #dbe8ef;display:grid;place-items:center}
 .frame span i{width:72%;aspect-ratio:1;border-radius:50%;display:block}
+.frame span i.gone,.obj.gone{opacity:.35;position:relative}
+.frame span i.gone::after,.obj.gone::after{content:"";position:absolute;inset:8%;background:linear-gradient(45deg,transparent 44%,#163040 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#163040 44% 56%,transparent 56%)}
+.obj.gone{pointer-events:none;opacity:.5}
+.basket.count{max-width:min(92%,640px);gap:10px}
+.basket.count.solto{display:grid;grid-template-columns:repeat(5,auto);justify-content:center}
+.basket.count.solto .obj:nth-child(3n+1){transform:translateY(8px) rotate(-8deg)}
+.basket.count.solto .obj:nth-child(4n+2){transform:translateY(-6px) rotate(10deg)}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(100%,460px)}
 .pad button{min-height:clamp(58px,10.5vh,110px);border-radius:20px;background:#fff;box-shadow:0 5px 0 var(--line);font-size:clamp(28px,4vh,40px);font-weight:900}
 .pad button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
@@ -228,6 +235,14 @@ document.getElementById('hand').src = 'data:image/svg+xml;charset=utf-8,' + enco
    2) TRILHA (dados) — cada fase é um registro, nenhuma conta escrita à mão
    ===================================================================== */
 const UNITS = [
+  { id:'cnt', mod:'Módulo 1 · Números ao nosso redor', bncc:'EF01MA02', title:'Contar até 10', color:'#00a86b',
+    phases:[
+      { n:'Conheça',    kind:'cntIntro' },
+      { n:'Faça igual', kind:'cnt', min:1, max:5,  layout:'linha', guia:true, q:4 },
+      { n:'Varie',      kind:'cnt', min:3, max:7,  layout:'solto', q:5 },
+      { n:'Sem ajuda',  kind:'cnt', min:5, max:10, layout:'solto', q:5 },
+      { n:'Desafio',    kind:'cnt', min:4, max:9,  layout:'solto', misturado:true, q:5 }
+    ]},
   { id:'cmp', mod:'Módulo 2 · Contar e comparar', bncc:'EF01MA02, EF01MA03', title:'Tem mais, tem menos, tem igual', color:'#ff7a3d',
     phases:[
       { n:'Conheça',    kind:'cmpIntro' },
@@ -243,10 +258,32 @@ const UNITS = [
       { n:'Varie',      kind:'add', modo:'so',  N:2, rep:'quadro',  q:6 },
       { n:'Sem ajuda',  kind:'add', modo:'ate', N:3, rep:'numero',  q:6 },
       { n:'Desafio',    kind:'add', modo:'ate', N:5, rep:'numero',  q:8, corrida:true }
+    ]},
+  { id:'sub', mod:'Módulo 4 · Juntar e tirar', bncc:'EF01MA06, EF01MA08', title:'Tirar (−)', color:'#e5397a',
+    phases:[
+      { n:'Conheça',    kind:'subIntro' },
+      { n:'Faça igual', kind:'sub', modo:'so',  N:1, rep:'objetos', q:5 },
+      { n:'Varie',      kind:'sub', modo:'so',  N:2, rep:'quadro',  q:6 },
+      { n:'Sem ajuda',  kind:'sub', modo:'ate', N:3, rep:'numero',  q:6 },
+      { n:'Desafio',    kind:'sub', modo:'ate', N:5, rep:'numero',  q:8, corrida:true }
+    ]},
+  { id:'dez', mod:'Módulo 4 · Juntar e tirar', bncc:'EF01MA06', title:'Amigos do 10', color:'#1e88e5',
+    phases:[
+      { n:'Conheça',    kind:'dezIntro' },
+      { n:'Faça igual', kind:'dez', min:6, max:9, rep:'quadro', guia:true, q:4 },
+      { n:'Varie',      kind:'dez', min:1, max:5, rep:'quadro', q:5 },
+      { n:'Sem ajuda',  kind:'dez', min:1, max:9, rep:'numero', q:6 },
+      { n:'Desafio',    kind:'dez', min:1, max:9, rep:'numero', q:8, corrida:true }
     ]}
 ];
+/* módulos da trilha, na ordem em que aparecem */
+const MODULES = [
+  { n:'Módulo 1 · Números ao nosso redor', units:['cnt'] },
+  { n:'Módulo 2 · Contar e comparar',      units:['cmp'] },
+  { n:'Módulo 4 · Juntar e tirar',         units:['som','sub','dez'] }
+];
 const SOON = [
-  ['Módulo 1','Números ao nosso redor'],['Módulo 3','Números até 100'],['Módulo 5','Padrões e grupos'],
+  ['Módulo 3','Números até 100'],['Módulo 5','Padrões e grupos'],
   ['Módulo 6','Onde está?'],['Módulo 7','Formas ao redor'],['Módulo 8','Medir e o tempo'],['Módulo 9','Dinheiro, chance e gráficos']
 ];
 
@@ -279,8 +316,34 @@ const GEN = {
       q = { a, b, ans: a+b, key: a+'+'+b, fruit: pick(FRUITS) };
     } while (last && q.key===last.key && ++tries<20);
     return q;
+  },
+  sub(ph, last){                          // resultado de 0 a 9, nunca negativo
+    let q, tries = 0;
+    do {
+      const b = ph.modo==='so' ? ph.N : rnd(1, ph.N);
+      const a = rnd(b + (ph.rep==='objetos'?1:0), 10);   // com figuras, sempre sobra pelo menos uma
+      q = { a, b, ans: a-b, key: a+'-'+b, fruit: pick(FRUITS) };
+    } while (last && q.key===last.key && ++tries<20);
+    return q;
+  },
+  dez(ph, last){                          // quanto falta para 10
+    let q, tries = 0;
+    do { const a = rnd(ph.min, ph.max); q = { a, ans: 10-a, key: 'd'+a }; }
+    while (last && q.key===last.key && ++tries<20);
+    return q;
+  },
+  cnt(ph, last){
+    let q, tries = 0;
+    do {
+      const n = rnd(ph.min, ph.max), fruit = pick(FRUITS);
+      let other = null, extra = 0;
+      if (ph.misturado){ other = pick(FRUITS.filter(f=>f!==fruit)); extra = rnd(2, Math.max(2, 10-n)); }
+      q = { n, ans: n, fruit, other, extra, key: 'c'+n+fruit };
+    } while (last && q.key===last.key && ++tries<20);
+    return q;
   }
 };
+const NUMERIC = ['add','sub','dez','cnt'];
 
 /* =====================================================================
    4) SOM E NARRAÇÃO
@@ -312,10 +375,17 @@ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done) P = Obje
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e){} };
 try { window.claude?.hot?.snapshot?.(() => P); } catch(e){}
 const isDone = (u,i) => !!P.done[u.id+'-'+i];
-const isOpen = (u,i) => P.prof || i===0 || isDone(u,i-1);
+const unitById = id => UNITS.find(u=>u.id===id);
+const unitDone = u => u.phases.every((_,i)=>isDone(u,i));
+function unitOpen(u){                       // a unidade abre quando a anterior do mesmo módulo termina
+  const m = MODULES.find(m=>m.units.includes(u.id)); const k = m.units.indexOf(u.id);
+  return k===0 || unitDone(unitById(m.units[k-1]));
+}
+const isOpen = (u,i) => P.prof || (i===0 ? unitOpen(u) : isDone(u,i-1));
+const ORDER = MODULES.flatMap(m=>m.units.map(unitById));
 const totalPhases = UNITS.reduce((s,u)=>s+u.phases.length,0);
 const doneCount = () => UNITS.reduce((s,u)=>s+u.phases.filter((_,i)=>isDone(u,i)).length,0);
-function nextPhase(){ for (const u of UNITS) for (let i=0;i<u.phases.length;i++) if(!isDone(u,i) && isOpen(u,i)) return [u,i]; return null; }
+function nextPhase(){ for (const u of ORDER) for (let i=0;i<u.phases.length;i++) if(!isDone(u,i) && isOpen(u,i)) return [u,i]; return null; }
 
 /* =====================================================================
    6) TELA: TRILHA
@@ -342,16 +412,15 @@ function home(){
         </div>
       </div>
     </section>
-    <h2 class="sec">Sua trilha</h2>
-    ${UNITS.map(u=>`<section class="unit" style="--uc:${u.color}">
-      <div class="mod">${u.mod} · ${u.bncc}</div>
+    ${MODULES.map(m=>`<h2 class="sec">${m.n}</h2>${m.units.map(unitById).map(u=>`<section class="unit" style="--uc:${u.color}">
+      <div class="mod">Habilidades ${u.bncc}${!P.prof&&!unitOpen(u)?' · abre quando terminar a unidade anterior':''}</div>
       <h3><span class="dot" style="background:${u.color}"></span>${u.title}</h3>
       <div class="path">${u.phases.map((ph,i)=>{
         const d=isDone(u,i), o=isOpen(u,i), n=nx&&nx[0]===u&&nx[1]===i;
         const ic = d?ICON.check : !o?ICON.lock : (i===4?ICON.flag:ICON.star);
         return `<button class="node ${d?'done':''} ${o?'open':''} ${n?'next':''}" ${o?`data-go="${u.id}:${i}"`:'disabled'} aria-label="${ph.n}${d?' (feita)':o?'':' (bloqueada)'}">
           <span class="c">${ic}</span><span class="t">${ph.n}</span></button>`}).join('')}
-      </div></section>`).join('')}
+      </div></section>`).join('')}`).join('')}
     <h2 class="sec">Em breve</h2>
     <div class="soon">${SOON.map(([m,t])=>`<div>${m}<b>${t}</b></div>`).join('')}</div>
     <div class="prof"><button class="sw" role="switch" aria-checked="${P.prof}" data-act="prof" aria-label="Modo professor"></button>Modo professor: liberar todas as fases</div>
@@ -372,8 +441,7 @@ function startPhase(uid, pi){
   const u = UNITS.find(x=>x.id===uid), ph = u.phases[pi];
   L = { u, pi, ph, queue:[], done:0, total:0, misses:0, streak:0, best:0, last:null, cur:null, state:'idle' };
   listeners.length = 0;
-  if (ph.kind==='cmpIntro') return intro(INTRO_CMP);
-  if (ph.kind==='addIntro') return intro(INTRO_ADD);
+  if (INTROS[ph.kind]) return intro(INTROS[ph.kind]);
   L.total = ph.q;
   for (let i=0;i<ph.q;i++){ const q = GEN[ph.kind](ph, L.last, i); L.queue.push(q); L.last = q; }
   L.last = null;
@@ -574,50 +642,98 @@ RENDER.cmp = (q) => {
 };
 
 /* =====================================================================
-   9) MECÂNICA: JUNTAR com teclado na tela (estrutura da Corrida)
+   9) MECÂNICAS COM TECLADO NA TELA (estrutura da Corrida):
+      juntar, tirar, amigos do 10 e contar
    ===================================================================== */
-function objs(n, f, start, cls){ return Array.from({length:n},(_,i)=>`<button class="obj ${cls||''}" data-count aria-label="${NOME[f][0]}">${FRUIT[f]}</button>`).join(''); }
-function frame(a, b){
-  const cells = Array.from({length:10},(_,i)=>`<span>${i<a?'<i style="background:var(--a)"></i>':i<a+b?'<i style="background:var(--b)"></i>':''}</span>`).join('');
+function objs(n, f, cls){ return Array.from({length:n},()=>`<button class="obj ${cls||''}" data-count aria-label="${NOME[f][0]}">${FRUIT[f]}</button>`).join(''); }
+function frame(a, b, mode){
+  // mode 'sub': a bolinhas, as últimas b riscadas · 'dez': a vermelhas e o resto vazio (ou azul quando b)
+  const cells = Array.from({length:10},(_,i)=>{
+    if (mode==='sub') return `<span>${i<a?`<i class="${i>=a-b?'gone':''}" style="background:var(--a)"></i>`:''}</span>`;
+    return `<span>${i<a?'<i style="background:var(--a)"></i>':i<a+b?'<i style="background:var(--b)"></i>':''}</span>`;
+  }).join('');
   return `<div class="frame" aria-label="quadro de dez">${cells}</div>`;
 }
 function pad(){ return `<div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="del" data-k="del" aria-label="Apagar">${ICON.del}</button><button data-k="0">0</button><span></span></div>`; }
+const raceHtml = () => L.ph.corrida ? `<div class="track" id="track"><div class="flag"></div><div class="kart" id="kart" style="left:${4 + L.done/L.total*78}%">${kartSvg}</div></div>` : '';
+const box = '<span class="box" id="box"></span>';
 
-RENDER.add = (q) => {
-  const ph = L.ph;
+/* monta a tela numérica: figura + conta + teclado; cada toque numa fruta conta em voz alta */
+function numScreen(pic, eqHtml, promptTxt, speech, guideFirst){
   $('stage').classList.remove('full'); $('panel').hidden = false;
-  const race = ph.corrida ? `<div class="track" id="track"><div class="flag"></div><div class="kart" id="kart" style="left:${4 + L.done/L.total*78}%">${kartSvg}</div></div>` : '';
-  let pic = '';
-  if (ph.rep==='objetos') pic = `<div class="groups"><div class="basket">${objs(q.a,q.fruit)}</div><span class="plus">+</span><div class="basket b">${objs(q.b,q.fruit)}</div></div>`;
-  else if (ph.rep==='quadro') pic = frame(q.a, q.b);
-  else if (q.retry) pic = frame(q.a, q.b);          // depois do erro, a ajuda volta
-  $('scene').innerHTML = `${race}<div class="addscene">${pic}<div class="eq"><span>${q.a}</span><span>+</span><span>${q.b}</span><span>=</span><span class="box" id="box"></span></div></div>`;
+  $('scene').innerHTML = `${raceHtml()}<div class="addscene">${pic}${eqHtml?`<div class="eq">${eqHtml}</div>`:''}</div>`;
   $('panel').innerHTML = pad();
-  const typed = { v:'' };
-  L.typed = typed;
-  // contar tocando: cada toque mostra o próximo número
+  L.typed = { v:'' };
   let c = 0;
-  document.querySelectorAll('[data-count]').forEach(el => el.addEventListener('click', () => {
+  const counters = [...document.querySelectorAll('[data-count]:not(.gone)')];
+  counters.forEach(el => el.addEventListener('click', () => {
     if (el.querySelector('.n') || L.state!=='pergunta') return;
     c++; el.insertAdjacentHTML('beforeend', `<span class="n">${c}</span>`); SFX.tap(); say(NUM[c]);
+    if (guideFirst){ const nx = counters.find(o=>!o.querySelector('.n')); nx ? pointAt(nx) : pointAt(document.querySelector(`[data-k="${Math.min(9,c)}"]`)); }
   }));
-  const speech = `${q.retry?'Vamos tentar esta de novo. ':''}${NUM[q.a]} mais ${NUM[q.b]}. Quanto dá?` + (ph.rep==='objetos' && L.done===0 && !q.retry ? ' Toque nas frutas para contar e depois aperte o número.' : '');
-  setPrompt(ph.rep==='objetos' ? 'Juntando, quantas ficam?' : 'Quanto dá?', speech);
-  if (ph.rep==='objetos' && L.done===0 && !q.retry) setTimeout(()=>pointAt(document.querySelector('[data-count]')), 600);
+  setPrompt(promptTxt, (L.cur.retry?'Vamos tentar esta de novo. ':'') + speech);
+  if (guideFirst) setTimeout(()=>pointAt(counters[0]), 600);
+}
+
+RENDER.add = (q) => {
+  const ph = L.ph, first = L.done===0 && !q.retry;
+  let pic = '';
+  if (ph.rep==='objetos') pic = `<div class="groups"><div class="basket">${objs(q.a,q.fruit)}</div><span class="plus">+</span><div class="basket b">${objs(q.b,q.fruit)}</div></div>`;
+  else if (ph.rep==='quadro' || q.retry) pic = frame(q.a, q.b);          // depois do erro, a ajuda volta
+  numScreen(pic, `<span>${q.a}</span><span>+</span><span>${q.b}</span><span>=</span>${box}`,
+    ph.rep==='objetos' ? 'Juntando, quantas ficam?' : 'Quanto dá?',
+    `${NUM[q.a]} mais ${NUM[q.b]}. Quanto dá?` + (ph.rep==='objetos' && first ? ' Toque nas frutas para contar e depois aperte o número.' : ''),
+    ph.rep==='objetos' && first);
 };
+RENDER.sub = (q) => {
+  const ph = L.ph, first = L.done===0 && !q.retry;
+  let pic = '';
+  if (ph.rep==='objetos') pic = `<div class="groups"><div class="basket">${objs(q.a-q.b,q.fruit)}${objs(q.b,q.fruit,'gone')}</div></div>`;
+  else if (ph.rep==='quadro' || q.retry) pic = frame(q.a, q.b, 'sub');
+  numScreen(pic, `<span>${q.a}</span><span>−</span><span>${q.b}</span><span>=</span>${box}`,
+    ph.rep==='objetos' ? 'Tirando, quantas sobram?' : 'Quanto dá?',
+    `${NUM[q.a]} menos ${NUM[q.b]}. Quanto dá?` + (ph.rep==='objetos' && first ? ' As frutas riscadas foram comidas. Conte as que sobraram.' : ''),
+    ph.rep==='objetos' && first);
+};
+RENDER.dez = (q) => {
+  const ph = L.ph;
+  const pic = (ph.rep==='quadro' || q.retry) ? frame(q.a, 0) : '';
+  numScreen(pic, `<span>${q.a}</span><span>+</span>${box}<span>=</span><span>10</span>`,
+    'Quanto falta para 10?',
+    `${NUM[q.a]} mais quanto dá dez?` + (ph.rep==='quadro' ? ' Conte as casinhas vazias.' : ''), false);
+  if (ph.guia && L.done===0 && !q.retry) setTimeout(()=>pointAt(document.querySelectorAll('.frame span')[q.a]), 600);
+};
+RENDER.cnt = (q) => {
+  const ph = L.ph, first = L.done===0 && !q.retry;
+  const items = [...Array(q.n).fill(q.fruit), ...Array(q.extra).fill(q.other)];
+  if (ph.layout==='solto') shuffle(items);
+  const pic = `<div class="basket count ${ph.layout}">${items.map(f=>`<button class="obj" ${f===q.fruit?'data-count':''} aria-label="${NOME[f][0]}">${FRUIT[f]}</button>`).join('')}</div>`;
+  const nome = NOME[q.fruit][1], m = q.fruit==='morango', Q = m?'Quantos':'Quantas';
+  numScreen(pic, `<span>=</span>${box}`,
+    ph.misturado ? `${Q} <em>${nome}</em>?` : 'Quantas frutas?',
+    ph.misturado ? `Conte só ${m?'os':'as'} ${nome}. ${Q} tem?` : `${Q} ${nome} tem na cesta?` + (first ? ` Toque em cada ${m?'um':'uma'} para contar.` : ''),
+    !!ph.guia && first);
+};
+
 function keyIn(k){
-  if (!L || L.state!=='pergunta' || L.ph.kind!=='add') return;
+  if (!L || L.state!=='pergunta' || !NUMERIC.includes(L.ph.kind)) return;
   hideHand();
-  const q = L.cur, box = $('box'), t = L.typed;
+  const q = L.cur, bx = $('box'), t = L.typed;
   if (k==='del'){ t.v = t.v.slice(0,-1); }
   else if (t.v.length < 2) { t.v += k; }
   SFX.tap();
-  box.textContent = t.v; box.classList.toggle('full', !!t.v);
+  bx.textContent = t.v; bx.classList.toggle('full', !!t.v);
   if (t.v.length === String(q.ans).length){          // correção automática pelos dígitos
     const ok = +t.v === q.ans;
-    box.classList.add(ok?'ok':'bad');
-    if (ok) result(true, pick(['Mandou bem!','Isso aí!','Acertou!']), `<br>${q.a} + ${q.b} = ${q.ans}`);
-    else result(false, 'Quase!', `<br>${q.a} + ${q.b} não é ${t.v}. ${L.ph.rep==='numero'?'Veja no quadro de dez quando ela voltar.':'Conte tudo junto: '+NUM[q.a]+' e mais '+NUM[q.b]+'.'}`);
+    bx.classList.add(ok?'ok':'bad');
+    const kind = L.ph.kind, num = L.ph.rep==='numero';
+    const conta = kind==='add' ? `${q.a} + ${q.b} = ${q.ans}` : kind==='sub' ? `${q.a} − ${q.b} = ${q.ans}` : kind==='dez' ? `${q.a} + ${q.ans} = 10` : `${q.ans} ${NOME[q.fruit][q.ans===1?0:1]}`;
+    const dica = kind==='add' ? (num?'Veja no quadro de dez quando ela voltar.':`Conte tudo junto: ${NUM[q.a]} e mais ${NUM[q.b]}.`)
+               : kind==='sub' ? (num?'Veja no quadro de dez quando ela voltar.':'Conte só as frutas que não estão riscadas.')
+               : kind==='dez' ? 'Conte as casinhas vazias do quadro de dez.'
+               : 'Toque em cada fruta uma vez só, sem pular nenhuma.';
+    if (ok) result(true, pick(['Mandou bem!','Isso aí!','Acertou!']), `<br>${conta}`);
+    else result(false, 'Quase!', `<br>Não é ${t.v}. ${dica}`);
   }
 }
 
@@ -629,7 +745,11 @@ function setupRace(){
 
 /* =====================================================================
    10) CONHEÇA: cenas em passos (mostrar, não contar)
+       cada introdução tem passos {p: título, s: fala, html, depois} e uma prática guiada
    ===================================================================== */
+const later = (I, ms, fn) => setTimeout(() => { if (L && L.intro===I) fn(); }, ms);
+const countUp = (I, sel, start, gap) => [...document.querySelectorAll(sel)].forEach((o,i)=>later(I, start+i*gap, ()=>{ if(!o.querySelector('.n')){ o.insertAdjacentHTML('beforeend',`<span class="n">${i+1}</span>`); SFX.tap(); } }));
+
 const INTRO_CMP = {
   steps:[
     { p:'Bia e Léo vão lanchar', s:'Na hora do lanche, a Bia ganhou maçãs e o Léo ganhou laranjas.', q:{a:3,b:5,fa:'maca',fb:'laranja'} },
@@ -637,7 +757,22 @@ const INTRO_CMP = {
     { p:'Sobrou! O Léo tem <em>MAIS</em>', s:'Sobraram duas laranjas. O Léo tem mais. A Bia tem menos.', q:{a:3,b:5,fa:'maca',fb:'laranja'}, auto:true, rest:true },
     { p:'Não sobrou: <em>IGUAL</em>', s:'Agora a Bia tem quatro morangos e o Léo tem quatro peras. Ligando uma com uma, não sobra nada. Os dois têm a mesma quantidade: igual.', q:{a:4,b:4,fa:'morango',fb:'pera'}, auto:true }
   ],
-  practice: { kind:'cmp', min:1, max:4, pair:'guiado', ask:['mais'], q:2, eq:0, layout:'linha' }
+  practice: { kind:'cmp', min:1, max:4, pair:'guiado', ask:['mais'], q:2, eq:0, layout:'linha' },
+  html: st => cmpScene(st.q, {layout:'linha'}),
+  depois(st, I){
+    document.querySelectorAll('[data-who]').forEach(b=>b.disabled=true);
+    document.querySelector('.eqbtn').hidden = true;
+    if (!st.auto) return;
+    const svg = $('lines'), plates = $('plates');
+    const fr = (s,i) => plates.querySelector(`.fruit[data-side="${s}"][data-i="${i}"]`);
+    const center = el => { const r=el.getBoundingClientRect(), R=plates.getBoundingClientRect(); return [r.left+r.width/2-R.left, r.top+r.height/2-R.top]; };
+    const m = Math.min(st.q.a, st.q.b); let k = 0;
+    const tick = () => {
+      if (k<m){ const [x1,y1]=center(fr('a',k)), [x2,y2]=center(fr('b',k)); svg.insertAdjacentHTML('beforeend', `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`); fr('a',k).classList.add('paired'); fr('b',k).classList.add('paired'); SFX.pair(); k++; later(I, st.rest?60:650, tick); }
+      else if (st.q.a!==st.q.b){ for(let i=m;i<Math.max(st.q.a,st.q.b);i++){ const s=st.q.a>st.q.b?'a':'b'; fr(s,i).classList.add('left'); } if(st.rest) document.querySelector('[data-who="b"]').classList.add('right'); }
+    };
+    later(I, st.rest?50:700, tick);
+  }
 };
 const INTRO_ADD = {
   steps:[
@@ -646,8 +781,49 @@ const INTRO_ADD = {
     { p:'Vamos contar tudo', s:'Vamos contar tudo junto: um, dois, três.', a:2, b:1, count:true },
     { p:'2 e mais 1 são 3', s:'Duas e mais uma são três. Na matemática a gente escreve assim: dois mais um é igual a três. O sinal de mais quer dizer juntar.', a:2, b:1, count:true, eq:true }
   ],
-  practice: { kind:'add', modo:'so', N:1, rep:'objetos', q:2 }
+  practice: { kind:'add', modo:'so', N:1, rep:'objetos', q:2 },
+  html: st => `<div class="addscene"><div class="groups"><div class="basket">${objs(st.a,'maca')}</div>${st.b?`<span class="plus">${st.eq?'+':'e'}</span><div class="basket b">${objs(st.b,'maca')}</div>`:''}</div>
+      ${st.eq?`<div class="eq"><span>2</span><span>+</span><span>1</span><span>=</span><span class="box ok">3</span></div>`:''}</div>`,
+  depois(st, I){ if (st.count) countUp(I, '[data-count]', st.eq?0:900, st.eq?0:650); }
 };
+const INTRO_SUB = {
+  steps:[
+    { p:'Os morangos da Bia', s:'A Bia tem cinco morangos na cesta.', gone:0 },
+    { p:'Ela comeu dois', s:'A Bia comeu dois morangos. Os que ela comeu ficam riscados.', gone:2 },
+    { p:'Quantos sobraram?', s:'Vamos contar só os que sobraram: um, dois, três.', gone:2, count:true },
+    { p:'5 tirando 2 sobram 3', s:'Cinco, tirando dois, sobram três. Na matemática a gente escreve assim: cinco menos dois é igual a três. O sinal de menos quer dizer tirar.', gone:2, count:true, eq:true }
+  ],
+  practice: { kind:'sub', modo:'so', N:1, rep:'objetos', q:2 },
+  html: st => `<div class="addscene"><div class="groups"><div class="basket">${objs(5-st.gone,'morango')}${objs(st.gone,'morango','gone')}</div></div>
+      ${st.eq?`<div class="eq"><span>5</span><span>−</span><span>2</span><span>=</span><span class="box ok">3</span></div>`:''}</div>`,
+  depois(st, I){ if (st.count) countUp(I, '[data-count]:not(.gone)', st.eq?0:900, st.eq?0:650); }
+};
+const INTRO_DEZ = {
+  steps:[
+    { p:'O quadro de dez', s:'Este é o quadro de dez. Ele tem dez casinhas: cinco em cima e cinco embaixo.', a:0, b:0 },
+    { p:'A Bia pôs 7 bolinhas', s:'A Bia colocou sete bolinhas vermelhas.', a:7, b:0 },
+    { p:'Quantas faltam?', s:'Para encher o quadro, faltam três: um, dois, três.', a:7, b:3, count:true },
+    { p:'7 e 3 são amigos do 10', s:'Sete e três são amigos do dez, porque juntos fazem dez. Sete mais três é igual a dez.', a:7, b:3, eq:true }
+  ],
+  practice: { kind:'dez', min:7, max:9, rep:'quadro', guia:true, q:2 },
+  html: st => `<div class="addscene">${frame(st.a, st.count?0:st.b)}${st.eq?`<div class="eq"><span>7</span><span>+</span><span class="box ok">3</span><span>=</span><span>10</span></div>`:''}</div>`,
+  depois(st, I){
+    if (!st.count) return;
+    const cells = [...document.querySelectorAll('.frame span')].slice(st.a, st.a+st.b);
+    cells.forEach((c,i)=>later(I, 900+i*650, ()=>{ c.innerHTML = '<i style="background:var(--b)"></i>'; SFX.tap(); }));
+  }
+};
+const INTRO_CNT = {
+  steps:[
+    { p:'As laranjas do Léo', s:'O Léo tem algumas laranjas na cesta. Quantas será que são?', n:4 },
+    { p:'Um dedo em cada uma', s:'Para contar, a gente toca em cada laranja uma vez só: um, dois, três, quatro.', n:4, count:true },
+    { p:'O último número diz quantas são', s:'O último número que a gente falou foi quatro. Então o Léo tem quatro laranjas.', n:4, count:true, eq:true }
+  ],
+  practice: { kind:'cnt', min:2, max:4, layout:'linha', guia:true, q:2 },
+  html: st => `<div class="addscene"><div class="basket count linha">${objs(st.n,'laranja')}</div>${st.eq?`<div class="eq"><span>=</span><span class="box ok">4</span></div>`:''}</div>`,
+  depois(st, I){ if (st.count) countUp(I, '[data-count]', st.eq?0:900, st.eq?0:800); }
+};
+const INTROS = { cmpIntro:INTRO_CMP, addIntro:INTRO_ADD, subIntro:INTRO_SUB, dezIntro:INTRO_DEZ, cntIntro:INTRO_CNT };
 
 function intro(I){
   shell();
@@ -658,31 +834,11 @@ function showStep(){
   const I = L.intro, st = I.steps[L.step], n = I.steps.length;
   hideHand(); L.cleanup && L.cleanup(); L.cleanup = null;
   $('fb').hidden = true;
-  const isCmp = I===INTRO_CMP;
   $('stage').classList.add('full'); $('panel').hidden = true;
   $('prompt').innerHTML = `<span class="mini">${mascot()}</span><span>${st.p}</span><span class="step">passo ${L.step+1} de ${n}</span>`;
   say(st.s);
-  if (isCmp){
-    $('scene').innerHTML = cmpScene(st.q, {layout:'linha'});
-    document.querySelectorAll('[data-who]').forEach(b=>b.disabled=true);
-    document.querySelector('.eqbtn').hidden = true;
-    if (st.auto){
-      const svg = $('lines'), plates = $('plates');
-      const fr = (s,i) => plates.querySelector(`.fruit[data-side="${s}"][data-i="${i}"]`);
-      const center = el => { const r=el.getBoundingClientRect(), R=plates.getBoundingClientRect(); return [r.left+r.width/2-R.left, r.top+r.height/2-R.top]; };
-      const m = Math.min(st.q.a, st.q.b); let k = 0;
-      const tick = () => { if (!L || L.intro!==I) return;
-        if (k<m){ const [x1,y1]=center(fr('a',k)), [x2,y2]=center(fr('b',k)); svg.insertAdjacentHTML('beforeend', `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`); fr('a',k).classList.add('paired'); fr('b',k).classList.add('paired'); SFX.pair(); k++; setTimeout(tick, st.rest?60:650); }
-        else if (st.rest || st.q.a!==st.q.b){ for(let i=m;i<Math.max(st.q.a,st.q.b);i++){ const s=st.q.a>st.q.b?'a':'b'; fr(s,i).classList.add('left'); } if(st.rest) document.querySelector('[data-who="b"]').classList.add('right'); }
-      };
-      setTimeout(tick, st.rest?50:700);
-    }
-  } else {
-    const f = 'maca';
-    $('scene').innerHTML = `<div class="addscene"><div class="groups"><div class="basket">${objs(st.a,f)}</div>${st.b?`<span class="plus">${st.eq?'+':'e'}</span><div class="basket b">${objs(st.b,f)}</div>`:''}</div>
-      ${st.eq?`<div class="eq"><span>2</span><span>+</span><span>1</span><span>=</span><span class="box ok">3</span></div>`:''}</div>`;
-    if (st.count){ const os=[...document.querySelectorAll('[data-count]')]; os.forEach((o,i)=>setTimeout(()=>{ if(L&&L.intro===I&&!o.querySelector('.n')){ o.insertAdjacentHTML('beforeend',`<span class="n">${i+1}</span>`); SFX.tap(); } }, st.eq?0:900+i*650)); }
-  }
+  $('scene').innerHTML = I.html(st);
+  I.depois && I.depois(st, I);
   const fb = $('fb');
   fb.className = 'fb intro';
   fb.innerHTML = `<button class="btn white" data-act="back" ${L.step===0?'style="visibility:hidden"':''} aria-label="Voltar">←</button>

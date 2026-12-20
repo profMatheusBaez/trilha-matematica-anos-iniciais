@@ -16,7 +16,7 @@ for (const [name, opt] of Object.entries(devs)) {
   const shot = async (n) => page.screenshot({ path:`${OUT}/${name}-${n}.png` });
   await shot('00-home');
   const clickSel = async s => { await page.locator(s).first().click(); await page.waitForTimeout(120); };
-  for (const [uid, nph] of [['cmp',5],['som',5]]) {
+  for (const [uid, nph] of [['cnt',5],['cmp',5],['som',5],['sub',5],['dez',5]]) {
     for (let pi=0; pi<nph; pi++) {
       await clickSel(`[data-go="${uid}:${pi}"]`); await page.waitForTimeout(300);
       // intro steps
