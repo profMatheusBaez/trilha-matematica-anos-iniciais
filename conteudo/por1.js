@@ -257,4 +257,21 @@ window.TRILHA_CONTEUDO.push(api => {
   const al1p=ortografia('al1p', 'AL, EL, IL, OL e UL', 8, [["al-fa-ce","al",["au","a"]],["a-nel","el",["eu","e"]],["fu-nil","il",["iu","i"]],["sol","ol",["ou","o"]],["pul-ga","ul",["u","lu"]]], "ANEL termina com L. Veja também SOL e FUNIL.");
   
 
+
+  /* M8 · CFP1 B18 p.81–82. Som relacionado a referências escritas e figuras.
+     Nenhuma classificação depende exclusivamente de escutar. */
+  const XSONS=[
+    {nome:'xícara',ref:'chave',som:'CH',pal:'XÍCARA'},
+    {nome:'táxi',ref:'táxi',som:'KS',pal:'TÁXI'},
+    {nome:'exame',ref:'zebra',som:'Z',pal:'EXAME'}
+  ];
+  const sx1p=unidade('sx1p','Sons do X','EF01LP08, EF01LP13',8,[
+    passo('Em XÍCARA, X tem o som de CH em CHAVE.',D.fig('xícara')+D.leitura('XÍCARA · CHAVE')),
+    passo('Em TÁXI, X soa como KS. Em EXAME, soa como Z.',D.leitura('TÁXI → KS · EXAME → Z'))
+  ],l=>{
+    const w=pick(XSONS), p=l===1?`Toque em ${w.pal}. O X tem som de ${w.som}.`:l===2?`Qual nome tem X com som de ${w.som}?`:l===3?(w.som==='KS'?'Qual nome tem X com dois sons: K e S?':`Qual nome tem X com o som de ${w.som} em ${w.ref.toUpperCase()}?`):`Leia e toque no desenho de ${w.pal}.`;
+    return questao(p,{opts:shuffle(XSONS.map(x=>desenho(x.nome))),ans:w.nome,cls:'cenas',ok:`${w.pal}: X com som de ${w.som}.`,dica:`${w.pal} tem X com som de ${w.som}.`,ajuda:D.leitura('XÍCARA → CH · TÁXI → KS · EXAME → Z')});
+  });
+  MOD(1,'Módulo 8 · Sons nasais e do X',[nas1p,til1p,al1p,sx1p],'por');
+
 });
