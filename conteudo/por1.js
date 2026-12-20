@@ -184,4 +184,9 @@ window.TRILHA_CONTEUDO.push(api => {
   const ft1p=familia('ft1p', 'Famílias T e V', 5, ["ta","te","ti","to","tu","va","ve","vi","vo","vu"], ["ta-tu","te-le-fo-ne","to-ma-te","tu-ca-no","va-ca","ve-la"], 'B7 p.37–41');
   
 
+
+  /* M5 · CFP1 B7. */
+  const fx1p=familia('fx1p', 'Família X', 5, ["xa","xe","xi","xo","xu"], ["xa-drez","xí-ca-ra","xa-ro-pe"], 'B7');
+  
+
 });
