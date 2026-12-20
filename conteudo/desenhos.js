@@ -234,5 +234,27 @@ window.TRILHA_CONTEUDO.push(api => {
       <circle cx="70" cy="46" r="3" fill="${INK}"/><circle cx="90" cy="46" r="3" fill="${INK}"/><path d="M72 58q8 6 16 0" fill="none"/>
       <path d="M62 146v40M98 146v40" /><path d="${lado==='esq'?'M110 90l30-40':'M110 90l24 40'}"/><path d="${lado==='dir'?'M50 90l-30-40':'M50 90l-24 40'}"/></g>`, 'crianca', 'width:calc(170px*var(--z))');
 
+
+  /* --- reta numerada genérica, conta armada, dado e moeda -------------- */
+  // marcas de ini até ini+passo*n; seta na marca k (ou -1); rot: 'todos' | 'pontas' | 'alguns'
+  D.retaN = (ini, passo, n, k=-1, rot='pontas', fmt=(v=>v)) => {
+    const W = 640, dx = (W-60)/n;
+    let b = `<line x1="20" y1="70" x2="${W-10}" y2="70" stroke="${INK}" stroke-width="4"/><path d="M${W-10} 62l14 8-14 8z" fill="${INK}"/>`;
+    for (let i=0;i<=n;i++){ const x = 30+i*dx, v = ini+i*passo, mostra = rot==='todos' || i===0 || i===n || (rot==='alguns' && i%5===0);
+      b += `<line x1="${x}" y1="56" x2="${x}" y2="84" stroke="${INK}" stroke-width="${i%5?3:4}"/>`;
+      if (mostra && i!==k) b += `<text x="${x}" y="112" text-anchor="middle" font-size="20" font-weight="800" fill="${INK}">${fmt(v)}</text>`; }
+    if (k>=0){ const x = 30+k*dx; b += `<path d="M${x} 50l-12-24h24z" fill="#e53935" stroke="${INK}" stroke-width="2"/><text x="${x}" y="114" text-anchor="middle" font-size="24" font-weight="900" fill="#e53935">?</text>`; }
+    return svg(`0 0 ${W+20} 124`, b, 'retan', 'width:min(96%,calc(640px*var(--z)))');
+  };
+  // conta armada (vertical): números alinhados à direita
+  D.armada = (nums, op) => {
+    const L = Math.max(...nums.map(n=>String(n).length)) + 1;
+    const lin = (t, o='') => `<tr><td class="op">${o}</td>${String(t).padStart(L,' ').split('').map(c=>`<td>${c===' '?'':c}</td>`).join('')}</tr>`;
+    return `<table class="armada">${nums.map((n,i)=>lin(n, i===nums.length-1?op:'')).join('')}<tr class="res"><td></td>${'<td>?</td>'.repeat(0)}${Array(L).fill('<td></td>').join('')}</tr></table>`;
+  };
+  D.dado = (n, tam=90) => { const P = {1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]}[n];
+    return svg('0 0 100 100', `<rect x="6" y="6" width="88" height="88" rx="16" fill="#fff" stroke="${INK}" stroke-width="5"/>${P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${INK}"/>`).join('')}`, 'dado', `width:calc(${tam}px*var(--z))`); };
+  D.moedaCK = (lado, tam=90) => svg('0 0 100 100', `<circle cx="50" cy="50" r="44" fill="#ffd54f" stroke="${INK}" stroke-width="5"/><text x="50" y="62" text-anchor="middle" font-size="34" font-weight="900" fill="#6d4c41">${lado==='cara'?'☺':'1'}</text>`, 'moedack', `width:calc(${tam}px*var(--z))`);
+
   api.D = D;
 });

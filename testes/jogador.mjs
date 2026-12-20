@@ -49,6 +49,7 @@ for (const [name, opt] of Object.entries(devs)) {
             if (q.t==='conta') {
               let ans = String(q.ans);
               if (errar) { ans = ans.split('').map((c,i)=> i===ans.length-1 ? (c===','?',':String((+c+1)%10)) : c).join(''); wrongDone=true; }
+              if (!/^\d+(,\d+)?$/.test(ans)) { errs.push(`${name} ${uid}${pi}: resposta inválida ${ans}`); break; }
               for (const d of ans) await clickSel(`[data-k="${d}"]`);
             } else {
               const ok = await page.evaluate(([ans, errar]) => {

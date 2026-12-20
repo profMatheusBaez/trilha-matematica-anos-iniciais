@@ -268,6 +268,10 @@ button.pc:hover{transform:translateY(-3px)}
   .opts .pc{width:min(27vw,110px)}.opts .ncard{min-width:0;flex:1 1 28%}
 }
 /* motor genérico */
+.eq{flex-wrap:wrap;justify-content:center;text-align:center}
+.eq.longo{font-size:clamp(30px,3.6vw,58px)}
+.eq.longo2{font-size:clamp(24px,2.8vw,44px)}
+@media (orientation:portrait),(max-width:820px){.eq.longo{font-size:30px}.eq.longo2{font-size:22px}}
 :root{--z:1}
 @media (min-width:1300px) and (min-height:800px){:root{--z:1.6}}
 @media (orientation:portrait),(max-width:820px){:root{--z:1}}
@@ -293,6 +297,9 @@ button.pc:hover{transform:translateY(-3px)}
 .eq .box{min-width:1.6em}
 @media (orientation:portrait),(max-width:820px){.gopts{gap:10px}.gopt{min-width:0;flex:1 1 28%;min-height:72px;padding:8px;font-size:26px}.gopt svg{max-width:84px;max-height:84px}.gopts.txt .gopt{font-size:18px;flex-basis:44%}.anos button{font-size:14px;padding:5px 10px}.ajuda{font-size:15px}}
 /* desenhos do conteúdo (conteudo/desenhos.js) */
+.armada{border-collapse:collapse;font-size:clamp(36px,4.4vw,72px);font-weight:900;font-family:ui-monospace,monospace}
+.armada td{width:.8em;text-align:center;padding:0 .04em;line-height:1.15}.armada td.op{color:#e53935;width:.9em}
+.armada tr:nth-last-child(2) td{border-bottom:5px solid #163040}.armada tr.res td{height:.3em}
 .dsn{display:block;height:auto;max-width:100%}
 .dgrupos{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px}.dgrupos .prato{width:calc(84px*var(--z))}
 .dourado{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;justify-content:center;max-width:96%}
@@ -1488,6 +1495,9 @@ GEN.G = (ph, last, i) => {
   let q, t=0;
   do { q = GENS[ph.g](ph.lvl, i, ph); q.key = q.key || String(q.p)+'|'+String(q.eq||'')+'|'+q.ans+'|'+String(q.pic||'').length; }
   while (last && q.key===last.key && ++t<25);
+  if (q.opts) q.opts = q.opts.filter((o,i,a)=>a.findIndex(x=>String(x.v)===String(o.v))===i);
+  if (q.t==='conta' && !/^\d+(,\d+)?$/.test(String(q.ans))) console.error('resposta inválida', ph.g, ph.lvl, q.ans);
+  if (q.t==='opc' && !(q.opts||[]).some(o=>String(o.v)===String(q.ans)) && !String(q.pic||'').includes('data-v="'+q.ans+'"')) console.error('opção certa ausente', ph.g, ph.lvl, q.ans);
   return q;
 };
 function gres(ok, q, v){
@@ -1499,6 +1509,7 @@ RENDER.G = (q) => {
   const help = q.ajuda && (ph.lvl===1 || q.retry) ? `<div class="ajuda">${q.ajuda}</div>` : '';
   if (q.t==='conta'){
     numScreen(`${q.pic||''}${help}`, q.eq ? q.eq.replace('{?}', box) : '', q.p, q.s, false);
+    const eqEl = document.querySelector('#scene .eq'); if (eqEl){ const n = eqEl.textContent.length; if (n>14) eqEl.classList.add(n>24?'longo2':'longo'); }
   } else {
     $('stage').classList.add('full'); $('panel').hidden = true;
     const opts = q.opts ? `<div class="gopts ${q.cls||''}">${q.opts.map(o=>`<button class="gopt" data-v="${o.v}" aria-label="${o.a||String(o.v)}">${o.h ?? o.v}</button>`).join('')}</div>` : '';
@@ -1557,7 +1568,7 @@ addEventListener('resize', () => { if (!handEl.hidden) hideHand(); });
 /* conteúdo das outras séries: arquivos em conteudo/*.js (carregados antes deste script) */
 const API = { U, MOD, UNITS, MODULES, SOON, rnd, pick, shuffle, NUM, ptNum, nfem, FRUIT, FRUITS, NOME, objs, frame, blocks, barSvg, reta, digits, shape, shapePath, pcSpan, CORES, FORMAS, kid, mascot, kartSvg, ICON, say, SFX };
 for (const f of (window.TRILHA_CONTEUDO||[])) { try { f(API); } catch(e){ console.error('conteudo', e); } }
-window.__trilha = { get L(){ return L; }, UNITS, MODULES, P:()=>P, startPhase, home };
+window.__trilha = { get L(){ return L; }, UNITS, MODULES, GENS, P:()=>P, startPhase, home };
 
 home();
 }
