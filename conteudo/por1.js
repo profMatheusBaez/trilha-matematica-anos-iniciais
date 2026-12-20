@@ -282,4 +282,15 @@ window.TRILHA_CONTEUDO.push(api => {
   /* M9 · CFP1 B21 p.94–96. */
   const br1p=ortografia('br1p', 'BR, CR, DR, FR, GR, PR e TR', 9, [["bró-co-lis","br",["b","bl"]],["cra-vo","cr",["c","cl"]],["dra-gão","dr",["d","dl"]],["fru-ta","fr",["f","fl"]],["gri-lo","gr",["g","gl"]],["pra-to","pr",["p","pl"]],["trem","tr",["t","tl"]]], "Em PRATO, P e R ficam juntos na mesma sílaba.");
 
+
+  /* M9 · EF01LP12. Frases próprias; espaços, não sílabas, separam palavras. */
+  const FRASES=[['BIA PULA.','LÉO RI.'],['O GATO DORME.','A BOLA ROLA.','O SAPO PULA.'],['A BONECA É DA BIA.','O PATO NADA NA ÁGUA.'],['A BOLA DE BIA É AZUL.','LÉO VIU UM GATO NA JANELA.']];
+  const fra1p=unidade('fra1p','Palavras na frase','EF01LP12',9,[
+    passo('Na frase, um espaço separa cada palavra.',D.leitura('O GATO DORME.')),
+    passo('O GATO DORME tem três palavras. O ponto não é uma palavra.',D.palavra(['O','GATO','DORME.']))
+  ],l=>{
+    const frase=pick(FRASES[l-1]), palavras=frase.split(' '), p='Quantas palavras tem esta frase?';
+    return {t:'conta',p,s:p,pic:l===1?D.palavra(palavras):D.leitura(frase),eq:'{?}',ans:palavras.length,ok:`São ${palavras.length} palavras, separadas por espaços.`,dica:'Conte os grupos separados por espaços. Não conte o ponto.',ajuda:D.palavra(palavras)};
+  });
+
 });
