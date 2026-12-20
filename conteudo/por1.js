@@ -119,4 +119,9 @@ window.TRILHA_CONTEUDO.push(api => {
     return {t:'conta',p,s:p,pic:D.fig(w.nome,105)+(l===1?D.palavra(w.sil):''),eq:'{?}',ans:w.sil.length,ok:`${w.sil.join(' · ').toUpperCase()}: ${w.sil.length} sílabas.`,dica:'Fale devagar e conte uma palma por sílaba.',ajuda:D.palavra(w.sil)};
   });
 
+
+  /* M2 · CFP1 B3 p.9–12. */
+  const fb1p=familia('fb1p', 'Família B', 2, ["ba","be","bi","bo","bu"], ["bo-la","ba-na-na","bu-le","bo-ne-ca"], 'B3 p.9–12');
+  
+
 });
