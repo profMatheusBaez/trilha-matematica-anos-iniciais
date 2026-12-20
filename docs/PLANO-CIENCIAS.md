@@ -378,3 +378,44 @@ Checklist extra de Ciências (além do checklist do guia do código):
 - [ ] Contas com resultado exato e unidade escrita no `eq`.
 - [ ] Temas de corpo e saúde com linguagem científica; módulos de reprodução mostrados ao Matheus antes.
 - [ ] Nenhum texto, esquema ou cruzadinha copiado do livro.
+
+
+---
+
+## 13. Prompt: identidade visual e ilustrações (Ciências)
+
+**Antes:** leia [`docs/IDENTIDADE-VISUAL.md`](IDENTIDADE-VISUAL.md). A base comum (etapas A a C: estilo, sistema visual e personagens) tem que estar **aprovada pelo Matheus** antes deste prompt. Os desenhos atuais são genéricos e só dizem **o que** desenhar, não **como**.
+
+### 13.1 Prompt para colar no ChatGPT
+
+> Você é diretor de arte e ilustrador sênior de jogos educativos para celular. Vai criar a parte de **Ciências** da identidade visual do app "trilha" do professor Matheus (alunos do 1º ao 9º ano, escola pública brasileira, celular e laboratório). O nível de qualidade esperado é o do **Duolingo**: personagens com muita personalidade, formas geométricas arredondadas, cores vivas chapadas com um tom de sombra e um brilho, sem contorno preto, movimento e celebração. **Não copie nada do Duolingo** (nem coruja, nem personagens, nem cores da marca), nem do livro didático.
+>
+> Use o que já foi aprovado: a prancha de estilo, a paleta, o Tuca e a turma de crianças (anexe as imagens aprovadas a cada pedido). A cor da disciplina é **#2e7d32 (verde)**, ajustada para a paleta nova com 3 tons.
+>
+> Entregue, nesta ordem, e pare para aprovação do Matheus a cada etapa:
+> 1. **Prancha da disciplina:** o Tuca com **jaleco e óculos de laboratório (ou uma lupa)** em 4 poses (acenando, apontando, comemorando, pensando); o motivo gráfico (frasco com bolhas, folha, lupa, átomo simples, estrelas e planeta); a ilustração "hero" da disciplina para o cartão da página inicial; e uma tela de questão de exemplo no celular (390×844).
+> 2. **Cabeçalhos de módulo:** uma ilustração horizontal (proporção 3:1) para cada módulo de cada ano. os nomes dos módulos estão nas tabelas das seções 3 a 11 deste plano. Cada uma mostra o tema do módulo com o Tuca ou uma criança da turma, sem texto.
+> 3. **Figuras das questões**, listadas abaixo, em vetor (SVG), cada uma reconhecível em 1 segundo no celular.
+> 4. **Celebração de fim de módulo** da disciplina (Tuca e turma comemorando com o motivo gráfico).
+>
+> Regras: sem texto dentro das imagens; diversidade sem estereótipo; partes que o aluno toca ficam como áreas separadas para virar botões HTML (no máximo 8 por figura); tudo tem que caber e ficar nítido num celular de 390 px de largura; entregue o SVG final limpo e otimizado (até ~15 KB por figura, ~40 KB por personagem ou cena).
+
+### 13.2 Figuras que este plano pede
+- **Prontos no modelo, a redesenhar:** `D.ser(nome)` (árvore, flor, peixe, pássaro, pedra, nuvem, e ampliar com gato, cachorro, sapo, borboleta, minhoca, cogumelo), `D.corpo(quais, rotulo)` (8 órgãos: **esquema estilizado e simpático**, nunca realista), `D.cicloAgua(rotulo)` (cena com mar, Sol, nuvem, chuva, montanha e solo).
+- **A criar** (seção 2.4): `D.planta`, `D.celula` (animal e vegetal), `D.olho`, `D.orelha`, `D.camadasTerra`, `D.circuito` (pilha, fio, lâmpada, interruptor), `D.lua(fase)`, `D.sombra(hora)`, `D.estados` (sólido, líquido, gasoso como bolinhas), `D.cadeia`, `D.alavanca`, `D.ondas`, `D.alimento`, `D.higiene`.
+- **Banco de animais** para classificar (mamíferos, aves, répteis, anfíbios, peixes e invertebrados, com a **fauna brasileira**: onça, arara, tucano, jacaré, sapo-cururu, boto, capivara, tamanduá…) e as "pegadinhas" desenhadas sem ambiguidade (baleia, morcego, pinguim).
+- **Cenas de experimento** (antes e depois: gelo derretendo, planta no escuro, objeto que afunda ou flutua) para as questões de previsão.
+
+### 13.3 Cuidados próprios de Ciências
+**Ciência correta:** órgãos na posição certa, as 3 partes do inseto, 8 patas na aranha, fases da Lua na ordem e com o lado iluminado certo no Hemisfério Sul, o Plutão como planeta-anão. **Corpo humano sempre em esquema estilizado**, sem nudez e sem desenho realista. Nos temas de reprodução e saúde (5º e 8º), só ícones e esquemas simples, que o Matheus revisa antes.
+
+### 13.4 Prompts de imagem (em inglês, para o gerador de imagens)
+Comece cada um com o **bloco de estilo-mestre** de `IDENTIDADE-VISUAL.md` (seção 6) e anexe a prancha aprovada.
+- **Hero da disciplina:** `Tuca the mascot wearing a tiny lab coat and safety goggles, looking through a magnifying glass at a sprouting plant, bubbling flask, a friendly planet and stars in the background; two diverse Brazilian kids doing an experiment. Wide format, plain light background, no text.`
+- **Amostras para a prancha:**
+1. `a sheet of 12 Brazilian animals for classification: jaguar, scarlet macaw, toco toucan, caiman, cane toad, river dolphin, capybara, anteater, butterfly, earthworm, spider (8 legs), fish; each isolated, side view`
+2. `a friendly simplified human torso diagram with stylized organs (brain, lungs, heart, liver, stomach, kidneys, intestines, bladder), cute and clear, not realistic, no text`
+3. `the water cycle as a cheerful landscape: sun, sea, rising vapor, clouds, rain over a mountain, water soaking into the ground, no text`
+4. `eight moon phases as cute icons in a row, accurate lit sides for the Southern Hemisphere`
+
+Cada imagem aprovada é redesenhada em SVG limpo (veja `IDENTIDADE-VISUAL.md`, seção 6), entra em `assets/ilustracoes/cie/` e é ligada à mesma função `D.*` de hoje, sem mudar os parâmetros. Depois, rode `DISC=cie ANO=n node testes/jogador.mjs` e mostre os prints do celular ao Matheus.

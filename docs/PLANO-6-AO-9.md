@@ -93,3 +93,44 @@ Faça **um ano por vez**: 6º, 7º, 8º e 9º. Para cada ano:
 2. Escreva os 9 módulos do ano, com 36 unidades, **seguindo o arquivo do ano em `docs/plano/`**. Não invente unidade fora do plano; se algo não der certo, explique ao Matheus e proponha a troca.
 3. Rode a fuzz, o audio e o jogador do ano, no PC e no celular. Revise os prints.
 4. Faça merge na `main` e avise o Matheus com o link: https://profmatheusbaez.github.io/trilha-matematica-anos-iniciais/
+
+
+---
+
+## 4. Prompt: identidade visual e ilustrações (Matemática, 1º ao 9º ano)
+
+**Antes:** leia [`docs/IDENTIDADE-VISUAL.md`](IDENTIDADE-VISUAL.md). A base comum (etapas A a C: estilo, sistema visual e personagens) tem que estar **aprovada pelo Matheus** antes deste prompt. Os desenhos atuais são genéricos e só dizem **o que** desenhar, não **como**.
+
+### 4.1 Prompt para colar no ChatGPT
+
+> Você é diretor de arte e ilustrador sênior de jogos educativos para celular. Vai criar a parte de **Matemática** da identidade visual do app "trilha" do professor Matheus (alunos do 1º ao 9º ano, escola pública brasileira, celular e laboratório). O nível de qualidade esperado é o do **Duolingo**: personagens com muita personalidade, formas geométricas arredondadas, cores vivas chapadas com um tom de sombra e um brilho, sem contorno preto, movimento e celebração. **Não copie nada do Duolingo** (nem coruja, nem personagens, nem cores da marca), nem do livro didático.
+>
+> Use o que já foi aprovado: a prancha de estilo, a paleta, o Tuca e a turma de crianças (anexe as imagens aprovadas a cada pedido). A cor da disciplina é **#0097a7 (azul-petróleo)**, ajustada para a paleta nova com 3 tons.
+>
+> Entregue, nesta ordem, e pare para aprovação do Matheus a cada etapa:
+> 1. **Prancha da disciplina:** o Tuca com **régua no ombro e blocos coloridos de montar** em 4 poses (acenando, apontando, comemorando, pensando); o motivo gráfico (blocos de montar, números com cantos arredondados, formas geométricas (círculo, triângulo, cubo)); a ilustração "hero" da disciplina para o cartão da página inicial; e uma tela de questão de exemplo no celular (390×844).
+> 2. **Cabeçalhos de módulo:** uma ilustração horizontal (proporção 3:1) para cada módulo de cada ano. os nomes dos módulos estão nos `MOD(...)` de `index.html` e `conteudo/ano1.js`…`ano5.js` (1º–5º) e nas tabelas de `docs/plano/6ano.md`…`9ano.md` (6º–9º). Cada uma mostra o tema do módulo com o Tuca ou uma criança da turma, sem texto.
+> 3. **Figuras das questões**, listadas abaixo, em vetor (SVG), cada uma reconhecível em 1 segundo no celular.
+> 4. **Celebração de fim de módulo** da disciplina (Tuca e turma comemorando com o motivo gráfico).
+>
+> Regras: sem texto dentro das imagens; diversidade sem estereótipo; partes que o aluno toca ficam como áreas separadas para virar botões HTML (no máximo 8 por figura); tudo tem que caber e ficar nítido num celular de 390 px de largura; entregue o SVG final limpo e otimizado (até ~15 KB por figura, ~40 KB por personagem ou cena).
+
+### 4.2 Figuras que este plano pede
+- **Redesenhar no estilo novo** (mesma função e parâmetros, em `conteudo/desenhos.js`): `D.bolinhas`, `D.arranjo`, `D.grupos`, `D.dourado`, `D.ordens`, `D.armada`, `D.retaN`, `D.relogio`, `D.digital`, `D.calendario`, `D.dinheiro`/`D.reais`/`D.moedaCK` (cédulas e moedas **próprias**, sem copiar o Real), `D.regua`, `D.balanca`, `D.termometro`, `D.fr`/`D.pizza`/`D.barraFr`, `D.malha`, `D.plana`, `D.solido`, `D.plano`, `D.barras`, `D.picto`, `D.tabela`, `D.dado`, `D.saco`.
+- **Novos do 6º–9º** (`docs/plano/00-MOTOR-E-CODIGO.md`, seção 4.1): `D.planoZ`, `D.transferidor`, `D.triangulo`, `D.paralelas`, `D.poligonoReg`, `D.circulo`, `D.feixe`, `D.quadradoAB`, `D.setores`, `D.planif`, `D.vistas`, `D.linhas`.
+- **Do 1º ano, no `index.html`:** as frutas e os pratos da Bia e do Léo (comparar quantidades), o kart da corrida do Desafio e a pista.
+- **Banco de objetos para contar** (`D.objeto`): frutas, brinquedos e bichos com a mesma família de formas, todos fáceis de contar quando estão juntos.
+
+### 4.3 Cuidados próprios de Matemática
+Figuras de medida têm que ser **exatas** (ponteiro do relógio no lugar certo, régua com escala real, fração com partes iguais). Na Matemática a beleza nunca pode atrapalhar a contagem: objetos para contar ficam separados, sem sobreposição.
+
+### 4.4 Prompts de imagem (em inglês, para o gerador de imagens)
+Comece cada um com o **bloco de estilo-mestre** de `IDENTIDADE-VISUAL.md` (seção 6) e anexe a prancha aprovada.
+- **Hero da disciplina:** `Tuca the mascot building a tower of colorful rounded number blocks, a ruler on its shoulder, floating friendly geometric shapes (circle, triangle, cube) around, two diverse Brazilian kids cheering. Wide format, plain light background, no text.`
+- **Amostras para a prancha:**
+1. `a set of 10 countable fruits (apple, banana, orange, grape bunch, strawberry, pear, watermelon slice, pineapple, mango, cashew fruit), each isolated, same size, front view`
+2. `an analog clock face for children, numbers 1–12, clear hour and minute hands, no brand`
+3. `a balance scale toy with two plates, friendly look, empty plates`
+4. `a small go-kart race scene with Tuca driving, simple track, celebration flags (no text)`
+
+Cada imagem aprovada é redesenhada em SVG limpo (veja `IDENTIDADE-VISUAL.md`, seção 6), entra em `assets/ilustracoes/mat/` e é ligada à mesma função `D.*` de hoje, sem mudar os parâmetros. Depois, rode `DISC=mat ANO=n node testes/jogador.mjs` e mostre os prints do celular ao Matheus.
