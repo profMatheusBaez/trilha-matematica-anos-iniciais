@@ -1,49 +1,42 @@
 # Trilha de Matemática · Anos iniciais
 
-Protótipo de um app de matemática no estilo Duolingo para o 1º e o 2º ano. Ele roda no PC do laboratório (monitor 23", 1920×1080) e no celular, em casa.
+App de matemática no estilo Duolingo para o **1º ao 5º ano**, alinhado à BNCC. Ele roda no PC do laboratório (monitor 23", 1920×1080) e no celular, em casa. Funciona sem internet depois da primeira visita (PWA).
 
-**Jogar:** abra `index.html` no navegador ou use o link do GitHub Pages do repositório.
+**Jogar:** abra `index.html` no navegador ou use o link do GitHub Pages do repositório. No topo da tela inicial, escolha o ano.
 
-## O que já tem no protótipo (1º ano)
+## O que tem
 
-| Módulo | Unidade | Habilidades BNCC | Fases |
+| Ano | Módulos | Unidades | Fases |
 | --- | --- | --- | --- |
-| 1 | Contar até 10 | EF01MA02 | Conheça → contar tocando (até 5, com mão fantasma) → até 7 espalhadas → até 10 → contar só um tipo de fruta no meio de outras |
-| 2 | Tem mais, tem menos, tem igual | EF01MA02, EF01MA03 | Conheça → Faça igual (ligar um a um com a mão fantasma) → Varie → Sem ajuda → Desafio (estimar até 20) |
-| 3 | Dezenas e cubinhos | EF01MA04, EF01MA07 | Conheça (10 cubinhos viram uma barrinha) → ler 11 a 19 contando de 10 em 10 → 20 a 59 → 10 a 99 → montar o número com barrinhas e cubinhos, com corrida |
-| 3 | Reta numerada | EF01MA04, EF01MA05 | Conheça → seta de 0 a 10 com todos os números → só 0, 5 e 10 → só as pontas (até 100) → tocar onde fica o número, com corrida |
-| 3 | Maior ou menor | EF01MA05 | Conheça → 1 a 10 com bolinhas e reta → até 20 com reta → até 99 com pegadinhas (47 e 74) → três números, com corrida |
-| 4 | Juntar (+) | EF01MA06, EF01MA08 | Conheça → só +1 com frutas → só +2 no quadro de dez → até +3 só com números → até +5 com mini-corrida de kart |
-| 4 | Tirar (−) | EF01MA06, EF01MA08 | Conheça → só −1 com frutas riscadas → só −2 no quadro de dez → até −3 só com números → até −5 com corrida |
-| 4 | Amigos do 10 | EF01MA06 | Conheça → completar o quadro de dez (6 a 9) → (1 a 5) → só com números → corrida |
+| 1º | 9 (números, comparar, até 100, juntar e tirar, padrões, posição, formas, medidas e tempo, dinheiro/chance/gráficos) | 20 | 100 |
+| 2º | 10 (até 1000, compor e decompor, cálculo mental, problemas, grupos iguais, sequências, caminhos, formas, medidas, chance e gráficos) | 21 | 105 |
+| 3º | 9 (até 10 000, reta, + e −, ×, ÷ e partes, igualdades, localização e figuras, medidas, chance e gráficos) | 22 | 110 |
+| 4º | 9 (até 100 000, + e −, ×, ÷, frações e decimais, regularidades, ângulos/simetria/sólidos, medidas, probabilidade) | 21 | 105 |
+| 5º | 8 (números grandes, decimais, frações e %, operações, contagem e proporção, plano cartesiano e figuras, área e volume, probabilidade) | 18 | 90 |
 
-Dentro de um módulo, cada unidade abre quando a anterior termina.
+Cada unidade tem 5 fases: **Conheça → Faça igual → Varie → Sem ajuda → Desafio** (o Desafio tem a corridinha de kart). Dentro de um módulo, cada unidade abre quando a anterior termina.
 
-- A narração usa a voz pt-BR do próprio aparelho, porque o aluno do 1º ano ainda não lê.
+- A narração usa a voz pt-BR do próprio aparelho. O botão de alto-falante liga e desliga o som; a seta circular repete a fala.
 - Não tem vidas nem cronômetro. A questão errada volta duas telas depois, e a fase só termina quando todas forem acertadas.
-- A resposta numérica é corrigida sozinha quando o número de dígitos bate (igual à Corrida Matemática).
-- Para ligar as frutas, a criança pode tocar numa e depois na outra, ou arrastar. Um "ímã" aceita toques perto da fruta.
+- A resposta numérica é corrigida sozinha quando o número de dígitos bate (igual à Corrida Matemática). Nos decimais aparece a tecla de vírgula.
 - Para testar tudo, ligue o **Modo professor** no fim da tela inicial.
 
-## Como o código está organizado (`index.html`)
+## Como o código está organizado
 
-O código segue as 6 camadas da Corrida Matemática:
+- `index.html`: motor (trilha, fila, ciclo de resposta, recompensa, progresso) e os módulos 1 a 5 do 1º ano, que têm mecânicas próprias (ligar frutas, separar em caixas, colar de contas...).
+- `conteudo/desenhos.js`: todos os desenhos em SVG (relógio, cédulas e moedas, frações, material dourado, malha, plano cartesiano, gráficos, sólidos, balança, dado...).
+- `conteudo/ano1.js` a `ano5.js`: cada unidade é um registro `U({ ano, id, title, bncc, intro, gen })`. O gerador `gen(nível)` devolve uma questão de teclado (`t:'conta'`) ou de escolha (`t:'opc'`) para os níveis 1 a 4.
 
-1. **Trilha (dados):** cada fase é um registro `{tipo, nível, ajuda}`. Nenhuma conta é escrita à mão.
-2. **Geradores:** `GEN.cmp` e `GEN.add` criam as questões sem repetir a última.
-3. **Fila da fase:** quando a criança erra, a questão volta para a fila.
-4. **Ciclo de resposta:** pergunta → resposta → feedback → próxima.
-5. **Recompensa desacoplada:** a corrida só escuta os eventos de acerto e erro.
-6. **Progresso:** fica salvo no navegador. O modo turma em rede ainda não existe.
+O código segue as 6 camadas da Corrida Matemática: dados da trilha → geradores parametrizados → fila (errou, volta) → ciclo de resposta → recompensa desacoplada → progresso. As mecânicas foram inspiradas no GCompris (só ideias, sem código nem artes GPL).
 
-As mecânicas foram inspiradas no GCompris (só ideias, sem código nem artes GPL). A estrutura é da Corrida Matemática do SuperTuxKart.
-
-## Teste automático
+## Testes
 
 ```
 npm install
 npx playwright install chromium
-npm test
+npm test                  # jogador automático: todas as fases no PC e no celular
+ANO=3 npm test            # só um ano
+node testes/fuzz.mjs      # gera milhares de questões e confere se estão bem formadas
 ```
 
-Um jogador automático passa as 40 fases no PC (1920×1080) e no celular (390×844), errando de propósito em duas fases. Ele também salva prints em `testes/prints/`.
+O jogador automático erra de propósito em algumas fases e salva prints em `testes/prints/`.

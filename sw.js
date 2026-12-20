@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para funcionar sem internet (laboratório e casa).
-const CACHE = 'trilha-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icone.svg'];
+const CACHE = 'trilha-v2';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icone.svg', './conteudo/desenhos.js', './conteudo/ano1.js', './conteudo/ano2.js', './conteudo/ano3.js', './conteudo/ano4.js', './conteudo/ano5.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
