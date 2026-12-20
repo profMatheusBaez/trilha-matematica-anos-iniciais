@@ -613,12 +613,15 @@ function finish(){
 /* =====================================================================
    8) MECÂNICA: COMPARAR (tem mais, tem menos, tem igual)
    ===================================================================== */
-function layoutFruits(n, mode){
+function layoutFruits(n, mode, big=n){
   const pts = [];
-  if (mode==='linha'){                       // fileiras de até 5: facilita o um a um
-    const rows = Math.ceil(n/5);
-    for (let i=0;i<n;i++){ const r=Math.floor(i/5), c=i%5, inRow=Math.min(5, n-r*5);
-      pts.push([50 + (c-(inRow-1)/2)*15.5, 50 + (r-(rows-1)/2)*18]); }
+  if (mode==='linha'){
+    // empilhadas na direção perpendicular aos pratos: cada ligação fica numa linha separada
+    // PC (pratos lado a lado) = coluna; celular (pratos um em cima do outro) = fileira
+    const deitado = matchMedia('(orientation:portrait),(max-width:820px)').matches;
+    // os dois pratos usam a mesma régua (a do maior), então cada par fica alinhado e a ligação sai reta
+    const gap = Math.min(15.5, 70/Math.max(1,big-1));
+    for (let i=0;i<n;i++){ const off = (i-(big-1)/2)*gap; pts.push(deitado ? [50+off, 50] : [50, 50+off]); }
   } else {                                   // solto: grade com sorteio, sem sobrepor
     const cols = Math.ceil(Math.sqrt(n*1.1)), rows = Math.ceil(n/cols), cw = 64/cols, rh = 64/rows;
     const cells = shuffle([...Array(cols*rows).keys()]).slice(0,n);
@@ -632,7 +635,7 @@ function fruitSize(n, lay){ if (lay==='linha') return 14.5; return n<=5?20 : n<=
 function cmpScene(q, opts={}){
   const lay = opts.layout || 'linha';
   const big = Math.max(q.a, q.b), sz = fruitSize(big, lay);
-  const pa = layoutFruits(q.a, lay), pb = layoutFruits(q.b, lay);
+  const pa = layoutFruits(q.a, lay, big), pb = layoutFruits(q.b, lay, big);
   const side = (who, n, f, pts, s) => `<div class="pcol">
       <div class="plate" data-side="${s}">${pts.map((p,i)=>`<button class="fruit" data-side="${s}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;width:${sz}%;height:${sz}%" aria-label="${NOME[f][0]} ${i+1}">${FRUIT[f]}</button>`).join('')}</div>
       <button class="who" data-who="${s}" aria-label="Prato ${who==='Bia'?'da':'do'} ${who}">${kid(who)}${who}</button>
