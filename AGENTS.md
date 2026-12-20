@@ -67,7 +67,7 @@ Revise os prints com o checklist de `skills/revisor-pedagogico-fpga-edu/SKILL.md
 ## 6. Situação em 20/12/2026 e o que falta
 - Publicado: 1º ao 5º ano, 45 módulos, **todos com 4 unidades (20 fases)**: 180 unidades, 900 fases, com vidas.
 - As unidades que completaram os módulos estão em `conteudo/extra1.js` a `extra5.js` (acrescentadas com `ADD(nºdoMódulo, ...unidades)`).
-- **PRÓXIMA TAREFA (pedido do Matheus, 20/12/2026): criar o 6º ao 9º ano**, com 9 módulos × 4 unidades × 5 fases por ano, seguindo **[docs/PLANO-6-AO-9.md](docs/PLANO-6-AO-9.md)**. Lá estão as unidades, as habilidades da BNCC e as páginas do Caderno do Futuro de cada uma. As abas de ano aparecem sozinhas.
+- **PRÓXIMA TAREFA (pedido do Matheus, 20/12/2026): criar o 6º ao 9º ano**, com 9 módulos × 4 unidades × 5 fases por ano, seguindo **[docs/PLANO-6-AO-9.md](docs/PLANO-6-AO-9.md)** e o detalhamento em **[docs/plano/](docs/plano/)**: primeiro `00-MOTOR-E-CODIGO.md` (código existente e o que copiar), depois `6ano.md` a `9ano.md` (cada unidade com as páginas do Caderno do Futuro, os tipos de exercício e o que cada fase faz). As abas de ano aparecem sozinhas.
 - Outros próximos passos: revisão do professor tela a tela; voz gravada; relatório do professor.
 - Em aberto: voz gravada x sintetizada; relatório do professor on-line; nome do app e mascote (hoje: Tuca, com Bia e Léo).
 
