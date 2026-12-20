@@ -668,7 +668,7 @@ function home(){
     <section class="hero">
       ${mascot('happy')}
       <div>
-        <nav class="anos" aria-label="Escolha o ano">${[1,2,3,4,5].map(a=>`<button data-ano="${a}" class="${a===ano?'on':''}" aria-pressed="${a===ano}">${a}º ano</button>`).join('')}</nav>
+        <nav class="anos" aria-label="Escolha o ano">${[...new Set(MODULES.map(m=>m.ano||1))].sort((x,y)=>x-y).map(a=>`<button data-ano="${a}" class="${a===ano?'on':''}" aria-pressed="${a===ano}">${a}º ano</button>`).join('')}</nav>
         <h1>Trilha de Matemática · ${ano}º ano</h1>
         <p>${dc===0?'Oi! Eu sou o Tuca. Vamos aprender brincando?':dc===totalPhases?`Você terminou todas as fases do ${ano}º ano!`:'Que bom te ver de novo!'}</p>
         <div class="stats">
