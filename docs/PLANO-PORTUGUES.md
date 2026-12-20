@@ -463,3 +463,45 @@ Checklist extra de Português (além do checklist do guia do código):
 - [ ] Toda questão tem **uma só** resposta certa. Cuidado com sinônimos parecidos e com palavras que aceitam as duas grafias.
 - [ ] Desenho e palavra combinam (não use "copo" para um desenho que parece "xícara").
 - [ ] Nenhum texto, tirinha ou poema copiado dos livros.
+
+
+---
+
+## 13. Prompt: identidade visual e ilustrações (Língua Portuguesa)
+
+**Antes:** leia [`docs/IDENTIDADE-VISUAL.md`](IDENTIDADE-VISUAL.md). A base comum (etapas A a C: estilo, sistema visual e personagens) tem que estar **aprovada pelo Matheus** antes deste prompt. Os desenhos atuais são genéricos e só dizem **o que** desenhar, não **como**.
+
+### 13.1 Prompt para colar no ChatGPT
+
+> Você é diretor de arte e ilustrador sênior de jogos educativos para celular. Vai criar a parte de **Língua Portuguesa** da identidade visual do app "trilha" do professor Matheus (alunos do 1º ao 9º ano, escola pública brasileira, celular e laboratório). O nível de qualidade esperado é o do **Duolingo**: personagens com muita personalidade, formas geométricas arredondadas, cores vivas chapadas com um tom de sombra e um brilho, sem contorno preto, movimento e celebração. **Não copie nada do Duolingo** (nem coruja, nem personagens, nem cores da marca), nem do livro didático.
+>
+> Use o que já foi aprovado: a prancha de estilo, a paleta, o Tuca e a turma de crianças (anexe as imagens aprovadas a cada pedido). A cor da disciplina é **#e65100 (laranja)**, ajustada para a paleta nova com 3 tons.
+>
+> Entregue, nesta ordem, e pare para aprovação do Matheus a cada etapa:
+> 1. **Prancha da disciplina:** o Tuca com **lápis grande atrás da orelha (ou um livro aberto nas asas)** em 4 poses (acenando, apontando, comemorando, pensando); o motivo gráfico (letras em cartões de brinquedo, balões de fala, livro aberto, caderno pautado); a ilustração "hero" da disciplina para o cartão da página inicial; e uma tela de questão de exemplo no celular (390×844).
+> 2. **Cabeçalhos de módulo:** uma ilustração horizontal (proporção 3:1) para cada módulo de cada ano. os nomes dos módulos estão nas tabelas das seções 3 a 11 deste plano. Cada uma mostra o tema do módulo com o Tuca ou uma criança da turma, sem texto.
+> 3. **Figuras das questões**, listadas abaixo, em vetor (SVG), cada uma reconhecível em 1 segundo no celular.
+> 4. **Celebração de fim de módulo** da disciplina (Tuca e turma comemorando com o motivo gráfico).
+>
+> Regras: sem texto dentro das imagens; diversidade sem estereótipo; partes que o aluno toca ficam como áreas separadas para virar botões HTML (no máximo 8 por figura); tudo tem que caber e ficar nítido num celular de 390 px de largura; entregue o SVG final limpo e otimizado (até ~15 KB por figura, ~40 KB por personagem ou cena).
+
+### 13.2 Figuras que este plano pede
+- **Banco de figuras `D.fig(nome)`** (seção 2.4): **no mínimo 80 objetos e animais**, um por palavra dos bancos de alfabetização (bola, boneca, cavalo, casa, dado, dedo, faca, foca, gato, galo, janela, jacaré, lata, leão, mala, macaco, navio, nuvem, pato, pipa, rato, rede, sapo…). É a parte mais importante: o 1º e o 2º ano **não leem**, então a figura é a palavra.
+- **Cartões de letra e sílaba** (`D.letras`, `D.palavra`): parecem peças de brinquedo, com a letra grande e um destaque quando faltam (`?`).
+- **`D.balao(fala, quem)`**: balões de fala com o Tuca e as crianças da turma, para diálogo e pontuação, com expressões que combinam com a pontuação (pergunta, exclamação, susto).
+- **`D.leitura(texto)`**: o cartão de leitura (papel, cor e margem), confortável para ler no celular.
+- **Cenas para gêneros textuais** (6º–9º): bilhete, convite, notícia, anúncio, poema e história em quadrinhos, como molduras ilustradas **sem texto real** (o texto entra pelo HTML).
+
+### 13.3 Cuidados próprios de Língua Portuguesa
+**Cada figura tem um só nome possível** para a criança de 6 anos: "pato" não pode parecer "ganso", "rato" não pode parecer "camundongo" ou "hamster", "caneca" não pode parecer "xícara". Teste cada figura perguntando "o que é isso?" a uma criança ou a um colega. Nada de letra ou palavra escrita dentro das figuras.
+
+### 13.4 Prompts de imagem (em inglês, para o gerador de imagens)
+Comece cada um com o **bloco de estilo-mestre** de `IDENTIDADE-VISUAL.md` (seção 6) e anexe a prancha aprovada.
+- **Hero da disciplina:** `Tuca the mascot with a big pencil behind its ear, sitting on a giant open book, colorful toy letter tiles (A, B, C shapes as blocks without readable words) and speech bubbles floating around, two diverse Brazilian kids reading together. Wide format, plain light background, no text.`
+- **Amostras para a prancha:**
+1. `a sheet of 12 simple objects for literacy, each isolated: ball, doll, house, cat, duck, kite, frog, boat, cloud, suitcase, hammock, monkey; front or side view, one clear meaning each`
+2. `Tuca and a kid talking with empty speech bubbles, one asking, one surprised`
+3. `toy-like letter tiles and syllable tiles, blank faces for text to be added later`
+4. `a cozy reading card: paper sheet on a desk with a bookmark, empty for text`
+
+Cada imagem aprovada é redesenhada em SVG limpo (veja `IDENTIDADE-VISUAL.md`, seção 6), entra em `assets/ilustracoes/por/` e é ligada à mesma função `D.*` de hoje, sem mudar os parâmetros. Depois, rode `DISC=por ANO=n node testes/jogador.mjs` e mostre os prints do celular ao Matheus.

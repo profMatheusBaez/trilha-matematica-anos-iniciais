@@ -333,3 +333,43 @@ Checklist extra de História (além do checklist do guia do código):
 - [ ] Toda questão tem **uma só** resposta certa (cuidado com fatos de anos próximos e com nomes de mais de uma revolta no mesmo lugar).
 - [ ] Linguagem respeitosa nos temas sensíveis e nenhum rosto de pessoa real.
 - [ ] Nenhum texto, documento de época, imagem ou cruzadinha copiada do livro.
+
+
+---
+
+## 13. Prompt: identidade visual e ilustrações (História)
+
+**Antes:** leia [`docs/IDENTIDADE-VISUAL.md`](IDENTIDADE-VISUAL.md). A base comum (etapas A a C: estilo, sistema visual e personagens) tem que estar **aprovada pelo Matheus** antes deste prompt. Os desenhos atuais são genéricos e só dizem **o que** desenhar, não **como**.
+
+### 13.1 Prompt para colar no ChatGPT
+
+> Você é diretor de arte e ilustrador sênior de jogos educativos para celular. Vai criar a parte de **História** da identidade visual do app "trilha" do professor Matheus (alunos do 1º ao 9º ano, escola pública brasileira, celular e laboratório). O nível de qualidade esperado é o do **Duolingo**: personagens com muita personalidade, formas geométricas arredondadas, cores vivas chapadas com um tom de sombra e um brilho, sem contorno preto, movimento e celebração. **Não copie nada do Duolingo** (nem coruja, nem personagens, nem cores da marca), nem do livro didático.
+>
+> Use o que já foi aprovado: a prancha de estilo, a paleta, o Tuca e a turma de crianças (anexe as imagens aprovadas a cada pedido). A cor da disciplina é **#8d5524 (marrom)**, ajustada para a paleta nova com 3 tons.
+>
+> Entregue, nesta ordem, e pare para aprovação do Matheus a cada etapa:
+> 1. **Prancha da disciplina:** o Tuca com **chapéu de explorador e lupa (a lupa do historiador que examina fontes)** em 4 poses (acenando, apontando, comemorando, pensando); o motivo gráfico (ampulheta, pergaminho, linha do tempo desenhada como trilha com marcos, baú de memórias); a ilustração "hero" da disciplina para o cartão da página inicial; e uma tela de questão de exemplo no celular (390×844).
+> 2. **Cabeçalhos de módulo:** uma ilustração horizontal (proporção 3:1) para cada módulo de cada ano. os nomes dos módulos estão nas tabelas das seções 3 a 11 deste plano. Cada uma mostra o tema do módulo com o Tuca ou uma criança da turma, sem texto.
+> 3. **Figuras das questões**, listadas abaixo, em vetor (SVG), cada uma reconhecível em 1 segundo no celular.
+> 4. **Celebração de fim de módulo** da disciplina (Tuca e turma comemorando com o motivo gráfico).
+>
+> Regras: sem texto dentro das imagens; diversidade sem estereótipo; partes que o aluno toca ficam como áreas separadas para virar botões HTML (no máximo 8 por figura); tudo tem que caber e ficar nítido num celular de 390 px de largura; entregue o SVG final limpo e otimizado (até ~15 KB por figura, ~40 KB por personagem ou cena).
+
+### 13.2 Figuras que este plano pede
+- **Prontos no modelo, a redesenhar:** `D.pessoa(fase)` (bebê, criança, adulto, idoso, as mesmas pessoas envelhecendo) e `D.linhaTempo(evs, marca)` (linha como trilha, marcos tocáveis em HTML).
+- **A criar** (seção 2.4): `D.familia(quem)` (avó, avô, mãe, pai, irmã, irmão, bebê, de **famílias diversas**), `D.antigo(obj)` (pares antigo × novo: telefone de disco × celular, lampião × lâmpada, carroça × carro, ferro a brasa × ferro elétrico, máquina de escrever × computador, lousa × tablet), `D.rotina(momento)` (acordar, escovar os dentes, escola, almoço, brincar, dormir, com o céu de manhã, de tarde e de noite), `D.festa(nome)`, `D.bandeira('BR')` (proporções oficiais e 27 estrelas), `D.simbolo(tema)` (coroa, caravela, engenho, cafezal, fábrica, urna, Constituição, corrente quebrada), `D.caravela()`.
+- **Cabeçalhos de módulo** do 6º–9º: cenas de época (Egito, Grécia, Roma, Idade Média, navegações, Brasil colônia, Independência, República, século XX) **sem rostos de pessoas reais**: use objetos, arquitetura e paisagem.
+
+### 13.3 Cuidados próprios de História
+**Respeito acima de tudo.** Povos indígenas, africanos e afro-brasileiros com dignidade, como protagonistas da própria história, nunca como enfeite ou caricatura (nada de "cocar genérico", nada de pessoa escravizada como figura de piada). Escravidão e violência aparecem por **símbolos** (corrente quebrada, documento, mapa), nunca por cena de sofrimento. Nada de retrato inventado de personagem histórico real. Roupas e objetos de cada época pesquisados (não misture séculos).
+
+### 13.4 Prompts de imagem (em inglês, para o gerador de imagens)
+Comece cada um com o **bloco de estilo-mestre** de `IDENTIDADE-VISUAL.md` (seção 6) e anexe a prancha aprovada.
+- **Hero da disciplina:** `Tuca the mascot wearing an explorer hat and holding a magnifying glass, walking on a winding timeline path with milestones: an hourglass, an old scroll, a caravel ship, an old steam train, a modern smartphone; two diverse Brazilian kids following. Wide format, plain light background, no text.`
+- **Amostras para a prancha:**
+1. `the same Brazilian family member shown in four life stages: baby, child, adult, elderly, consistent face and colors`
+2. `pairs of old vs new objects: rotary phone and smartphone, oil lamp and light bulb, horse cart and car`
+3. `a 15th-century caravel ship with compass and astrolabe, friendly and accurate`
+4. `a symbolic illustration of freedom: a broken chain turning into flying birds, hopeful, no people suffering`
+
+Cada imagem aprovada é redesenhada em SVG limpo (veja `IDENTIDADE-VISUAL.md`, seção 6), entra em `assets/ilustracoes/his/` e é ligada à mesma função `D.*` de hoje, sem mudar os parâmetros. Depois, rode `DISC=his ANO=n node testes/jogador.mjs` e mostre os prints do celular ao Matheus.
