@@ -278,4 +278,8 @@ window.TRILHA_CONTEUDO.push(api => {
   /* M9 · CFP1 B21 p.92–94. */
   const bl1p=ortografia('bl1p', 'BL, CL, FL, GL e PL', 9, [["blu-sa","bl",["b","br"]],["cli-pe","cl",["c","cr"]],["flor","fl",["f","fr"]],["glo-bo","gl",["g","gr"]],["plan-ta","pl",["p","pr"]]], "Em BLUSA, B e L ficam juntos na mesma sílaba.");
 
+
+  /* M9 · CFP1 B21 p.94–96. */
+  const br1p=ortografia('br1p', 'BR, CR, DR, FR, GR, PR e TR', 9, [["bró-co-lis","br",["b","bl"]],["cra-vo","cr",["c","cl"]],["dra-gão","dr",["d","dl"]],["fru-ta","fr",["f","fl"]],["gri-lo","gr",["g","gl"]],["pra-to","pr",["p","pl"]],["trem","tr",["t","tl"]]], "Em PRATO, P e R ficam juntos na mesma sílaba.");
+
 });
