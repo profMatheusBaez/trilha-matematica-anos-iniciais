@@ -51,4 +51,16 @@ window.TRILHA_CONTEUDO.push(api => {
   }
 
   // UNIDADES: inseridas na ordem exata da seção 3 do plano.
+
+  /* M1 · CFP1 B1 p.4–5: letras iniciais, maiúsculas e minúsculas. */
+  const alf1p = unidade('alf1p','Alfabeto','EF01LP04, EF01LP07, EF01LP11',1,[
+    passo('BOLA começa com B. B e b são a mesma letra.',D.fig('bola')+D.letras('BOLA',0)),
+    passo('A letra pode ser maiúscula ou minúscula.',D.leitura('B b · D d · P p'))
+  ],l=>{
+    const w=pick(BANCO.filter(w=>['bola','dado','pato','gato','mala','sapo','lata','foca'].includes(w.nome))), c=w.nome[0];
+    if(l===4) return questao('Qual nome começa com a letra destacada?',{pic:D.letras(c.toUpperCase(),0),opts:figuras(w.nome,n=>n[0]!==c),ans:w.nome,cls:'cenas',ok:w.nome.toUpperCase(),dica:`${w.nome.toUpperCase()} começa com ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
+    const p=l===2?'Qual é a maiúscula da letra destacada?':'Qual é a primeira letra do nome do desenho?';
+    return questao(p,{pic:l===2?D.leitura(c):D.fig(w.nome)+(l===1?D.letras(w.nome,0):''),opts:txt3(c.toUpperCase(),['B','D','P','G','M','S','L','F']),ans:c.toUpperCase(),cls:'txt',ok:`${c.toUpperCase()} e ${c}: a mesma letra.`,dica:`${w.nome.toUpperCase()} começa com ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
+  });
+
 });
