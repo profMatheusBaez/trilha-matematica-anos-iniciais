@@ -78,6 +78,10 @@ window.TRILHA_CONTEUDO.push(api => {
       ['sx5p','Sons do X','EF05LP01','A letra X pode representar diferentes sons.',[
         ['XÍCARA','Em XÍCARA, X tem som de?','CH',['Z','S']],['EXAME','Em EXAME, X tem som de?','Z',['CH','S']],['TÁXI','Em TÁXI, X tem som de?','KS',['CH','Z']],['MÁXIMO','Em MÁXIMO, X tem som de?','S',['Z','KS']]]]
     ]],
+    ['Flexão do substantivo',[
+      ['gen5p','Gênero e epiceno','EF05LP01','Substantivos epicenos têm um gênero gramatical e indicam o sexo com macho ou fêmea.',[
+        ['A COBRA MACHO','COBRA é classificada como?','epiceno',['comum de dois','sobrecomum']],['A ONÇA FÊMEA','ONÇA é classificada como?','epiceno',['comum de dois','sobrecomum']],['O ESTUDANTE','ESTUDANTE pode ter artigo O ou A. É?','comum de dois',['epiceno','sobrecomum']],['A CRIANÇA','CRIANÇA tem um gênero gramatical. É?','sobrecomum',['epiceno','comum de dois']]]],
+    ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
 });
