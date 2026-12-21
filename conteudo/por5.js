@@ -61,6 +61,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['Pontuação e sentido',[
       ['pon5p','Pontuação e tipos de frase','EF05LP04','A pontuação mostra a intenção da frase.',[
         ['QUE DIA É HOJE?','A frase faz uma pergunta. Qual sinal a encerra?','?',['!','.']],['QUE ALEGRIA!','A frase expressa emoção. Qual sinal a encerra?','!',['?','.']],['A AULA COMEÇOU.','A frase informa algo. Qual sinal a encerra?','.', ['?','!']],['CUIDADO!','A frase é uma advertência. Qual sinal a encerra?','!',['.','?']]]],
+      ['sin5p','Sinônimo e antônimo','EF35LP12','Sinônimo tem sentido próximo; antônimo tem sentido oposto.',[
+        ['FELIZ','Qual é sinônimo de FELIZ?','CONTENTE',['TRISTE','ZANGADO']],['ALTO','Qual é antônimo de ALTO?','BAIXO',['ELEVADO','GRANDE']],['RÁPIDO','Qual é sinônimo de RÁPIDO?','VELOZ',['LENTO','PARADO']],['CLARO','Qual é antônimo de CLARO?','ESCURO',['LUMINOSO','BRILHANTE']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
