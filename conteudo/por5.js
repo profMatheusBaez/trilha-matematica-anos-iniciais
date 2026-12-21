@@ -81,6 +81,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['Flexão do substantivo',[
       ['gen5p','Gênero e epiceno','EF05LP01','Substantivos epicenos têm um gênero gramatical e indicam o sexo com macho ou fêmea.',[
         ['A COBRA MACHO','COBRA é classificada como?','epiceno',['comum de dois','sobrecomum']],['A ONÇA FÊMEA','ONÇA é classificada como?','epiceno',['comum de dois','sobrecomum']],['O ESTUDANTE','ESTUDANTE pode ter artigo O ou A. É?','comum de dois',['epiceno','sobrecomum']],['A CRIANÇA','CRIANÇA tem um gênero gramatical. É?','sobrecomum',['epiceno','comum de dois']]]],
+      ['num5p','Plural de substantivos','EF05LP01','No plural, substantivos simples e compostos variam conforme sua formação.',[
+        ['CIDADÃO','Qual é o plural de CIDADÃO?','CIDADÃOS',['CIDADÃES','CIDADÕES']],['PAPEL','Qual é o plural de PAPEL?','PAPÉIS',['PAPELS','PAPELES']],['BEIJA-FLOR','Qual é o plural de BEIJA-FLOR?','BEIJA-FLORES',['BEIJAS-FLOR','BEIJAS-FLORES']],['GUARDA-CHUVA','Qual é o plural de GUARDA-CHUVA?','GUARDA-CHUVAS',['GUARDAS-CHUVA','GUARDAS-CHUVAS']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
