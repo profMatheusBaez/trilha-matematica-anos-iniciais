@@ -55,4 +55,11 @@ window.TRILHA_CONTEUDO.push(api => {
     return Q(l===1?'A primeira letra do desenho é vogal ou consoante?':l===2?`A letra ${c} é vogal ou consoante?`:`${n.toUpperCase()} começa com vogal ou consoante?`,{pic:l===2?LE(c):PIC(n),opts:shuffle(['vogal','consoante']).map(x=>O(x,x.toUpperCase())),ans,cls:'txt',ok:`${c} é ${ans}.`,dica:'As vogais são A, E, I, O, U.',ajuda:'A · E · I · O · U'});
   });
   const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const oab2p=U2('oab2p','Ordem alfabética','EF02LP06',1,[S('No alfabeto, A vem antes de B.',D.palavra(['A','B','C'])),S('Para ordenar palavras, compare a primeira letra.',LE('BOLA · CASA · DADO'))],l=>{
+    const i=pick(Array.from({length:22},(_,j)=>j+1)), c=ABC[i], ant=ABC[i-1], dep=ABC[i+1];
+    if(l===4){const ans=`${ant} · ${c} · ${dep}`;return Q('Qual lista está em ordem alfabética?',{opts:opts(ans,[`${c} · ${ant} · ${dep}`,`${dep} · ${c} · ${ant}`]),ans,cls:'txt',ok:ans,dica:'Siga a ordem das letras do alfabeto.',ajuda:D.palavra([ant,c,dep])});}
+    const ans=l===1?dep:l===2?ant:ant;
+    return Q(l===1?`Qual letra vem depois de ${c}?`:l===2?`Qual letra vem antes de ${c}?`:`Entre ${ant} e ${dep}, qual vem primeiro?`,{pic:D.palavra([ant,c,dep],-1,l===1?2:l===2?0:-1),opts:opts(ans,[c,dep,ABC[i+2]]),ans,cls:'txt',ok:`${ant} · ${c} · ${dep}`,dica:'Leia as letras da esquerda para a direita.',ajuda:D.palavra([ant,c,dep])});
+  });
+  const NOMES=['Bia','Léo','Ana','Davi','Lia','Caio','Nina','Théo','Rafa','Malu'];
 });
