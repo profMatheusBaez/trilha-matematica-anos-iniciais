@@ -130,4 +130,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['tampa','am',['an','ã'],'A ___ FECHOU O POTE.'],['lâmpada','âm',['ân','ã'],'A ___ ACENDEU.'],
     ['empada','em',['en','e'],'A ___ É QUENTE.'],['carimbo','im',['in','i'],'O ___ MARCOU O PAPEL.'],
     ['bombom','om',['on','o'],'O ___ É DOCE.']],'EF02LP05');
+  const til2p=ort('til2p','O til',5,[
+    ['pão','ão',['ao','am'],'O ___ ASSOU.'],['maçã','ã',['a','an'],'A ___ CAIU.'],
+    ['mãe','ãe',['ae','ai'],'A ___ CHEGOU.'],['leões','ões',['oes','ãos'],'OS ___ RUGIRAM.'],
+    ['aviões','ões',['oes','ãos'],'OS ___ VOARAM.']],'EF02LP05');
 });
