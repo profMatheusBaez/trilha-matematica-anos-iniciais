@@ -45,6 +45,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['SA-Í-DA','Em SAÍDA, A e Í formam?','hiato',['ditongo','tritongo']],['LU-A','Em LUA, U e A formam?','hiato',['ditongo','tritongo']],['U-RU-GUAI','Em URUGUAI, UAI forma?','tritongo',['hiato','ditongo']],['PA-RA-GUAI','Em PARAGUAI, UAI forma?','tritongo',['hiato','ditongo']]]],
       ['dig5p','Dígrafo e encontro consonantal','EF05LP01','No dígrafo, duas letras representam um som.',[
         ['CHAVE','CH de CHAVE é?','dígrafo',['encontro consonantal','hiato']],['PRATO','PR de PRATO é?','encontro consonantal',['dígrafo','ditongo']],['NINHO','NH de NINHO é?','dígrafo',['encontro consonantal','ditongo']],['FLOR','FL de FLOR é?','encontro consonantal',['dígrafo','hiato']]]],
+      ['gue5p','GA, GUE, GUI, QUE, QUI','EF05LP01','Leia e escolha a escrita correta.',[
+        ['GUERRA','Complete: ___RRA.','GUE',['GE','QUE']],['GUIA','Complete: ___A.','GUI',['GI','QUI']],['QUEIJO','Complete: ___IJO.','QUE',['GE','GUE']],['QUILO','Complete: ___LO.','QUI',['GI','GUI']]]]
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
