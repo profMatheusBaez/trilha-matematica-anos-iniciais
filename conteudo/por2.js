@@ -218,4 +218,8 @@ window.TRILHA_CONTEUDO.push(api => {
     const [base,ans,e1,e2]=pick(SINONIMOS);return Q(l===4?`Bia está ${base.toUpperCase()}. Qual palavra pode entrar no lugar de ${base.toUpperCase()}?`:`Qual palavra tem sentido parecido com ${base.toUpperCase()}?`,{pic:l===1?LE(`${base} · ${ans}`):LE(base),opts:opts(ans,[e1,e2]),ans,cls:'txt',ok:`${base.toUpperCase()} e ${ans.toUpperCase()}.`,dica:'Procure uma palavra de sentido parecido.',ajuda:LE(ans)});
   });
   const ANTONIMOS=[['feliz','triste','alegre','contente'],['claro','escuro','brilhante','iluminado'],['grande','pequeno','enorme','gigante'],['quente','frio','morno','aquecido']];
+  const ant2p=U2('ant2p','Antônimos','EF02LP10',9,[S('QUENTE e FRIO têm sentidos contrários.',LE('quente · frio')),S('Palavras de sentido contrário são antônimos.',LE('grande · pequeno'))],l=>{
+    const [base,ans,e1,e2]=pick(ANTONIMOS);return Q(l===4?`O contrário de ${base.toUpperCase()} é ___.`:`Qual palavra tem sentido contrário a ${base.toUpperCase()}?`,{pic:l===1?LE(`${base} · ${ans}`):LE(base),opts:opts(ans,[e1,e2]),ans,cls:'txt',ok:`${base.toUpperCase()} × ${ans.toUpperCase()}.`,dica:'Procure uma palavra de sentido contrário.',ajuda:LE(ans)});
+  });
+  const ACOES=[['pular','pulou','pula','pulará'],['cantar','cantou','canta','cantará'],['brincar','brincou','brinca','brincará']];
 });
