@@ -83,8 +83,12 @@ window.TRILHA_CONTEUDO.push(api => {
   });
   const TROCAS=[['mala','bola','MA','BO'],['pato','gato','PA','GA'],['casa','mesa','CA','ME'],['foca','vaca','FO','VA']];
   const tro2p=U2('tro2p','Trocar uma sílaba','EF02LP02',2,[S('Trocando PA por GA, PATO vira GATO.',PIC('pato')+PIC('gato')+D.palavra(['PA','GA'])),S('Uma parte diferente forma outra palavra.',LE('PA-TO → GA-TO'))],l=>{
-    const [a,b,sa,sb]=pick(TROCAS),p=l===4?`Troque ${sa} por ${sb} em ${a.toUpperCase()}. Qual palavra se forma?`:`Qual desenho mostra ${b.toUpperCase()}, depois da troca?`;
-    return Q(p,{pic:l<=2?PIC(a)+D.palavra([sa,sb]):LE(`${a} → ?`),opts:figs(b,[a,...FIGS.filter(x=>x!==a&&x!==b)]),ans:b,cls:'cenas',ok:`${a.toUpperCase()} → ${b.toUpperCase()}`,dica:`A primeira sílaba agora é ${sb}.`,ajuda:LE(b)});
+    if(l>=3){
+      const [a,b,sa,sb,err]=l===3?['janela','canela','JA','CA',['janela','cabela']]:['elefante','elegante','FAN','GAN',['elefante','elefente']];
+      return Q(`Troque ${sa} por ${sb} em ${a.toUpperCase()}. Qual palavra se forma?`,{pic:LE(a),opts:opts(b,err),ans:b,cls:'txt',ok:`${a.toUpperCase()} → ${b.toUpperCase()}`,dica:`Mude só ${sa} para ${sb}.`,ajuda:LE(b)});
+    }
+    const [a,b,sa,sb]=pick(TROCAS);
+    return Q(`Troque ${sa} por ${sb} em ${a.toUpperCase()}. Qual palavra se forma?`,{pic:l===1?PIC(a)+D.palavra([sa,sb]):LE(a),opts:l===1?figs(b,[a,...FIGS.filter(x=>x!==a&&x!==b)]):opts(b,[a,'pato','casa']),ans:b,cls:l===1?'cenas':'txt',ok:`${a.toUpperCase()} → ${b.toUpperCase()}`,dica:`A primeira sílaba agora é ${sb}.`,ajuda:LE(b)});
   });
   MOD(2,'Módulo 2 · Sílabas',[sil2p,qnt2p,des2p,tro2p],'por');
 
@@ -199,12 +203,14 @@ window.TRILHA_CONTEUDO.push(api => {
   const PLURAIS=[['gato','gatos'],['pato','patos'],['bola','bolas'],['flor','flores'],['pão','pães'],['leão','leões']];
   const num2p=U2('num2p','Singular e plural','EF02LP11',8,[S('Uma bola; duas bolas.',PIC('bola')+LE('bola · bolas')),S('O plural indica mais de um.',LE('uma flor · duas flores'))],l=>{
     const [sing,pl]=pick(PLURAIS),ans=l%2?pl:sing,er=l%2?[sing,sing+'es',sing+'s']:[pl,pl+'s',sing+'s'];
-    return Q(l===4?`Complete: ${l%2?'DUAS':'UMA'} ___.`:`Qual forma indica ${l%2?'mais de um':'um só'}?`,{pic:l===1?PIC(sing):LE(`${sing} · ${pl}`),opts:opts(ans,er),ans,cls:'txt',ok:`${sing.toUpperCase()} → ${pl.toUpperCase()}`,dica:`Um: ${sing}. Mais de um: ${pl}.`,ajuda:LE(`${sing} · ${pl}`)});
+    const artigo=['bola','flor'].includes(sing)?'UMA':'UM';
+    return Q(l===4?`Complete: ${artigo} ___.`:`Qual forma indica ${l%2?'mais de um':'um só'}?`,{pic:l===1?PIC(sing):LE(`${sing} · ${pl}`),opts:opts(ans,er),ans,cls:'txt',ok:`${sing.toUpperCase()} → ${pl.toUpperCase()}`,dica:`Um: ${sing}. Mais de um: ${pl}.`,ajuda:LE(`${sing} · ${pl}`)});
   });
   const GRAUS=[['gato','gatinho','gatão'],['bola','bolinha','bolona'],['casa','casinha','casarão'],['pato','patinho','patão']];
   const gra2p=U2('gra2p','Aumentativo e diminutivo','EF02LP11',8,[S('BOLINHA é uma bola pequena.',PIC('bola')+LE('bola · bolinha')),S('BOLONA é uma bola grande.',LE('bola · bolona'))],l=>{
     const [n,dim,aum]=pick(GRAUS),ans=l%2?dim:aum;
-    return Q(l===4?`Complete: A ${n.toUpperCase()} ficou ${l%2?'pequenina':'enorme'}.`:`Qual palavra sugere ${l%2?'tamanho pequeno':'tamanho grande'}?`,{pic:l===1?PIC(n):LE(n),opts:opts(ans,[n,dim,aum]),ans,cls:'txt',ok:ans.toUpperCase(),dica:`Compare ${dim.toUpperCase()} e ${aum.toUpperCase()}.`,ajuda:LE(`${dim} · ${aum}`)});
+    const artigo=['gato','pato'].includes(n)?'O':'A';
+    return Q(l===4?`Qual aumentativo combina com ${artigo} ${n.toUpperCase()} enorme?`:`Qual palavra sugere ${l%2?'tamanho pequeno':'tamanho grande'}?`,{pic:l===1?PIC(n):LE(n),opts:opts(ans,[n,dim,aum]),ans,cls:'txt',ok:ans.toUpperCase(),dica:`Compare ${dim.toUpperCase()} e ${aum.toUpperCase()}.`,ajuda:LE(`${dim} · ${aum}`)});
   });
   MOD(2,'Módulo 8 · Substantivo',[pc2p,gen2p,num2p,gra2p],'por');
 
