@@ -116,5 +116,87 @@ window.TRILHA_CONTEUDO.push(api => {
   ]);
   MOD(3,'Módulo 3 · Frases e pontuação',[pon3p,vir3p,afn3p,exi3p],'por');
 
+
+  /* Módulo 4 · CFP3 B3–B4 p.43–45,75–80 */
+  const lu3p=grafia('lu3p','L ou U no fim',4,'EF03LP01','No fim da sílaba, L e U podem soar parecidos; observe a escrita.',[
+    ['anel','aneu','anelu','O ___ BRILHOU.'],
+    ['funil','funiu','funio','O ___ AJUDOU.'],
+    ['degrau','degral','degrao','O ___ É ALTO.'],
+    ['chapéu','chapél','chapeu','O ___ CAIU.']
+  ]);
+  const gue3p=grafia('gue3p','GA, GO, GU, GUE, GUI',4,'EF03LP01','O U de GUE e GUI ajuda a conservar o som de G.',[
+    ['gato','guato','jato','O ___ MIOU.'],
+    ['gelo','guelo','jelo','O ___ DERRETEU.'],
+    ['foguete','fogete','fogueti','O ___ SUBIU.'],
+    ['guitarra','gitarra','güitarra','A ___ TEM CORDAS.']
+  ]);
+  const h3p=grafia('h3p','H inicial e LH',4,'EF03LP01','No começo, o H não tem som. Em LH, as duas letras formam um som.',[
+    ['helicóptero','elicóptero','helicoptero','O ___ POUSOU.'],
+    ['hipopótamo','ipopótamo','hipopotamo','O ___ NADOU.'],
+    ['folha','foia','folia','A ___ CAIU.'],
+    ['coelho','coelo','coelio','O ___ PULOU.']
+  ]);
+  const xch3p=grafia('xch3p','X ou CH',4,'EF03LP01','Algumas palavras usam X; outras, CH.',[
+    ['xícara','chícara','xicara','A ___ TEM LEITE.'],
+    ['xadrez','chadrez','xadrezs','O ___ TEM PEÇAS.'],
+    ['chave','xave','chavi','A ___ ABRIU A PORTA.'],
+    ['chinelo','xinelo','chinellu','O ___ É AZUL.']
+  ]);
+  MOD(3,'Módulo 4 · Ortografia I',[lu3p,gue3p,h3p,xch3p],'por');
+
+  /* Módulo 5 · CFP3 B4 p.49–59,81–84 */
+  const ace3p=grafia('ace3p','Acento agudo e circunflexo',5,'EF03LP04','Compare Á com Â e observe o acento da palavra.',[
+    ['pássaro','passaro','pâssaro','O ___ CANTOU.'],
+    ['lâmpada','lampada','lámpada','A ___ ACENDEU.'],
+    ['xícara','xicara','xîcara','A ___ CAIU.'],
+    ['árvore','arvore','ârvore','A ___ CRESCEU.']
+  ]);
+  const til3p=escolha('til3p','Til e plural de -ão',5,'EF03LP04','O til marca som nasal. O plural de -ão pode terminar de formas diferentes.',[
+    ['UM PÃO → DOIS ?','Qual é o plural de PÃO?','pães',['pãos','pões']],
+    ['UM LEÃO → DOIS ?','Qual é o plural de LEÃO?','leões',['leãos','leães']],
+    ['UM IRMÃO → DOIS ?','Qual é o plural de IRMÃO?','irmãos',['irmães','irmões']],
+    ['UM AVIÃO → DOIS ?','Qual é o plural de AVIÃO?','aviões',['aviães','aviãos']]
+  ]);
+  const art3p=escolha('art3p','Artigos',5,'EF03LP08','O, A, UM e UMA acompanham substantivos.',[
+    ['__ GATO DORMIU','Qual artigo definido completa a frase?','O',['UM','A']],
+    ['__ BOLA ROLOU','Qual artigo definido completa a frase?','A',['UMA','O']],
+    ['__ PATO APARECEU','Qual artigo indefinido completa a frase?','UM',['O','UMA']],
+    ['__ PIPA VOOU','Qual artigo indefinido completa a frase?','UMA',['A','UM']]
+  ]);
+  const sz3p=grafia('sz3p','AS/ES e AZ/EZ',5,'EF03LP01','No fim de palavras, S e Z têm grafias diferentes.',[
+    ['paz','pas','pass','A ___ É IMPORTANTE.'],
+    ['feliz','felis','feliss','BIA ESTÁ ___.'],
+    ['capaz','capas','capass','LÉO É ___.'],
+    ['atrás','atraz','atrass','O GATO FICOU ___.']
+  ]);
+  MOD(3,'Módulo 5 · Acento e artigo',[ace3p,til3p,art3p,sz3p],'por');
+
+  /* Módulo 6 · CFP3 B5 p.62–74 */
+  const pc3p=escolha('pc3p','Próprio e comum',6,'EF03LP08','Nome próprio identifica alguém; nome comum dá nome a uma classe.',[
+    ['BIA VIU UMA BOLA','BIA é nome próprio ou comum?','próprio',['comum','coletivo']],
+    ['LÉO VIU UM GATO','GATO é nome próprio ou comum?','comum',['próprio','coletivo']],
+    ['ANA PEGOU UMA PIPA','ANA é nome próprio ou comum?','próprio',['comum','coletivo']],
+    ['NINA ABRIU A PORTA','PORTA é nome próprio ou comum?','comum',['próprio','coletivo']]
+  ]);
+  const col3p=escolha('col3p','Coletivos',6,'EF03LP08','Um coletivo nomeia um grupo.',[
+    ['MUITOS PEIXES','Qual coletivo nomeia um grupo de peixes?','cardume',['alcateia','enxame']],
+    ['MUITAS ABELHAS','Qual coletivo nomeia um grupo de abelhas?','enxame',['cardume','rebanho']],
+    ['MUITOS LOBOS','Qual coletivo nomeia um grupo de lobos?','alcateia',['cardume','enxame']],
+    ['MUITOS PÁSSAROS','Qual coletivo pode nomear um grupo de pássaros?','bando',['cardume','alcateia']]
+  ]);
+  const gen3p=escolha('gen3p','Gênero',6,'EF03LP08','O gênero de alguns substantivos muda com a palavra.',[
+    ['O GATO → A ?','Qual é a forma feminina de GATO?','gata',['gato','gatos']],
+    ['O PATO → A ?','Qual é a forma feminina de PATO?','pata',['pato','patos']],
+    ['O CAVALO → A ?','Qual é a forma feminina de CAVALO?','égua',['cavala','cavalo']],
+    ['O LEÃO → A ?','Qual é a forma feminina de LEÃO?','leoa',['leão','leões']]
+  ]);
+  const grn3p=escolha('grn3p','Número e grau',6,'EF03LP08','Plural indica vários; diminutivo e aumentativo indicam tamanho.',[
+    ['UMA BOLA → DUAS ?','Qual é o plural de BOLA?','bolas',['bola','bolinhas']],
+    ['UM GATO → DOIS ?','Qual é o plural de GATO?','gatos',['gato','gatão']],
+    ['BOLA PEQUENA','Qual é o diminutivo de BOLA?','bolinha',['bolona','bolas']],
+    ['GATO GRANDE','Qual é o aumentativo de GATO?','gatão',['gatinho','gatos']]
+  ]);
+  MOD(3,'Módulo 6 · Substantivo',[pc3p,col3p,gen3p,grn3p],'por');
+
   /* As unidades serão registradas abaixo, na ordem exata do plano. */
 });
