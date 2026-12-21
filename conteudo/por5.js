@@ -55,6 +55,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['LÁPIS','Qual grafia é correta?','LÁPIS',['LAPIS','LAPÍS']],['MÚSICA','Qual grafia é correta?','MÚSICA',['MUSICA','MUSÍCA']],['CAFÉ','Qual grafia é correta?','CAFÉ',['CAFE','CÁFE']],['ÁRVORE','Qual grafia é correta?','ÁRVORE',['ARVORE','ARVÓRE']]]],
       ['art5p','Artigos','EF05LP06','Artigos acompanham substantivos; definidos: o, a; indefinidos: um, uma.',[
         ['A MENINA','Em A MENINA, A é artigo?','definido',['indefinido','pronome']],['UM LIVRO','Em UM LIVRO, UM é artigo?','indefinido',['definido','verbo']],['O CÃO','Em O CÃO, O é artigo?','definido',['indefinido','numeral']],['UMA CASA','Em UMA CASA, UMA é artigo?','indefinido',['definido','pronome']]]],
+      ['ha5p','Há/a, traz/atrás','EF05LP01','Há indica tempo passado; a pode indicar tempo futuro. Traz é do verbo trazer.',[
+        ['ELE CHEGOU HÁ DOIS DIAS.','Qual palavra indica tempo passado?','HÁ',['A','ATRÁS']],['VIAJAREMOS DAQUI A UM DIA.','Qual palavra indica tempo futuro?','A',['HÁ','TRAZ']],['ELA TRAZ O LIVRO.','Qual palavra vem de trazer?','TRAZ',['ATRÁS','HÁ']],['O GATO FICOU ATRÁS DA PORTA.','Qual palavra indica posição?','ATRÁS',['TRAZ','A']]]]
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
