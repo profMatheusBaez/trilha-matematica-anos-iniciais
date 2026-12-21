@@ -98,4 +98,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['casa','ca',['qua','ka'],'A ___ TEM PORTA.'],['copo','co',['quo','ko'],'O ___ TEM ÁGUA.'],
     ['queijo','que',['ce','qe'],'O ___ É AMARELO.'],['quiabo','qui',['ci','qi'],'O ___ É VERDE.'],
     ['quadro','qua',['ca','cua'],'O ___ FICA NA PAREDE.']]);
+  const ggu2p=ort('ggu2p','G e GU',3,[
+    ['gato','ga',['gua','ja'],'O ___ MIOU.'],['gelo','ge',['gue','je'],'O ___ É FRIO.'],
+    ['foguete','gue',['ge','güe'],'O ___ SUBIU.'],['guitarra','gui',['gi','güi'],'A ___ TEM CORDAS.'],
+    ['girafa','gi',['ji','gui'],'A ___ É ALTA.']]);
 });
