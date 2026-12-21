@@ -75,18 +75,35 @@ window.TRILHA_CONTEUDO.push(api => {
       return {t:'opc',p,s:p,opts:opts.map(v=>O(v,v==='V'?'Verdadeiro':v==='F'?'Falso':v)),ans,cls:'txt',ok:`${x.k}: ${x.d}.`,dica:`${x.e} ${x.k}: ${x.d}.`,ajuda:l===1?x.e:''};
     }});
   }
-  function classifica(ano,m,id,title,bncc,groups,bank){
+  function classifica(ano,m,id,title,bncc,groups,bank,extra=''){
     const gs=Object.keys(groups),B=bank.map(([item,g,ex])=>({item,g,ex}));
+    const exemplos=gs.slice(0,extra?3:4).map(g=>B.find(x=>x.g===g)).filter(Boolean);
     return U({ano,id,title,bncc,color:cores[m-1],intro:[
-      txt(`${B[0].item}: ${B[0].g} (${groups[B[0].g]}).`,card(B[0].item)),
-      txt(`${B[1].item}: ${B[1].g} (${groups[B[1].g]}).`,card(B[1].item))
+      ...exemplos.map(x=>txt(`${x.item}: ${x.g} (${groups[x.g]}).`,card(x.item))),
+      ...(extra?[txt(`Observe: ${title.toLowerCase()}.`,extra)]:[])
     ],gen(l){
       const x=pick(B);let p,ans,opts;
       if(l<=2){p=`${x.item}: em que grupo fica?`;ans=x.g;opts=sortear(ans,gs,l===1?2:3);}
-      else if(l===3){p=`Qual exemplo é ${x.g}?`;ans=x.item;opts=sortear(ans,B.filter(y=>y.g!==x.g).map(y=>y.item),3);}
-      else {const ver=rnd(0,1)===1,g=ver?x.g:pick(gs.filter(y=>y!==x.g));p=`Verdadeiro ou falso? ${x.item} é ${g}.`;ans=ver?'V':'F';opts=['V','F'];}
+      else if(l===3){p=`Qual exemplo pertence ao grupo ${x.g}?`;ans=x.item;opts=sortear(ans,B.filter(y=>y.g!==x.g).map(y=>y.item),3);}
+      else {const ver=rnd(0,1)===1,g=ver?x.g:pick(gs.filter(y=>y!==x.g));p=`Verdadeiro ou falso? ${x.item} pertence ao grupo ${g}.`;ans=ver?'V':'F';opts=['V','F'];}
       return {t:'opc',p,s:p,opts:opts.map(v=>O(v,v==='V'?'Verdadeiro':v==='F'?'Falso':v)),ans,cls:'txt',ok:`${x.item}: ${x.g}. ${groups[x.g]}.`,dica:`${groups[x.g]}.`,ajuda:l===1?groups[x.g]:''};
     }});
   }
-  api.CIE={visual,visualDuplo,sequencia,classificaVisual,toque,conceitos,classifica,cores};
+  function ordem(ano,m,id,title,bncc,steps,why,pic=''){
+    return U({ano,id,title,bncc,color:cores[m-1],intro:[
+      txt(steps.slice(0,2).join(' → '),pic||card(steps.slice(0,2).join(' → '))),
+      txt(`${steps.join(' → ')}. ${why}`,card(steps.join(' → ')))
+    ],gen(l){
+      const antes=l===2||(l===4&&rnd(0,1)===1),i=rnd(antes?1:0,antes?steps.length-1:steps.length-2);
+      const ans=steps[i+(antes?-1:1)],p=`Na sequência ${title.toLowerCase()}, o que vem ${antes?'antes':'depois'} de ${steps[i]}?`;
+      return {t:'opc',p,s:p,pic:l===1?pic:'',opts:sortear(ans,steps,l<=2?2:3).map(v=>O(v,v)),ans,cls:'txt',ok:`${steps[i]} → ${ans}.`,dica:why,ajuda:l===1?steps.join(' → '):''};
+    }});
+  }
+  function preve(ano,m,id,title,bncc,cases){
+    return U({ano,id,title,bncc,color:cores[m-1],intro:cases.slice(0,2).map(([sit,resultado,,por])=>txt(`${sit} ${resultado}. ${por}`,card(resultado))),gen(l){
+      const [sit,resultado,erros,por]=pick(cases),p=`${sit} O que acontece?`;
+      return {t:'opc',p,s:p,opts:shuffle([resultado,...shuffle(erros).slice(0,l<=2?1:2)]).map(v=>O(v,v)),ans:resultado,cls:'txt',ok:`${resultado}. ${por}`,dica:por,ajuda:l===1?por:''};
+    }});
+  }
+  api.CIE={visual,visualDuplo,sequencia,classificaVisual,toque,conceitos,classifica,ordem,preve,cores};
 });
