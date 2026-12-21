@@ -178,4 +178,13 @@ window.TRILHA_CONTEUDO.push(api => {
     const texto=l===1?D.balao('— '+fala,quem):LE(FALANTES.map(x=>`${x[0]}: — ${x[1]}`).join('  ·  '));
     return Q(l===1?'Quem fala no balão?':`Quem disse: “${fala}”?`,{pic:texto,opts:shuffle(FALANTES.map(x=>x[0])).map(x=>O(x,x)),ans,cls:'txt',ok:`${quem}: — ${fala}`,dica:'Procure a fala ao lado do nome.',ajuda:l===1?LE(quem):''});
   });
+  const tip2p=U2('tip2p','Tipos de frase','EF02LP09',7,[S('Perguntar, contar e exclamar são três usos da frase.',D.balao('ONDE ESTÁ A BOLA?')),S('Os sinais ajudam a entender a intenção.',LE('. conta · ? pergunta · ! exclama'))],l=>{
+    const [f,sinal,tipo]=pick(PONTOS),ans=sinal==='?'?'pergunta':sinal==='.'?'conta':'exclama';
+    if(l===4){const candidatos=PONTOS.filter(x=>x[1]===sinal),escolha=pick(candidatos);return Q(`Qual frase ${ans==='exclama'?'mostra emoção':ans==='pergunta'?'faz uma pergunta':'conta algo'}?`,{opts:shuffle([escolha,...PONTOS.filter(x=>x[1]!==sinal).slice(0,2)]).map(x=>O(x[0]+x[1],x[0]+x[1])),ans:escolha[0]+escolha[1],cls:'txt',ok:escolha[0]+escolha[1],dica:'Observe o sinal no fim da frase.',ajuda:LE('. conta · ? pergunta · ! exclama')});}
+    return Q('Esta frase pergunta, conta ou exclama?',{pic:D.balao(f+sinal),opts:shuffle(['pergunta','conta','exclama']).map(x=>O(x,x.toUpperCase())),ans,cls:'txt',ok:`${f+sinal} — ${ans}.`,dica:'Observe o sinal e a intenção da frase.',ajuda:LE('. conta · ? pergunta · ! exclama')});
+  });
+  MOD(2,'Módulo 7 · Acento e pontuação',[ace2p,pto2p,fal2p,tip2p],'por');
+
+  // M8 · Substantivo (CFP2 B13 p.108–118)
+  const PROPRIOS=[['Bia','bola'],['Léo','pato'],['Ana','casa'],['Davi','gato'],['Nina','pipa']];
 });
