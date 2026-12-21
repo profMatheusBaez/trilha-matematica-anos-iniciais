@@ -58,6 +58,10 @@ window.TRILHA_CONTEUDO.push(api => {
       ['ha5p','Há/a, traz/atrás','EF05LP01','Há indica tempo passado; a pode indicar tempo futuro. Traz é do verbo trazer.',[
         ['ELE CHEGOU HÁ DOIS DIAS.','Qual palavra indica tempo passado?','HÁ',['A','ATRÁS']],['VIAJAREMOS DAQUI A UM DIA.','Qual palavra indica tempo futuro?','A',['HÁ','TRAZ']],['ELA TRAZ O LIVRO.','Qual palavra vem de trazer?','TRAZ',['ATRÁS','HÁ']],['O GATO FICOU ATRÁS DA PORTA.','Qual palavra indica posição?','ATRÁS',['TRAZ','A']]]]
     ]],
+    ['Pontuação e sentido',[
+      ['pon5p','Pontuação e tipos de frase','EF05LP04','A pontuação mostra a intenção da frase.',[
+        ['QUE DIA É HOJE?','A frase faz uma pergunta. Qual sinal a encerra?','?',['!','.']],['QUE ALEGRIA!','A frase expressa emoção. Qual sinal a encerra?','!',['?','.']],['A AULA COMEÇOU.','A frase informa algo. Qual sinal a encerra?','.', ['?','!']],['CUIDADO!','A frase é uma advertência. Qual sinal a encerra?','!',['.','?']]]],
+    ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
 });
