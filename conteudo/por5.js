@@ -71,6 +71,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['Substantivo',[
       ['tip5p','Tipos de substantivo','EF05LP01','Substantivo simples tem um radical; composto combina radicais; derivado vem de outra palavra.',[
         ['CASA','CASA é substantivo?','simples',['composto','derivado']],['GUARDA-CHUVA','GUARDA-CHUVA é substantivo?','composto',['simples','derivado']],['PEDREIRO','PEDREIRO vem de PEDRA; é?','derivado',['primitivo','composto']],['PEDRA','PEDRA dá origem a PEDREIRO; é?','primitivo',['derivado','composto']]]],
+      ['col5p','Coletivo','EF05LP01','Substantivo coletivo nomeia um conjunto.',[
+        ['PEIXES','Qual coletivo indica um grupo de peixes?','CARDUME',['ENXAME','ALCATEIA']],['LOBOS','Qual coletivo indica um grupo de lobos?','ALCATEIA',['CARDUME','REBANHO']],['ABELHAS','Qual coletivo indica um grupo de abelhas?','ENXAME',['CARDUME','ALCATEIA']],['ILHAS','Qual coletivo indica um grupo de ilhas?','ARQUIPÉLAGO',['ENXAME','REBANHO']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
