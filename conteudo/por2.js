@@ -108,4 +108,8 @@ window.TRILHA_CONTEUDO.push(api => {
   MOD(2,'Módulo 3 · Sons parecidos',[pb2p,cq2p,ggu2p,rr2p],'por');
 
   // M4 · S, SS, Ç, Z (CFP2 B5, B6, B9, B10, B12)
+  const ss2p=ort('ss2p','S e SS',4,[
+    ['casa','s',['ss','z'],'A ___ TEM JANELA.'],['rosa','s',['ss','z'],'A ___ É VERMELHA.'],
+    ['pássaro','ss',['s','ç'],'O ___ CANTOU.'],['osso','ss',['s','ç'],'O ___ CAIU.'],
+    ['vassoura','ss',['s','ç'],'A ___ VARREU O CHÃO.']]);
 });
