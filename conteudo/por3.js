@@ -198,5 +198,83 @@ window.TRILHA_CONTEUDO.push(api => {
   ]);
   MOD(3,'Módulo 6 · Substantivo',[pc3p,col3p,gen3p,grn3p],'por');
 
+
+  /* Módulo 7 · CFP3 B6 p.87–96 */
+  const sin3p=escolha('sin3p','Sinônimo e antônimo',7,'EF03LP09','Sinônimo tem sentido parecido; antônimo, sentido contrário.',[
+    ['FELIZ','Qual é um sinônimo de FELIZ?','alegre',['triste','bravo']],
+    ['GRANDE','Qual é um antônimo de GRANDE?','pequeno',['enorme','gigante']],
+    ['RÁPIDO','Qual é um sinônimo de RÁPIDO?','veloz',['lento','parado']],
+    ['QUENTE','Qual é um antônimo de QUENTE?','frio',['morno','aquecido']]
+  ]);
+  const adj3p=palavra('adj3p','Adjetivo',7,'EF03LP09','Adjetivo indica como algo ou alguém é.',[
+    ['O gato curioso dormiu',2],['A bola vermelha rolou',2],
+    ['O sapo pequeno pulou',2],['A flor bonita nasceu',2]
+  ],'adjetivo (característica)');
+  const pro3p=palavra('pro3p','Pronome no lugar do nome',7,'EF03LP08','Um pronome pode substituir o nome sem repeti-lo.',[
+    ['Ela pegou a bola',0],['Ele viu o pato',0],
+    ['Nós vimos a pipa',0],['Eles abriram a porta',0]
+  ],'pronome (substitui um nome)');
+  const sz23p=escolha('sz23p','S com som de Z',7,'EF03LP01','Um S entre vogais pode ter som de Z; observe -ESA e -EZA.',[
+    ['CASA','Qual letra entre vogais soa como Z?','S',['SS','Ç']],
+    ['MESA','Qual letra entre vogais soa como Z?','S',['SS','X']],
+    ['PRINCESA','Qual é a terminação de PRINCESA?','ESA',['EZA','ESSA']],
+    ['BELEZA','Qual é a terminação de BELEZA?','EZA',['ESA','ESSA']]
+  ]);
+  MOD(3,'Módulo 7 · Palavras que qualificam',[sin3p,adj3p,pro3p,sz23p],'por');
+
+  /* Módulo 8 · CFP3 B7 p.100–105 */
+  const ver3p=escolha('ver3p','Verbo: ação ou fenômeno',8,'EF03LP08','Verbo pode indicar ação ou fenômeno da natureza.',[
+    ['BIA PULA','Qual palavra indica a ação?','PULA',['BIA','A']],
+    ['LÉO CANTA','Qual palavra indica a ação?','CANTA',['LÉO','O']],
+    ['CHOVEU DE NOITE','Qual palavra indica fenômeno da natureza?','CHOVEU',['DE','NOITE']],
+    ['TROVEJOU CEDO','Qual palavra indica fenômeno da natureza?','TROVEJOU',['CEDO','DE']]
+  ]);
+  const pre3p=escolha('pre3p','Presente',8,'EF03LP08','Presente indica o que acontece agora.',[
+    ['HOJE BIA ___','Qual forma completa no presente?','canta',['cantou','cantará']],
+    ['AGORA LÉO ___','Qual forma completa no presente?','pula',['pulou','pulará']],
+    ['HOJE NINA ___','Qual forma completa no presente?','brinca',['brincou','brincará']],
+    ['AGORA DAVI ___','Qual forma completa no presente?','corre',['correu','correrá']]
+  ]);
+  const pas3p=escolha('pas3p','Pretérito',8,'EF03LP08','Pretérito indica o que já aconteceu.',[
+    ['ONTEM BIA ___','Qual forma completa no passado?','cantou',['canta','cantará']],
+    ['ONTEM LÉO ___','Qual forma completa no passado?','pulou',['pula','pulará']],
+    ['ANTES NINA ___','Qual forma completa no passado?','brincou',['brinca','brincará']],
+    ['ONTEM DAVI ___','Qual forma completa no passado?','correu',['corre','correrá']]
+  ]);
+  const fut3p=escolha('fut3p','Futuro',8,'EF03LP08','Futuro indica o que ainda vai acontecer.',[
+    ['AMANHÃ BIA ___','Qual forma completa no futuro?','cantará',['canta','cantou']],
+    ['AMANHÃ LÉO ___','Qual forma completa no futuro?','pulará',['pula','pulou']],
+    ['DEPOIS NINA ___','Qual forma completa no futuro?','brincará',['brinca','brincou']],
+    ['AMANHÃ DAVI ___','Qual forma completa no futuro?','correrá',['corre','correu']]
+  ]);
+  MOD(3,'Módulo 8 · Verbo',[ver3p,pre3p,pas3p,fut3p],'por');
+
+  /* Módulo 9 · CFP3 B1/B7 p.16–19,106–112 */
+  const suj3p=escolha('suj3p','Sujeito e predicado',9,'EF03LP08','Sujeito é de quem se fala; predicado conta algo sobre ele.',[
+    ['O GATO DORMIU','De quem se fala?','O GATO',['DORMIU','O']],
+    ['BIA PULOU','De quem se fala?','BIA',['PULOU','O']],
+    ['A BOLA ROLOU','O que se conta sobre a bola?','ROLOU',['A BOLA','A']],
+    ['LÉO CANTOU','O que se conta sobre Léo?','CANTOU',['LÉO','O']]
+  ]);
+  const rr3p=grafia('rr3p','R e RR',9,'EF03LP01','No começo, R soa forte. Entre vogais, RR mantém o som forte.',[
+    ['rato','rrato','lato','O ___ CORREU.'],
+    ['carro','caro','calro','O ___ PAROU.'],
+    ['arara','arrara','alara','A ___ VOOU.'],
+    ['porta','polta','porrta','A ___ ABRIU.']
+  ]);
+  const xs3p=escolha('xs3p','Sons do X',9,'EF03LP01','A letra X pode representar sons diferentes.',[
+    ['TÁXI','Em TÁXI, X representa quais sons?','KS',['CH','Z']],
+    ['EXAME','Em EXAME, X tem som de qual letra?','Z',['S','CH']],
+    ['XÍCARA','Em XÍCARA, X tem som de qual par?','CH',['SS','CS']],
+    ['TEXTO','Em TEXTO, X representa quais sons?','KS',['CH','Z']]
+  ]);
+  const ao3p=escolha('ao3p','Plural de -ão e QUE/QUI',9,'EF03LP01','O plural de -ão varia; QUE e QUI conservam o som de Q.',[
+    ['UM PÃO → DOIS ?','Qual é o plural de PÃO?','pães',['pãos','pões']],
+    ['UM LEÃO → DOIS ?','Qual é o plural de LEÃO?','leões',['leãos','leães']],
+    ['__IJO','Qual início completa QUEIJO?','QUE',['CE','QE']],
+    ['__ABO','Qual início completa QUIABO?','QUI',['CI','QI']]
+  ]);
+  MOD(3,'Módulo 9 · Oração e ortografia II',[suj3p,rr3p,xs3p,ao3p],'por');
+
   /* As unidades serão registradas abaixo, na ordem exata do plano. */
 });
