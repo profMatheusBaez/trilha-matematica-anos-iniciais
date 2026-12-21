@@ -91,6 +91,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['Adjetivo e numeral',[
       ['adj5p','Adjetivo e locução adjetiva','EF05LP01','Adjetivo caracteriza um substantivo; locução adjetiva reúne palavras com essa função.',[
         ['CASA BONITA','Em CASA BONITA, BONITA é?','adjetivo',['substantivo','verbo']],['AMOR DE MÃE','DE MÃE é?','locução adjetiva',['artigo','verbo']],['MENINO CALMO','Em MENINO CALMO, CALMO é?','adjetivo',['substantivo','pronome']],['LUZ DO SOL','DO SOL é?','locução adjetiva',['verbo','numeral']]]],
+      ['pat5p','Adjetivo pátrio','EF05LP01','Adjetivo pátrio indica origem.',[
+        ['BRASIL','Quem nasce no Brasil é?','brasileiro',['português','argentino']],['PORTUGAL','Quem nasce em Portugal é?','português',['brasileiro','francês']],['FRANÇA','Quem nasce na França é?','francês',['espanhol','português']],['ARGENTINA','Quem nasce na Argentina é?','argentino',['brasileiro','italiano']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
