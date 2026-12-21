@@ -1,15 +1,18 @@
-# Trilhas de aprendizagem · Matemática e Língua Portuguesa
+# Trilhas de aprendizagem · Matemática, Português e Ciências
 
-App de matemática no estilo Duolingo para o **1º ao 5º ano**, alinhado à BNCC. Ele roda no PC do laboratório (monitor 23", 1920×1080) e no celular, em casa. Funciona sem internet depois da primeira visita (PWA).
+App de trilhas no estilo Duolingo para o **1º ao 5º ano**, alinhado à BNCC. Ele roda no PC do laboratório (monitor 23", 1920×1080) e no celular, em casa. Funciona sem internet depois da primeira visita (PWA).
 
 **Língua Portuguesa, 1º ano:** 9 módulos, 36 unidades e 180 fases de alfabetização, conforme `docs/PLANO-PORTUGUES.md`. Na página inicial, escolha **Português → 1º ano**. Do 6º ao 9º ano de Português ainda não há trilha.
 **Língua Portuguesa, 2º ano:** mais 9 módulos, 36 unidades e 180 fases de ortografia, sílabas, pontuação e sentido das palavras. Escolha **Português → 2º ano**.
 **Língua Portuguesa, 3º ao 5º ano:** cada ano tem 9 módulos, 36 unidades e 180 fases, seguindo a ordem e os IDs de `docs/PLANO-PORTUGUES.md`. Escolha o ano na seção **Português**.
+**Ciências, 1º e 2º anos:** cada ano tem 9 módulos, 36 unidades e 180 fases, seguindo `docs/PLANO-CIENCIAS.md`. As respostas são desenhos e todos os toques usam botões HTML. Escolha **Ciências** na página inicial.
 
 | Disciplina / ano | Módulos | Unidades | Fases |
 | --- | --- | --- | --- |
 | Língua Portuguesa · 1º | 9 (letras e vogais; sílabas; famílias; letras especiais; dígrafos; sons nasais; encontros e frases) | 36 | 180 |
 | Língua Portuguesa · 2º | 9 (alfabeto; sílabas; sons parecidos; ortografia; sons nasais; encontros; pontuação; substantivo; sentido e ação) | 36 | 180 |
+| Língua Portuguesa · 3º, 4º e 5º | 9 por ano, conforme o plano de Português | 36 por ano | 180 por ano |
+| Ciências · 1º e 2º | 9 por ano, conforme o plano de Ciências | 36 por ano | 180 por ano |
 
 O texto das novas atividades contém a mesma informação da narração. Figuras são usadas nas escolhas de objetos; letras, sílabas, palavras e números aparecem nas atividades que pedem leitura, escrita por escolha ou contagem. A figura de exame de raio X tem legenda para explicitar seu significado.
 
@@ -41,6 +44,8 @@ Cada módulo tem **4 unidades × 5 fases = 20 fases** (45 módulos, 180 unidades
 - `conteudo/por3.js`, `conteudo/por4.js` e `conteudo/por5.js`: trilhas de Português do 3º ao 5º ano, com 36 unidades por ano.
 - `conteudo/por1.js`: as 36 unidades de Português, na ordem e com os IDs do plano. Usa `familia()` e o padrão de ortografia do modelo testado, com os tipos existentes `opc` e `conta`.
 - `conteudo/por2.js`: as 36 unidades do 2º ano, na ordem e com os IDs do plano.
+- `conteudo/comum.js`: geradores reutilizáveis para conceitos, classificação, sequência e escolhas visuais de Ciências.
+- `conteudo/cie1.js` e `conteudo/cie2.js`: 36 unidades por ano, com desenhos reutilizáveis em `conteudo/desenhos.js`.
 - `conteudo/extra1.js` a `extra5.js`: unidades que completam cada módulo até 4 unidades.
 - `conteudo/ano1.js` a `ano5.js`: cada unidade é um registro `U({ ano, id, title, bncc, intro, gen })`. O gerador `gen(nível)` devolve uma questão de teclado (`t:'conta'`) ou de escolha (`t:'opc'`) para os níveis 1 a 4.
 
@@ -63,6 +68,9 @@ node testes/portugues5.mjs # IDs, ordem e questões do 5º ano
 DISC=por ANO=1 node testes/jogador.mjs # 180 fases de Português no PC e no celular
 DISC=por ANO=2 node testes/jogador.mjs # 180 fases do 2º ano no PC e no celular
 DISC=por ANO=3,4,5 node testes/jogador.mjs # três anos no PC e no celular
+node testes/ciencias1.mjs # IDs, ordem, questões e narração do 1º ano
+node testes/ciencias2.mjs # mesmas verificações para o 2º ano
+DISC=cie ANO=1,2 node testes/jogador.mjs # Ciências no PC e no celular
 ```
 
 No PowerShell, defina as variáveis antes do comando: `$env:N='200'; node testes/fuzz.mjs` e `$env:DISC='por'; $env:ANO='1'; node testes/jogador.mjs`.

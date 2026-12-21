@@ -258,3 +258,180 @@ window.TRILHA_CONTEUDO.push(api => {
 
   api.D = D;
 });
+
+/* Ciências: ícones vetoriais próprios no mesmo estilo dos desenhos existentes.
+   Os nomes estáveis permitem trocar apenas a arte na futura identidade visual. */
+window.TRILHA_CONTEUDO.push(api => {
+  const D=api.D, ink='#163040';
+  const icon=(body,tam)=>`<svg class="dsn" viewBox="0 0 120 120" style="width:calc(${tam}px*var(--z));max-width:96%" aria-hidden="true"><g stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
+  const R=(x,y,w,h,c,r=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  const C=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const P=(d,c='none')=>`<path d="${d}" fill="${c}"/>`;
+  const B={
+    pedra:['pedra',P('M13 96q5-36 30-43 20-19 43 0 24 7 22 43z','#a6a6a6')],
+    terra:['solo',P('M7 88q35-18 56-5 24-20 50 3v28H7z','#8d6e63')+C(35,96,4,'#5d4037')+C(88,101,5,'#5d4037')],
+    vento:['vento',P('M12 36h67q17 0 17-13 0-12-13-12-10 0-11 11M8 61h94q16 0 16 13 0 12-13 12-10 0-11-10M19 90h43q17 0 17 12 0 10-12 10')],
+    raiz:['raiz',P('M60 14v60m0-8L30 108m30-42 32 42M60 82l-12 28m12-28 12 28','none')],
+    caule:['caule',P('M60 111V18','none')+P('M60 80Q25 71 27 45q24-2 33 28M60 57q34-3 35-29Q71 29 60 51','#66bb6a')],
+    folha:['folha',P('M14 94Q18 21 104 17Q99 94 14 94z','#66bb6a')+P('M17 92Q55 58 101 20')],
+    semente:['semente',P('M28 71Q25 31 63 18q35 15 28 53-14 37-33 37Q33 104 28 71z','#a1887f')+P('M61 27q12 26-4 70')],
+    pelo:['pelo',P('M18 107Q4 42 28 11M40 108Q29 32 50 6M65 110Q56 38 72 8M88 108Q88 46 99 15','none')],
+    pena:['pena',P('M14 98Q4 41 70 13q41-13 33 28Q76 96 14 98z','#ffb74d')+P('M16 99Q57 62 100 25M37 84l-5-33M62 64l-3-34M77 51l18 12')],
+    escama:['escamas',P('M12 100Q8 70 26 61q-3-25 18-32 10-22 31-17 21 4 25 29 16 16 8 39-19 18-96 20z','#64b5f6')+P('M23 64q20-12 35 1m-16-33q22-12 39 3m-24 33q25-12 46 2')],
+    casco:['carapaça',P('M11 87q4-59 49-62 45 3 49 62z','#8bc34a')+P('M60 26v61M18 73h84M34 39l20 19m32-19L66 58')],
+    leite:['leite',R(35,28,50,80,'#fff',2)+P('M35 28l20-18h30v18z','#b3e5fc')+P('M35 65h50')+C(60,84,10,'#90caf9')],
+    mel:['mel',R(26,39,68,68,'#ffca28',8)+R(34,26,52,17,'#f9a825',4)+P('M49 68q12-18 24 0-12 20-24 0z','#fff')],
+    la:['lã',C(60,69,39,'#fafafa')+P('M24 66q32 12 66 0M32 43q27 30 55 0M60 33q-16 30 0 75M78 40q-13 32 1 58')],
+    olho:['olho',P('M9 62q51-55 102 0-51 54-102 0z','#fff')+C(60,62,22,'#64b5f6')+C(60,62,10,ink)],
+    orelha:['orelha',P('M45 100q-27-19-17-52Q26 14 62 12q35 0 35 34 0 22-20 32-12 7-13 22z','#ffccaa')+P('M48 55q-5-21 17-21 21 3 12 22-10 4-13 20')],
+    lingua:['língua',P('M20 39q40 28 80 0v27q-6 37-40 38-34-1-40-38z','#f48fb1')+P('M60 62v38')],
+    dente:['dente',P('M19 28q13-23 41-11 28-12 41 11 2 21-12 42-6 10-9 33-3 17-15 4l-5-24-5 24q-13 12-16-4-3-23-9-33-14-21-11-42z','#fff')],
+    escova:['escova de dentes',R(56,36,12,73,'#42a5f5',4)+R(43,19,38,20,'#fff',3)+P('M48 19v-10m9 10v-10m9 10v-10m9 10v-10')],
+    sabonete:['sabonete',R(17,39,86,52,'#80cbc4',20)+C(48,29,8,'#e1f5fe')+C(77,18,6,'#e1f5fe')],
+    toalha:['toalha',R(20,21,80,84,'#ffcc80',4)+P('M28 44h64m-64 34h64')],
+    pia:['pia',P('M14 50h92l-13 37H27z','#e0e0e0')+P('M60 50V20h28v16M60 89v20')+C(72,43,5,'#42a5f5')],
+    banho:['banho',P('M20 27h64v15M74 27v-13h20v28M15 48h94')+C(28,72,5,'#42a5f5')+C(55,84,5,'#42a5f5')+C(83,69,5,'#42a5f5')],
+    dormir:['dormir',R(12,69,96,30,'#90caf9',4)+R(16,54,35,17,'#fff',5)+P('M16 99v13m89-13v13')],
+    correr:['exercício',C(68,19,11,'#ffccaa')+P('M62 31L50 62l28 13M52 50L20 57m48-4 34-12M51 61L24 101m54-26 28 31')],
+    lavar_maos:['lavar as mãos',P('M22 14h75v14H67v15M16 78q14-18 31-8V50q0-11 11-11v30q8-9 16 2 13-8 17 5 7 18-10 29H33Q15 95 16 78z','#ffccaa')+C(73,53,5,'#42a5f5')],
+    lixeira:['lixeira',P('M23 36h74l-8 70H31z','#90a4ae')+P('M18 36h84M41 25h38M44 52v39m16-39v39m16-39v39')],
+    madeira:['madeira',P('M13 23h94v77H13z','#a1887f')+P('M28 31q14 21 0 46m42-46q14 24 0 56M14 65h91')],
+    metal:['metal',P('M22 28h76l-8 74H30z','#b0bec5')+P('M22 28q37 18 76 0M30 102q30 12 60 0')],
+    vidro:['vidro',P('M26 17h68l-10 91H36z','#b3e5fc')+P('M36 49h50M50 26l-9 64')],
+    plastico:['plástico',R(39,29,42,79,'#90caf9',8)+R(48,15,24,15,'#42a5f5',2)+P('M41 66h38')],
+    papel:['papel',P('M23 12h59l16 18v78H23z','#fff')+P('M82 12v18h16M37 49h45M37 65h45M37 81h32')],
+    vacina:['vacina',P('M26 81l47-47 15 15-47 47z','#90caf9')+P('M74 27l21 21m-6-27 13 13M22 86l-9 23 22-8')],
+    remedio:['remédio',R(33,29,54,79,'#fff',7)+R(38,20,44,13,'#ef5350',3)+P('M44 70h32M60 54v32')],
+    perigo:['perigo',P('M60 10L115 107H5z','#ffca28')+P('M60 42v34')+C(60,91,3,ink)],
+    sombra_curta:['sombra curta',C(60,22,11,'#ffccaa')+P('M60 33v45m0-27-25 19m25-19 25 19M60 78l-20 28m20-28 20 28M40 111h40')],
+    sombra_longa:['sombra longa',C(44,21,11,'#ffccaa')+P('M44 32v45m0-27-25 19m25-19 25 19M44 77l-19 25m19-25 20 25M43 109h66')],
+    calendario:['calendário',R(16,20,88,87,'#fff',5)+R(16,20,88,25,'#ef5350',3)+P('M37 12v18m46-18v18M34 61h15m15 0h15M34 81h15m15 0h15')]
+  };
+  B.cabeca=['cabeça',C(60,56,37,'#ffccaa')+C(48,50,3,ink)+C(72,50,3,ink)+P('M45 69q15 13 30 0')];
+  B.tronco=['tronco',R(25,22,70,83,'#90caf9',18)];
+  B.braco=['braço',P('M35 20L22 96q14 19 27 3L69 48z','#ffccaa')];
+  B.perna=['perna',P('M39 13h45l-9 94H56l-7-49-7 49H23z','#90caf9')];
+  B.ovelha=['ovelha',C(55,72,31,'#fff')+C(35,48,17,'#fff')+C(72,47,18,'#fff')+C(87,71,18,'#fff')+C(61,39,17,'#fff')+P('M35 91v20m42-20v20')+P('M70 52q33-15 33 14-4 24-31 16z','#a1887f')+C(88,64,3,ink)];
+  B.esponja=['esponja',R(18,31,84,64,'#ffdf58',13)+C(40,52,4,'#fff')+C(72,48,6,'#fff')+C(55,79,5,'#fff')];
+  B.estrela=['estrela',P('M60 10l12 34 36 1-28 22 10 37-30-22-30 22 10-37-28-22 36-1z','#ffca28')];
+  B.ceu_azul=['céu azul',R(8,8,104,104,'#b3e5fc',4)+C(80,38,19,'#ffca28')+P('M17 87q16-17 32 0 14-22 35-2q15-7 22 9z','#fff')];
+  B.ceu_escuro=['céu escuro',R(8,8,104,104,'#3949ab',4)+P('M60 26q-22 35 9 49-44 10-44-23 0-28 35-26z','#fff59d')+C(92,29,3,'#fff')+C(82,61,3,'#fff')];
+  B.amanhecer=['amanhecer',P('M10 90h100M25 90a35 35 0 0 1 70 0','#ffca28')+P('M60 22v15m-37 18 10 9m64-9-10 9')];
+  B.sol_alto=['Sol alto',C(60,38,26,'#ffca28')+P('M60 4v7m0 54v7M15 38h7m76 0h7M28 10l6 6m52-6-6 6M12 99h96')];
+  B.folha_seca=['folha seca',P('M12 98Q17 32 101 16q-2 75-89 82z','#a1887f')+P('M13 97q42-33 84-75')];
+  B.folhas_caindo=['folhas caindo',P('M60 110V31m0 22Q33 24 17 42m43 17q28-38 47-16','none')+P('M16 58q23-10 21 15-18 13-21-15m67 9q26-14 24 14-20 14-24-14M43 91q18-9 19 13-19 12-19-13z','#a1887f')];
+  B.casaco=['casaco',P('M42 17h36l29 22-16 25-12-10v55H41V54L29 64 13 39z','#ef5350')+P('M60 18v91M48 52h25')];
+  B.frio=['frio',C(60,60,33,'#e1f5fe')+P('M60 8v104M15 34l90 52M15 86l90-52M45 18l15 11 15-11M45 102l15-11 15 11')];
+  B.praia=['praia',P('M8 93q47-17 104 0v19H8z','#ffdf58')+C(93,28,17,'#ffca28')+P('M60 95V29m0 0q-46-7-48 27h96q-2-34-48-27z','#ef5350')];
+  B.jardim=['jardim',P('M10 96h100v16H10z','#8d6e63')+P('M33 95V45m50 50V37')+C(33,33,15,'#f48fb1')+C(83,26,14,'#ffca28')];
+  B.minhoca=['minhoca',P('M12 83q15-34 28-12 10 18 24-13 17-34 43-7','none')+C(107,52,5,'#f48fb1')];
+  B.poste=['poste',P('M60 107V19m-24 0h48M10 108h100','none')+C(60,22,7,'#ffca28')];
+  B.sombra=['sombra',P('M24 96q34-14 72 0v15H24z','#78909c')];
+  B.bandeira=['bandeira',P('M28 111V12m0 6q29-14 61 0v44q-30-14-61 0','#66bb6a')];
+  B.borboleta=['borboleta',P('M60 53q-32-49-48-21-8 21 32 30-44 24-31 47 31 36m0-45q32-49 48-21 8 21-32 30 44 24 31 47-31 36','#f48fb1')+P('M60 31v65m0-62-11-17m11 17 11-17')];
+  B.lagarta=['lagarta',C(25,77,13,'#66bb6a')+C(46,72,14,'#66bb6a')+C(68,67,14,'#66bb6a')+C(90,62,15,'#66bb6a')+C(96,58,2,ink)+P('M87 48l-5-15m14 15 6-15')];
+  B.casulo=['crisálida',P('M60 8v28m0 0q-30 9-24 40 4 30 24 35 20-5 24-35 6-31-24-40z','#a5d6a7')];
+  B.ovo_borboleta=['ovo de borboleta',P('M11 74q40-55 98 0-50 40-98 0z','#66bb6a')+C(61,61,9,'#fff59d')];
+  B.cobra=['cobra',P('M19 81q10-50 36-22 27 29 38-7 12-28 26-3m-15-5 10 2-4 8','none')+C(108,49,2,ink)];
+  B.escorpiao=['escorpião',P('M31 75q29-22 56 0l-9 29H42z','#a1887f')+P('M30 64L8 40l14-7 20 24m49 7 21-24-14-7-20 24M56 94l-8 18m22-18 8 18M60 55q-7-29 17-33 23 2 14 22','none')];
+  B.aranha_marrom=['aranha-marrom',C(60,67,22,'#8d6e63')+C(60,39,12,'#8d6e63')+P('M45 60L16 42 7 53m38 14L13 66 5 80m40-5L15 91l-5 14m65-45 29-18 9 11m-38 14 32-1 8 14m-40-5 30 16 5 14','none')];
+  B.mosquito_aedes=['mosquito Aedes',C(60,61,12,'#90a4ae')+P('M60 72v32M42 60L10 44m68 16 32-16M53 70 25 92m42-22 28 22M47 50 26 21m47 29 21-29','none')+P('M52 77h16m-16 12h16')];
+  B.carne=['carne',P('M13 72q8-30 46-36 45-4 48 31-5 34-52 37-39 0-42-32z','#ef9a9a')+C(61,67,15,'#fff')];
+  B.prato_misto=['prato variado',C(60,60,47,'#fff')+P('M60 13v94M14 60h92')+C(38,37,9,'#66bb6a')+C(80,37,9,'#ffca28')+C(38,82,9,'#ef9a9a')+C(80,82,9,'#a1887f')];
+  B.broto=['broto',P('M60 111V55M60 62Q26 65 27 35q27-7 33 23m0 0q33-2 34-31-24-5-34 31','#66bb6a')+P('M10 110h100')];
+  B.muda=['muda',P('M60 109V34m0 41Q26 75 22 44q29-8 38 23m0-13q34-4 39-37-29-5-39 30','#66bb6a')+P('M10 110h100')];
+  B.sal=['sal',R(34,32,52,73,'#fff',7)+R(39,20,42,16,'#b3e5fc',3)+C(52,66,3,ink)+C(68,77,3,ink)+C(60,57,3,ink)];
+  B.trigo=['trigo',P('M60 110V20m0 15-21-16m21 25-23-14m23 24-21-12m21-7 21-16m-21 25 23-14m-23 24 21-12','#ffdf58')];
+  B.cana=['cana-de-açúcar',P('M48 110V20m22 90V15M43 44h10m-10 27h10m12-42h10m-10 27h10M48 30 26 13m44 25 18-26','none')];
+  B.refrigerante=['refrigerante',R(36,28,48,81,'#8d6e63',7)+R(45,17,30,12,'#ef5350',2)+R(38,56,44,31,'#ef5350',1)];
+  B.salgadinho=['salgadinho',P('M28 13h64l10 94H18z','#ef5350')+C(60,65,20,'#ffdf58')+P('M20 27h80M20 94h80')];
+  B.biscoito=['biscoito',C(60,60,45,'#ffcc80')+[35,63,82].map((x,i)=>C(x,43+i*10,4,'#8d6e63')).join('')+C(48,84,4,'#8d6e63')];
+  B.panela=['panela',P('M22 45h76l-8 51H30z','#b0bec5')+P('M15 45h90m-53-17h16m-42 68h68m-78-31H7m106 0h-9')];
+  B.tomada=['tomada',R(26,14,68,94,'#fff',13)+C(46,57,6,ink)+C(74,57,6,ink)+P('M49 81q11 10 22 0')];
+  B.produto_limpeza=['produto de limpeza',P('M42 32h43l10 76H25z','#80cbc4')+R(48,16,30,16,'#42a5f5',3)+P('M43 60h34M59 49v23')];
+  B.guarda_chuva=['guarda-chuva',P('M10 59q50-70 100 0z','#42a5f5')+P('M60 58v43q0 18 18 8')];
+  B.lamparina=['lamparina',R(30,55,60,54,'#a1887f',8)+P('M42 55q-10-29 18-41 28 12 18 41z','#ffca28')+P('M46 107h28')];
+  B.protetor_solar=['protetor solar',P('M31 36h58l-8 72H39z','#fff59d')+R(40,20,40,17,'#ffb300',3)+C(60,69,14,'#ffca28')];
+  B.fio_dental=['fio dental',R(28,55,64,52,'#fff',9)+P('M45 56q-4-39 16-45 17 5 15 45m-25 25h21')];
+  B.vaso_barro=['vaso de barro',P('M28 36h64l-11 72H39z','#bc8b63')+P('M21 36h78m-61 30h44')];
+  B.vaso_sanitario=['vaso sanitário',R(21,16,31,32,'#fff',4)+P('M41 51h61q-2 32-31 34v17H47V85Q23 80 21 51z','#fff')+P('M17 51h89M50 103h39')];
+  B.poente=['pôr do Sol',P('M10 90h100M25 90a35 35 0 0 1 70 0','#ffb74d')+P('M60 12v17m-30 9 9 9m50-9-9 9')];
+  B.tecido_claro=['tecido claro',P('M19 23h82v78H19z','#fff')+P('M19 39q22 10 41 0 21 10 41 0M19 70q22 10 41 0 21 10 41 0')];
+  B.tecido_escuro=['tecido escuro',P('M19 23h82v78H19z','#455a64')+P('M19 39q22 10 41 0 21 10 41 0M19 70q22 10 41 0 21 10 41 0')];
+  B.tecido_cinza=['tecido cinza',P('M19 23h82v78H19z','#9e9e9e')+P('M19 39q22 10 41 0 21 10 41 0M19 70q22 10 41 0 21 10 41 0')];
+  B.pedra_escura=['pedra escura',P('M13 96q5-36 30-43 20-19 43 0 24 7 22 43z','#455a64')];
+  B.pedra_cinza=['pedra cinza',P('M13 96q5-36 30-43 20-19 43 0 24 7 22 43z','#9e9e9e')];
+  B.pedra_clara=['pedra clara',P('M13 96q5-36 30-43 20-19 43 0 24 7 22 43z','#e0e0e0')];
+  B.papel_branco=['papel branco',P('M23 12h59l16 18v78H23z','#fff')+P('M82 12v18h16')];
+  B.papel_cinza=['papel cinza',P('M23 12h59l16 18v78H23z','#9e9e9e')+P('M82 12v18h16')];
+  B.papel_escuro=['papel escuro',P('M23 12h59l16 18v78H23z','#455a64')+P('M82 12v18h16')];
+  B.planta_seca=['planta seca',P('M60 112V52M60 79Q35 78 27 62m33 2q32 2 38-20M11 112h98','none')+P('M28 61q20 0 25 17m39-35q-22 5-30 22','#a1887f')];
+  B.agua_parada=['água parada',P('M8 86q28-13 51 0 23-13 53 0v22H8z','#42a5f5')+C(78,62,5,'#90a4ae')+P('M70 59l-20-13m28 13 16-15')];
+  B.agua_suja=['água suja',P('M19 15h82l-9 91H28z','#a1887f')+C(45,70,5,'#5d4037')+C(73,81,6,'#5d4037')];
+  B.agua_tratada=['água tratada',P('M60 10Q12 65 29 94q28 28 61 0Q108 65 60 10z','#4fc3f7')+P('M43 74l12 12 25-29','none')];
+  B.secar_poca=['secar poça',P('M10 94q41-22 100 0v16H10z','#42a5f5')+P('M22 27l65 60m-22-60 22 60','none')];
+  B.sombra_manha=['sombra de manhã',C(25,25,12,'#ffca28')+P('M65 96V38m0 58 46 15M20 111h90','none')];
+  B.sombra_tarde=['sombra da tarde',C(95,25,12,'#ffb74d')+P('M55 96V38m0 58-46 15M9 111h90','none')];
+  B.sombra_meio_dia=['sombra do meio-dia',C(60,18,12,'#ffca28')+P('M60 96V42m0 54 15 9M24 111h72','none')];
+  B.sombra_pequena=['sombra pequena',C(60,18,12,'#ffca28')+P('M60 96V42m0 54 12 9M24 111h72','none')];
+  for(const [k,c] of [['lixeira_azul','#42a5f5'],['lixeira_vermelha','#ef5350'],['lixeira_verde','#66bb6a'],['lixeira_amarela','#ffca28']])B[k]=[k.replace('_',' '),P('M22 37h76l-9 69H31z',c)+P('M16 37h88M42 26h36M43 55v37m17-37v37m17-37v37')];
+  const kid=(x,c)=>C(x,37,10,'#ffccaa')+P(`M${x} 47v34m0-23-14 17m14-17 14 17m-14 6-13 27m13-27 13 27`,'none')+R(x-7,50,14,26,c,3);
+  B.amigos=['amigos',kid(38,'#90caf9')+kid(82,'#f48fb1')+P('M52 73h16')];
+  B.ajudar=['ajudar',kid(40,'#90caf9')+kid(87,'#ffcc80')+P('M52 72l23-18')];
+  B.compartilhar=['compartilhar',kid(36,'#90caf9')+kid(84,'#f48fb1')+C(60,68,10,'#ffca28')];
+  B.briga=['briga',kid(36,'#90caf9')+kid(84,'#f48fb1')+P('M55 45l12 9-10 8 11 8','none')];
+  B.excluir=['excluir',kid(32,'#90caf9')+kid(92,'#f48fb1')+P('M60 16v91','none')];
+  B.empurrar=['empurrar',kid(39,'#90caf9')+kid(89,'#f48fb1')+P('M51 68l25-4m-3-7 8 7-8 7')];
+  B.pasta=['pasta de dentes',P('M20 103l15-75h58l9 75z','#fff')+R(35,19,58,15,'#42a5f5',3)+P('M47 61h31M62 46v30')];
+  B.cuspir=['cuspir a pasta',C(51,44,26,'#ffccaa')+P('M40 55q12 14 24 0M76 67q11 15 2 25','#42a5f5')+C(88,91,5,'#42a5f5')];
+  B.fechar_torneira=['fechar a torneira',P('M17 31h62v20H48v17M78 31h21v20M16 80h33','none')+P('M53 85l38 27M91 85l-38 27','none')];
+  B.torneira_aberta=['torneira aberta',P('M17 31h62v20H48v17M78 31h21v20M16 80h33','none')+C(49,88,5,'#42a5f5')+C(52,104,5,'#42a5f5')];
+  B.banho_curto=['banho curto',P('M16 27h75v17M88 27v-12h17v30M18 51h88')+C(38,77,5,'#42a5f5')+C(77,70,5,'#42a5f5')];
+  B.banho_longo=['banho longo',P('M16 27h75v17M88 27v-12h17v30M18 51h88')+[30,47,64,81].map((x,i)=>C(x,70+i%2*21,5,'#42a5f5')).join('')];
+  B.sacola_retornavel=['sacola reutilizável',P('M23 45h74l-8 63H31z','#80cbc4')+P('M41 44V27q19-21 38 0v17')];
+  B.doar_roupa=['doar roupa',P('M39 26h42l29 20-19 19-10-8v49H39V57l-10 8-19-19z','#f48fb1')+P('M54 70q6-11 14 0 8-11 14 0-1 13-14 22-15-9-14-22z','#fff')];
+  const SCENE={
+    antes_comer:['antes de comer','prato','lavar_maos'],apos_banheiro:['depois de usar o banheiro','vaso_sanitario','lavar_maos'],mao_suja:['mão suja','dedo','terra'],
+    ler:['ler','livro'],ouvir_musica:['ouvir música','rádio','orelha'],escova_pasta:['escova com pasta','escova','pasta'],escovar_dentes:['escovar os dentes','escova','dente'],guardar_escova:['guardar a escova','escova','copo'],
+    comer_sujo:['comer sem lavar as mãos','prato','mao_suja'],ficar_sem_dormir:['ficar sem dormir','dormir','perigo'],nao_escovar:['não escovar os dentes','dente','perigo'],
+    lavar_fruta:['lavar a fruta','gota','maçã'],lavar_verdura:['lavar a verdura','gota','alface'],lixo:['lixo','lixeira'],
+    reusar_pote:['reutilizar o pote','pote','sacola_retornavel'],jogar_fora_pote:['jogar fora o pote','pote','lixeira'],queimar_lixo:['queimar lixo','lixeira','fogo'],desperdicar_papel:['desperdiçar papel','papel','lixeira'],
+    beber_agua:['beber água','copo','gota'],regar:['regar a planta','gota','planta'],reusar_agua:['reutilizar água','gota','sacola_retornavel'],lavar_calcada:['lavar a calçada com mangueira','gota','casa'],
+    cafe_manha:['café da manhã','amanhecer','prato'],brincar_tarde:['brincar à tarde','sol_alto','bola'],
+    plantar_arvore:['plantar árvore','semente','árvore'],proteger_floresta:['proteger a floresta','árvore','amigos'],nao_cacar:['não caçar','leão','amigos'],
+    cortar_arvore:['cortar árvore','árvore','faca'],queimar_floresta:['queimar floresta','árvore','fogo'],cacar:['caçar','leão','perigo'],
+    metal_ao_sol:['metal ao Sol','metal','sol'],madeira_ao_sol:['madeira ao Sol','madeira','sol'],
+    planta_luz:['planta com luz','planta','sol'],planta_agua:['planta com água','planta','gota'],planta_saudavel:['planta saudável','planta','folha'],planta_escuro:['planta no escuro','planta','ceu_escuro'],planta_sem_luz:['planta sem luz','planta','perigo'],
+    frutas_variadas:['frutas variadas','maçã','banana'],vegetais_variados:['hortaliças variadas','alface','cenoura'],prato_saudavel:['prato variado','prato_misto','cenoura'],prato_doces:['prato só de doces','prato','bombom'],
+    varrer:['varrer a casa','vassoura','casa'],tirar_lixo:['tirar o lixo','lixeira','casa'],lixo_chao:['lixo no chão','lixeira','terra'],comida_aberta:['comida descoberta','prato','mosquito_aedes'],
+    dormir_sem_escovar:['dormir sem escovar','dormir','dente'],muito_doce_sem_escovar:['doce sem escovar','bombom','dente'],panela_quente:['panela quente','panela','fogo'],carrinho_madeira:['carrinho de madeira','carro','madeira'],carrinho_plastico:['carrinho de plástico','carro','plastico'],pote_plastico:['pote de plástico','pote','plastico'],
+    chapeu_sol:['chapéu ao Sol','chapéu','sol'],sol_sem_chapeu:['Sol sem chapéu','sol','cabeca'],sem_protetor:['sem protetor','sol','perigo'],sem_agua:['sem beber água','sol','copo']
+  };
+  const dias=['segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado','domingo'];
+  const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const alias={agua:'gota',ceu:'nuvem',animal:'gato',planta:'planta',flor:'flor',fruta:'maçã',ovo:'ovo',sol:'sol',lua:'lua',comida:'prato',luz:'lâmpada'};
+  D.cieNome=k=>B[k]?.[0]||SCENE[k]?.[0]||(/^dia_/.test(k)?dias[['seg','ter','qua','qui','sex','sab','dom'].indexOf(k.slice(4))]:null)||(/^mes_/.test(k)?meses[['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(k.slice(4))]:null)||k.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
+  D.cie=(nome,tam=100)=>{
+    if(B[nome])return icon(B[nome][1],tam);
+    if(SCENE[nome])return `<div style="width:calc(${tam}px*var(--z));display:flex;align-items:center;justify-content:center">${SCENE[nome].slice(1).map(k=>D.cie(k,Math.round(tam*.55))).join('')}</div>`;
+    if(/^dia_/.test(nome)){const i=['seg','ter','qua','qui','sex','sab','dom'].indexOf(nome.slice(4));if(i>=0)return icon(R(8,18,104,92,'#fff',5)+R(8,18,104,24,'#ef5350',3)+Array.from({length:7},(_,j)=>C(20+j*14,74,5,j===i?'#2e7d32':'#cfd8dc')).join(''),tam);}
+    if(/^mes_/.test(nome)){const i=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(nome.slice(4));if(i>=0)return icon(R(12,10,96,100,'#fff',5)+R(12,10,96,25,'#ef5350',3)+`<text x="60" y="85" text-anchor="middle" font-size="43" font-weight="900" fill="${ink}" stroke="none">${i+1}</text>`,tam);}
+    if(['ontem','hoje','amanha'].includes(nome)){const i=['ontem','hoje','amanha'].indexOf(nome);return icon(Array.from({length:3},(_,j)=>C(25+j*35,60,13,j===i?'#ffca28':'#cfd8dc')).join('')+P('M8 91h104m-14-8 14 8-14 8'),tam);}
+    return D.fig(alias[nome]||nome,tam);
+  };
+  const sobre=(svg,spots,rotulo,w,h)=>`<div style="position:relative;width:min(88vw,calc(${w}px*var(--z)));aspect-ratio:${w}/${h}">${svg}${spots.map(([k,x,y])=>`<button class="gopt" data-v="${k}" aria-label="${D.cieNome(k)}" style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);min-width:0;min-height:0;padding:2px 6px;font-size:clamp(12px,1.5vw,18px)">${rotulo?D.cieNome(k):'?'}</button>`).join('')}</div>`;
+  D.planta=(rotulo=false)=>{
+    const figura=`<svg viewBox="0 0 240 280" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M120 196V85" fill="none" stroke="#2e7d32" stroke-width="12"/><path d="M120 150Q54 144 50 96q49-5 70 42M120 128q64-2 69-52-44-3-69 39" fill="#66bb6a"/><circle cx="120" cy="58" r="20" fill="#ffca28"/><circle cx="96" cy="55" r="16" fill="#f48fb1"/><circle cx="144" cy="55" r="16" fill="#f48fb1"/><circle cx="120" cy="32" r="16" fill="#f48fb1"/><path d="M120 174q16-8 29 1 6 17-13 27-14-10-16-28z" fill="#ef5350"/><path d="M120 196v44m0-20-39 36m39-30 40 31m-40-18-16 33m16-32 19 32" fill="none" stroke="#8d6e63" stroke-width="6"/><path d="M20 197h200"/></g></svg>`;
+    return sobre(figura,[['raiz',49,89],['caule',48,54],['folha',24,39],['flor',50,16],['fruta',60,68]],rotulo,320,320);
+  };
+  D.corpoPartes=(rotulo=false)=>{
+    const figura=`<svg viewBox="0 0 200 270" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="39" r="30" fill="#ffccaa"/><circle cx="89" cy="35" r="2"/><circle cx="111" cy="35" r="2"/><path d="M91 53q9 7 18 0" fill="none" stroke-width="2"/><rect x="72" y="73" width="56" height="91" rx="17" fill="#90caf9"/><path d="M72 91L29 150m99-59 43 59M84 163l-23 82m55-82 23 82" fill="none" stroke="#ffccaa" stroke-width="22"/></g></svg>`;
+    return sobre(figura,[['cabeca',51,15],['tronco',51,44],['braco',15,51],['perna',70,87]],rotulo,280,360);
+  };
+  D.sombra=(hora='manha',rotulo=false)=>{
+    if(typeof hora==='boolean'){rotulo=hora;hora='manha';}
+    const cedo=hora!=='tarde',solX=cedo?35:245,alvoX=cedo?206:74;
+    const figura=`<svg viewBox="0 0 280 190" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 162h264"/><circle cx="${solX}" cy="36" r="20" fill="#ffca28"/><path d="M140 162V48" stroke="#8d6e63" stroke-width="14"/><path d="M140 162L${alvoX} 172" stroke="#78909c" stroke-width="15"/></g></svg>`;
+    return sobre(figura,[['sol',cedo?13:87,19],['poste',50,54],['sombra',cedo?78:22,89]],rotulo,400,275);
+  };
+});
