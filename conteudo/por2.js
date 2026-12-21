@@ -143,4 +143,8 @@ window.TRILHA_CONTEUDO.push(api => {
   MOD(2,'Módulo 5 · Sons nasais e dígrafos',[mn2p,til2p,lh2p,ch2p],'por');
 
   // M6 · Encontros (CFP2 B3, B5, B8)
+  const bl2p=ort('bl2p','BL, CL e FL',6,[
+    ['blusa','bl',['b','br'],'A ___ É ROSA.'],['clipe','cl',['c','cr'],'O ___ PRENDE PAPÉIS.'],
+    ['flor','fl',['f','fr'],'A ___ NASCEU.'],['globo','gl',['g','gr'],'O ___ MOSTRA A TERRA.'],
+    ['planta','pl',['p','pr'],'A ___ CRESCEU.']]);
 });
