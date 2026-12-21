@@ -2,8 +2,9 @@
 
 App de matemática no estilo Duolingo para o **1º ao 5º ano**, alinhado à BNCC. Ele roda no PC do laboratório (monitor 23", 1920×1080) e no celular, em casa. Funciona sem internet depois da primeira visita (PWA).
 
-**Língua Portuguesa, 1º ano:** 9 módulos, 36 unidades e 180 fases de alfabetização, conforme `docs/PLANO-PORTUGUES.md`. Na página inicial, escolha **Português → 1º ano**. Do 3º ao 9º ano de Português ainda não há trilha.
+**Língua Portuguesa, 1º ano:** 9 módulos, 36 unidades e 180 fases de alfabetização, conforme `docs/PLANO-PORTUGUES.md`. Na página inicial, escolha **Português → 1º ano**. Do 6º ao 9º ano de Português ainda não há trilha.
 **Língua Portuguesa, 2º ano:** mais 9 módulos, 36 unidades e 180 fases de ortografia, sílabas, pontuação e sentido das palavras. Escolha **Português → 2º ano**.
+**Língua Portuguesa, 3º ao 5º ano:** cada ano tem 9 módulos, 36 unidades e 180 fases, seguindo a ordem e os IDs de `docs/PLANO-PORTUGUES.md`. Escolha o ano na seção **Português**.
 
 | Disciplina / ano | Módulos | Unidades | Fases |
 | --- | --- | --- | --- |
@@ -37,6 +38,7 @@ Cada módulo tem **4 unidades × 5 fases = 20 fases** (45 módulos, 180 unidades
 - `index.html`: motor (trilha, fila, ciclo de resposta, recompensa, progresso) e os módulos 1 a 5 do 1º ano, que têm mecânicas próprias (ligar frutas, separar em caixas, colar de contas...).
 - `conteudo/desenhos.js`: todos os desenhos em SVG (relógio, cédulas e moedas, frações, material dourado, malha, plano cartesiano, gráficos, sólidos, balança, dado...).
 - `conteudo/figuras.js`: 149 figuras próprias/reutilizadas para alfabetização (`D.fig`), cartões de sílabas e letras, leitura e balões. Carregado depois dos arquivos antigos e antes de Português; os nomes das funções ficam estáveis para a futura identidade visual.
+- `conteudo/por3.js`, `conteudo/por4.js` e `conteudo/por5.js`: trilhas de Português do 3º ao 5º ano, com 36 unidades por ano.
 - `conteudo/por1.js`: as 36 unidades de Português, na ordem e com os IDs do plano. Usa `familia()` e o padrão de ortografia do modelo testado, com os tipos existentes `opc` e `conta`.
 - `conteudo/por2.js`: as 36 unidades do 2º ano, na ordem e com os IDs do plano.
 - `conteudo/extra1.js` a `extra5.js`: unidades que completam cada módulo até 4 unidades.
@@ -55,8 +57,12 @@ node testes/fuzz.mjs      # gera milhares de questões e confere se estão bem f
 node testes/audio.mjs     # confere fala e informação disponível na tela
 node testes/portugues.mjs # IDs, ordem, módulos, figuras e paridade p/s do 1º ano
 node testes/portugues2.mjs # mesmas verificações para o 2º ano
+node testes/portugues3.mjs # IDs, ordem e questões do 3º ano
+node testes/portugues4.mjs # IDs, ordem e questões do 4º ano
+node testes/portugues5.mjs # IDs, ordem e questões do 5º ano
 DISC=por ANO=1 node testes/jogador.mjs # 180 fases de Português no PC e no celular
 DISC=por ANO=2 node testes/jogador.mjs # 180 fases do 2º ano no PC e no celular
+DISC=por ANO=3,4,5 node testes/jogador.mjs # três anos no PC e no celular
 ```
 
 No PowerShell, defina as variáveis antes do comando: `$env:N='200'; node testes/fuzz.mjs` e `$env:DISC='por'; $env:ANO='1'; node testes/jogador.mjs`.
