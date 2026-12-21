@@ -103,6 +103,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['EU LEIO.','EU é pronome pessoal?','reto',['oblíquo','de tratamento']],['ELA ME VIU.','ME é pronome pessoal?','oblíquo',['reto','de tratamento']],['VOCÊ CHEGOU.','VOCÊ é pronome?','de tratamento',['oblíquo','possessivo']],['NÓS ESTUDAMOS.','NÓS é pronome pessoal?','reto',['oblíquo','demonstrativo']]]],
       ['pos5p','Pronomes possessivos','EF35LP14','Pronomes possessivos indicam posse.',[
         ['MEU LIVRO','Qual palavra indica posse?','MEU',['LIVRO','O']],['NOSSA CASA','Qual palavra indica posse?','NOSSA',['CASA','A']],['TEU CADERNO','Qual palavra indica posse?','TEU',['CADERNO','UM']],['SUAS IDEIAS','Qual palavra indica posse?','SUAS',['IDEIAS','AS']]]],
+      ['dem5p','Demonstrativos e indefinidos','EF35LP14','Demonstrativos situam; indefinidos indicam algo de modo vago.',[
+        ['ESTE LIVRO','ESTE é pronome?','demonstrativo',['indefinido','possessivo']],['ALGUM LIVRO','ALGUM é pronome?','indefinido',['demonstrativo','pessoal']],['AQUELA CASA','AQUELA é pronome?','demonstrativo',['possessivo','indefinido']],['NINGUÉM VEIO.','NINGUÉM é pronome?','indefinido',['demonstrativo','possessivo']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
