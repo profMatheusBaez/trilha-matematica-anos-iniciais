@@ -4,6 +4,7 @@ const FILES = ['./', './index.html', './manifest.webmanifest', './icone.svg', '.
 FILES.push('./conteudo/figuras.js', './conteudo/por1.js');
 FILES.push('./conteudo/por2.js');
 FILES.push('./conteudo/por3.js');
+FILES.push('./conteudo/por4.js');
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
