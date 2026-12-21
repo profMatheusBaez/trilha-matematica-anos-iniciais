@@ -75,6 +75,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['PEIXES','Qual coletivo indica um grupo de peixes?','CARDUME',['ENXAME','ALCATEIA']],['LOBOS','Qual coletivo indica um grupo de lobos?','ALCATEIA',['CARDUME','REBANHO']],['ABELHAS','Qual coletivo indica um grupo de abelhas?','ENXAME',['CARDUME','ALCATEIA']],['ILHAS','Qual coletivo indica um grupo de ilhas?','ARQUIPÉLAGO',['ENXAME','REBANHO']]]],
       ['xch5p','X e CH','EF05LP01','Observe a escrita convencional com X ou CH.',[
         ['CHUVA','Qual grafia é correta?','CHUVA',['XUVA','CHUFA']],['XÍCARA','Qual grafia é correta?','XÍCARA',['CHÍCARA','XICARA']],['CHAVE','Qual grafia é correta?','CHAVE',['XAVE','CHAVI']],['PEIXE','Qual grafia é correta?','PEIXE',['PEICHE','PEIXI']]]],
+      ['sx5p','Sons do X','EF05LP01','A letra X pode representar diferentes sons.',[
+        ['XÍCARA','Em XÍCARA, X tem som de?','CH',['Z','S']],['EXAME','Em EXAME, X tem som de?','Z',['CH','S']],['TÁXI','Em TÁXI, X tem som de?','KS',['CH','Z']],['MÁXIMO','Em MÁXIMO, X tem som de?','S',['Z','KS']]]]
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
