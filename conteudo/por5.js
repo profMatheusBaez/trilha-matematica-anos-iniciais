@@ -98,6 +98,10 @@ window.TRILHA_CONTEUDO.push(api => {
       ['nml5p','Tipos de numeral','EF05LP01','Cardinal indica quantidade; ordinal, ordem; multiplicativo, múltiplo; fracionário, parte.',[
         ['DOIS LIVROS','DOIS é numeral?','cardinal',['ordinal','fracionário']],['SEGUNDO LUGAR','SEGUNDO é numeral?','ordinal',['cardinal','multiplicativo']],['O DOBRO','DOBRO é numeral?','multiplicativo',['ordinal','fracionário']],['METADE','METADE é numeral?','fracionário',['cardinal','ordinal']]]]
     ]],
+    ['Pronomes',[
+      ['pes5p','Pronomes pessoais','EF05LP06','Pronome pessoal reto pode ser sujeito; oblíquo complementa o verbo; tratamento se dirige a alguém.',[
+        ['EU LEIO.','EU é pronome pessoal?','reto',['oblíquo','de tratamento']],['ELA ME VIU.','ME é pronome pessoal?','oblíquo',['reto','de tratamento']],['VOCÊ CHEGOU.','VOCÊ é pronome?','de tratamento',['oblíquo','possessivo']],['NÓS ESTUDAMOS.','NÓS é pronome pessoal?','reto',['oblíquo','demonstrativo']]]],
+    ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
 });
