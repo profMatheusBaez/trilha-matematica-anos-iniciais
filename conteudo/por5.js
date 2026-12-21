@@ -85,6 +85,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['CIDADÃO','Qual é o plural de CIDADÃO?','CIDADÃOS',['CIDADÃES','CIDADÕES']],['PAPEL','Qual é o plural de PAPEL?','PAPÉIS',['PAPELS','PAPELES']],['BEIJA-FLOR','Qual é o plural de BEIJA-FLOR?','BEIJA-FLORES',['BEIJAS-FLOR','BEIJAS-FLORES']],['GUARDA-CHUVA','Qual é o plural de GUARDA-CHUVA?','GUARDA-CHUVAS',['GUARDAS-CHUVA','GUARDAS-CHUVAS']]]],
       ['gra5p','Grau do substantivo','EF05LP01','Aumentativo e diminutivo expressam tamanho ou afeto.',[
         ['CASINHA','CASINHA está em qual grau?','diminutivo',['aumentativo','normal']],['CASARÃO','CASARÃO está em qual grau?','aumentativo',['diminutivo','normal']],['LIVRINHO','LIVRINHO está em qual grau?','diminutivo',['aumentativo','normal']],['LIVRÃO','LIVRÃO está em qual grau?','aumentativo',['diminutivo','normal']]]],
+      ['sc5p','-AM, -ÃO e SC','EF05LP01','Observe o tempo verbal e a escrita das palavras.',[
+        ['ONTEM ELES CANTARAM.','Qual terminação indica passado?','-AM',['-ÃO','SC']],['AMANHÃ ELES CANTARÃO.','Qual terminação indica futuro?','-ÃO',['-AM','SC']],['NASCER','Qual sequência completa NA__ER?','SC',['SS','S']],['PISCINA','Qual sequência completa PI__INA?','SC',['SS','S']]]]
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
