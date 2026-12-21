@@ -173,4 +173,9 @@ window.TRILHA_CONTEUDO.push(api => {
     return Q(p,{pic:D.balao(f+' __'),opts:shuffle(['.','?','!']).map(x=>O(x,x)),ans,cls:'txt',ok:f+ans,dica:`Esta frase expressa ${tipo}.`,ajuda:'. conta · ? pergunta · ! exclama'});
   });
   const FALANTES=[['Tuca','A BOLA ROLOU.'],['Bia','ONDE ESTÁ A PIPA?'],['Léo','QUE DIA LINDO!']];
+  const fal2p=U2('fal2p','Quem fala?','EF02LP09',7,[S('O travessão mostra que alguém começou a falar.',D.balao('— OI, BIA!','Tuca')),S('No diálogo, cada fala pode ter um travessão.',LE('— OI! — DISSE TUCA.'))],l=>{
+    const [quem,fala]=pick(FALANTES),ans=quem;
+    const texto=l===1?D.balao('— '+fala,quem):LE(FALANTES.map(x=>`${x[0]}: — ${x[1]}`).join('  ·  '));
+    return Q(l===1?'Quem fala no balão?':`Quem disse: “${fala}”?`,{pic:texto,opts:shuffle(FALANTES.map(x=>x[0])).map(x=>O(x,x)),ans,cls:'txt',ok:`${quem}: — ${fala}`,dica:'Procure a fala ao lado do nome.',ajuda:l===1?LE(quem):''});
+  });
 });
