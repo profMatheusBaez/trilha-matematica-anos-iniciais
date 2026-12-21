@@ -116,4 +116,7 @@ window.TRILHA_CONTEUDO.push(api => {
     ['cenoura','ce',['se','çe'],'A ___ É LARANJA.'],['cidade','ci',['si','çi'],'A ___ TEM RUAS.'],
     ['poço','ço',['co','so'],'O ___ TEM ÁGUA.'],['laço','ço',['co','so'],'O ___ É ROSA.'],
     ['taça','ça',['ca','sa'],'A ___ CAIU.']]);
+  const sz2p=ort('sz2p','S e Z',4,[
+    ['zebra','z',['s','x'],'A ___ TEM LISTRAS.'],['zíper','z',['s','x'],'O ___ FECHOU.'],
+    ['casa','s',['z','ss'],'A ___ TEM TELHADO.'],['rosa','s',['z','ss'],'A ___ TEM ESPINHOS.']]);
 });
