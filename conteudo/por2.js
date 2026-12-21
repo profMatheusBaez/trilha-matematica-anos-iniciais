@@ -164,4 +164,8 @@ window.TRILHA_CONTEUDO.push(api => {
 
   // M7 · Acento e pontuação (CFP2 B12 p.104–107)
   const ACENTOS=[['pássaro','passaro','pâssaro'],['lâmpada','lampada','lámpada'],['árvore','arvore','ârvore'],['rádio','radio','râdio'],['xícara','xicara','xîcara'],['pão','pao','pâo']];
+  const ace2p=U2('ace2p','Acento agudo e circunflexo','EF02LP05',7,[S('PÁSSARO tem acento agudo em Á.',PIC('pássaro')+LE('PÁSSARO')),S('LÂMPADA tem acento circunflexo em Â.',PIC('lâmpada')+LE('LÂMPADA'))],l=>{
+    const [n,e1,e2]=pick(ACENTOS);return Q(l===4?`Bia viu um(a) ${n.toUpperCase()}. Qual grafia completa a frase?`:'Qual escrita combina com o desenho?',{pic:PIC(n),opts:opts(n,[e1,e2]),ans:n,cls:'txt',ok:n.toUpperCase(),dica:`Compare o acento de ${n.toUpperCase()}.`,ajuda:LE(n)});
+  });
+  const PONTOS=[['A BOLA ROLOU','.','conta algo'],['O GATO DORMIU','.','conta algo'],['ONDE ESTÁ O PATO','?','pergunta'],['QUEM PEGOU A PIPA','?','pergunta'],['QUE FLOR LINDA','!','admiração'],['VIVA, GANHAMOS','!','alegria']];
 });
