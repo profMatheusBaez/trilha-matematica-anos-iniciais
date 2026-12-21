@@ -118,5 +118,87 @@ window.TRILHA_CONTEUDO.push(api => {
   ]);
   MOD(4,'Módulo 3 · Pontuação',[pon4p,fal4p,vir4p,tfr4p],'por');
 
+
+  /* Módulo 4 · CFP4 B3–B4 p.39–56 */
+  const gj4p=grafia('gj4p','G ou J',4,'EF04LP01','O som parecido pode ser escrito com G ou J.',[
+    ['gelo','jelo','guelo','O ___ DERRETEU.'],
+    ['girafa','jirafa','guirafa','A ___ É ALTA.'],
+    ['janela','ganela','janella','A ___ ABRIU.'],
+    ['jegue','gegue','jêgue','O ___ CAMINHOU.']
+  ]);
+  const cc4p=grafia('cc4p','C ou Ç',4,'EF04LP01','A cedilha muda o som do C antes de A, O e U.',[
+    ['cenoura','çenoura','senoura','A ___ É LARANJA.'],
+    ['cidade','çidade','sidade','A ___ TEM RUAS.'],
+    ['poço','poco','poso','O ___ TEM ÁGUA.'],
+    ['taça','taca','tasa','A ___ CAIU.']
+  ]);
+  const sz4p=grafia('sz4p','S com som de Z',4,'EF04LP01','Entre vogais, um S pode ter som de Z.',[
+    ['casa','cassa','caza','A ___ TEM PORTA.'],
+    ['mesa','messa','meza','A ___ É DE MADEIRA.'],
+    ['rosa','rossa','roza','A ___ FLORESCEU.'],
+    ['asa','assa','aza','A ___ DO PÁSSARO MEXEU.']
+  ]);
+  const rr4p=grafia('rr4p','R ou RR',4,'EF04LP01','Entre vogais, RR conserva o som forte do R inicial.',[
+    ['carro','caro','calro','O ___ PAROU.'],
+    ['arara','arrara','alara','A ___ VOOU.'],
+    ['vassoura','vassourra','vassoula','A ___ VARREU.'],
+    ['rato','rrato','lato','O ___ CORREU.']
+  ]);
+  MOD(4,'Módulo 4 · Ortografia',[gj4p,cc4p,sz4p,rr4p],'por');
+
+  /* Módulo 5 · CFP4 B4–B5 p.47–70 */
+  const pc4p=escolha('pc4p','Tipos de substantivo',5,'EF04LP02','Substantivo pode ser próprio, comum, simples ou composto.',[
+    ['BIA','BIA é nome próprio ou comum?','próprio',['comum','coletivo']],
+    ['GATO','GATO é nome próprio ou comum?','comum',['próprio','coletivo']],
+    ['GUARDA-CHUVA','GUARDA-CHUVA é simples ou composto?','composto',['simples','próprio']],
+    ['BOLA','BOLA é simples ou composto?','simples',['composto','próprio']]
+  ]);
+  const col4p=escolha('col4p','Coletivos',5,'EF04LP02','Um coletivo dá nome a um grupo.',[
+    ['PEIXES','Qual coletivo nomeia um grupo de peixes?','cardume',['alcateia','enxame']],
+    ['ABELHAS','Qual coletivo nomeia um grupo de abelhas?','enxame',['cardume','rebanho']],
+    ['LOBOS','Qual coletivo nomeia um grupo de lobos?','alcateia',['cardume','enxame']],
+    ['PÁSSAROS','Qual coletivo pode nomear um grupo de pássaros?','bando',['cardume','alcateia']]
+  ]);
+  const gen4p=escolha('gen4p','Gênero do substantivo',5,'EF04LP02','Alguns nomes mudam de forma no feminino.',[
+    ['GATO','Qual é o feminino de GATO?','gata',['gatos','gatão']],
+    ['PATO','Qual é o feminino de PATO?','pata',['patos','patão']],
+    ['CAVALO','Qual é o feminino de CAVALO?','égua',['cavala','cavalo']],
+    ['LEÃO','Qual é o feminino de LEÃO?','leoa',['leões','leão']]
+  ]);
+  const num4p=escolha('num4p','Plurais',5,'EF04LP02','O plural pode mudar o fim da palavra.',[
+    ['UM PÃO → DOIS ?','Qual é o plural de PÃO?','pães',['pãos','pões']],
+    ['UM LEÃO → DOIS ?','Qual é o plural de LEÃO?','leões',['leãos','leães']],
+    ['UM ANEL → DOIS ?','Qual é o plural de ANEL?','anéis',['anels','aneleis']],
+    ['UMA FLOR → DUAS ?','Qual é o plural de FLOR?','flores',['flors','florões']]
+  ]);
+  MOD(4,'Módulo 5 · Substantivo',[pc4p,col4p,gen4p,num4p],'por');
+
+  /* Módulo 6 · CFP4 B5–B6 p.66–81 */
+  const gsu4p=escolha('gsu4p','Aumentativo e diminutivo',6,'EF04LP02','Aumentativo sugere tamanho grande; diminutivo, pequeno.',[
+    ['BOLA PEQUENA','Qual é o diminutivo de BOLA?','bolinha',['bolona','bolas']],
+    ['GATO GRANDE','Qual é o aumentativo de GATO?','gatão',['gatinho','gatos']],
+    ['CASA PEQUENA','Qual é o diminutivo de CASA?','casinha',['casarão','casas']],
+    ['CASA GRANDE','Qual é o aumentativo de CASA?','casarão',['casinha','casas']]
+  ]);
+  const sin4p=escolha('sin4p','Sinônimo e antônimo',6,'EF04LP03','Sinônimo tem sentido parecido; antônimo, contrário.',[
+    ['FELIZ','Qual sinônimo de FELIZ?','alegre',['triste','bravo']],
+    ['RÁPIDO','Qual sinônimo de RÁPIDO?','veloz',['lento','parado']],
+    ['GRANDE','Qual antônimo de GRANDE?','pequeno',['enorme','gigante']],
+    ['QUENTE','Qual antônimo de QUENTE?','frio',['morno','aquecido']]
+  ]);
+  const gad4p=escolha('gad4p','Grau do adjetivo',6,'EF04LP03','Comparar e intensificar são modos de variar o adjetivo.',[
+    ['BIA É ALTA. LIA TAMBÉM.','Qual frase compara as duas?','Bia é tão alta quanto Lia.',['Bia é muito alta.','Bia é alta.']],
+    ['LÉO É ALTO. DAVI É MAIS ALTO.','Qual frase expressa a comparação?','Davi é mais alto que Léo.',['Davi é altíssimo.','Davi é alto.']],
+    ['A BOLA É MUITO GRANDE.','Qual forma intensifica GRANDE?','enorme',['pequena','menor']],
+    ['A CASA É MUITO BONITA.','Qual forma intensifica BONITA?','belíssima',['bela','menos bela']]
+  ]);
+  const nml4p=escolha('nml4p','Numerais',6,'EF04LP03','Numeral pode indicar quantidade, ordem ou multiplicação.',[
+    ['TRÊS BOLAS','TRÊS indica quantidade ou ordem?','quantidade',['ordem','dobro']],
+    ['TERCEIRO LUGAR','TERCEIRO indica quantidade ou ordem?','ordem',['quantidade','metade']],
+    ['DOBRO DE DUAS BOLAS','DOBRO indica qual ideia?','multiplicar por dois',['dividir por dois','ordem']],
+    ['METADE DE SEIS BOLAS','METADE indica qual ideia?','dividir por dois',['multiplicar por dois','ordem']]
+  ]);
+  MOD(4,'Módulo 6 · Grau e adjetivo',[gsu4p,sin4p,gad4p,nml4p],'por');
+
   /* Unidades na ordem do plano. */
 });
