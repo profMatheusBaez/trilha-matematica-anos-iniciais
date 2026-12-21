@@ -156,4 +156,12 @@ window.TRILHA_CONTEUDO.push(api => {
     ['sol','ol',['ou','o'],'O ___ BRILHOU.'],['anel','el',['eu','e'],'O ___ É DOURADO.'],
     ['funil','il',['iu','i'],'O ___ ESTÁ NA COZINHA.'],['pulga','ul',['u','lu'],'A ___ PULOU.'],
     ['degrau','au',['al','a'],'O ___ É ALTO.'],['chapéu','éu',['él','eu'],'O ___ CAIU.']]);
+  const ge2p=ort('ge2p','GE, GI, JE e JI',6,[
+    ['gelo','ge',['je','gue'],'O ___ DERRETEU.'],['girafa','gi',['ji','gui'],'A ___ É ALTA.'],
+    ['jegue','je',['ge','jê'],'O ___ CAMINHOU.'],['jipe','ji',['gi','je'],'O ___ PAROU.']]);
+  MOD(2,'Módulo 6 · Encontros',[bl2p,br2p,al2p,ge2p],'por');
+
+
+  // M7 · Acento e pontuação (CFP2 B12 p.104–107)
+  const ACENTOS=[['pássaro','passaro','pâssaro'],['lâmpada','lampada','lámpada'],['árvore','arvore','ârvore'],['rádio','radio','râdio'],['xícara','xicara','xîcara'],['pão','pao','pâo']];
 });
