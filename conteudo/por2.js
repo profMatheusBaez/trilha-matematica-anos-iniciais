@@ -90,4 +90,8 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   // M3 · Sons parecidos (CFP2 B3, B6, B9)
+  const pb2p=ort('pb2p','P/B, T/D e F/V',3,[
+    ['pato','p',['b','t'],'O ___ NADA.'],['bola','b',['p','d'],'A ___ ROLA.'],
+    ['tatu','t',['d','p'],'O ___ CAVA.'],['dado','d',['t','b'],'O ___ CAIU.'],
+    ['foca','f',['v','p'],'A ___ NADA.'],['vaca','v',['f','b'],'A ___ PASTA.']]);
 });
