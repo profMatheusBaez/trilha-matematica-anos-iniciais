@@ -43,6 +43,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['PAI','O encontro AI de PAI é?','ditongo decrescente',['ditongo crescente','hiato']],['QUASE','O encontro UA de QUASE é?','ditongo crescente',['ditongo decrescente','hiato']],['MÃE','O encontro ÃE de MÃE é?','ditongo nasal',['ditongo oral','hiato']],['BOI','O encontro OI de BOI é?','ditongo oral',['ditongo nasal','hiato']]]],
       ['hia5p','Hiato e tritongo','EF05LP01','Hiato separa vogais; tritongo reúne três sons vocálicos na mesma sílaba.',[
         ['SA-Í-DA','Em SAÍDA, A e Í formam?','hiato',['ditongo','tritongo']],['LU-A','Em LUA, U e A formam?','hiato',['ditongo','tritongo']],['U-RU-GUAI','Em URUGUAI, UAI forma?','tritongo',['hiato','ditongo']],['PA-RA-GUAI','Em PARAGUAI, UAI forma?','tritongo',['hiato','ditongo']]]],
+      ['dig5p','Dígrafo e encontro consonantal','EF05LP01','No dígrafo, duas letras representam um som.',[
+        ['CHAVE','CH de CHAVE é?','dígrafo',['encontro consonantal','hiato']],['PRATO','PR de PRATO é?','encontro consonantal',['dígrafo','ditongo']],['NINHO','NH de NINHO é?','dígrafo',['encontro consonantal','ditongo']],['FLOR','FL de FLOR é?','encontro consonantal',['dígrafo','hiato']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
