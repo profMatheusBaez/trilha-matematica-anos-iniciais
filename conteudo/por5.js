@@ -95,6 +95,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['BRASIL','Quem nasce no Brasil é?','brasileiro',['português','argentino']],['PORTUGAL','Quem nasce em Portugal é?','português',['brasileiro','francês']],['FRANÇA','Quem nasce na França é?','francês',['espanhol','português']],['ARGENTINA','Quem nasce na Argentina é?','argentino',['brasileiro','italiano']]]],
       ['gad5p','Grau do adjetivo','EF05LP01','O comparativo compara; o superlativo intensifica uma qualidade.',[
         ['ANA É MAIS ALTA QUE BIA.','A frase expressa qual grau?','comparativo',['superlativo','positivo']],['ANA É ALTÍSSIMA.','A frase expressa qual grau?','superlativo',['comparativo','positivo']],['O CÉU É AZUL.','A frase expressa qual grau?','positivo',['superlativo','comparativo']],['LEO É TÃO RÁPIDO QUANTO RUI.','A frase expressa qual grau?','comparativo',['superlativo','positivo']]]],
+      ['nml5p','Tipos de numeral','EF05LP01','Cardinal indica quantidade; ordinal, ordem; multiplicativo, múltiplo; fracionário, parte.',[
+        ['DOIS LIVROS','DOIS é numeral?','cardinal',['ordinal','fracionário']],['SEGUNDO LUGAR','SEGUNDO é numeral?','ordinal',['cardinal','multiplicativo']],['O DOBRO','DOBRO é numeral?','multiplicativo',['ordinal','fracionário']],['METADE','METADE é numeral?','fracionário',['cardinal','ordinal']]]]
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
