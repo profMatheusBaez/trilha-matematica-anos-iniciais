@@ -197,4 +197,9 @@ window.TRILHA_CONTEUDO.push(api => {
     return Q(l===4?`Complete a frase: ${l%2?'A':'O'} ___ correu. Pense em ${mas.toUpperCase()}.`:`Qual é a forma ${l%2?'feminina':'masculina'} de ${l%2?mas.toUpperCase():fem.toUpperCase()}?`,{pic:l===1?PIC(mas):LE(ex),opts:opts(ans,alternativas),ans,cls:'txt',ok:ex,dica:`Compare ${mas.toUpperCase()} e ${fem.toUpperCase()}.`,ajuda:LE(ex)});
   });
   const PLURAIS=[['gato','gatos'],['pato','patos'],['bola','bolas'],['flor','flores'],['pão','pães'],['leão','leões']];
+  const num2p=U2('num2p','Singular e plural','EF02LP11',8,[S('Uma bola; duas bolas.',PIC('bola')+LE('bola · bolas')),S('O plural indica mais de um.',LE('uma flor · duas flores'))],l=>{
+    const [sing,pl]=pick(PLURAIS),ans=l%2?pl:sing,er=l%2?[sing,sing+'es',sing+'s']:[pl,pl+'s',sing+'s'];
+    return Q(l===4?`Complete: ${l%2?'DUAS':'UMA'} ___.`:`Qual forma indica ${l%2?'mais de um':'um só'}?`,{pic:l===1?PIC(sing):LE(`${sing} · ${pl}`),opts:opts(ans,er),ans,cls:'txt',ok:`${sing.toUpperCase()} → ${pl.toUpperCase()}`,dica:`Um: ${sing}. Mais de um: ${pl}.`,ajuda:LE(`${sing} · ${pl}`)});
+  });
+  const GRAUS=[['gato','gatinho','gatão'],['bola','bolinha','bolona'],['casa','casinha','casarão'],['pato','patinho','patão']];
 });
