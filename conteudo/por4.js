@@ -200,5 +200,87 @@ window.TRILHA_CONTEUDO.push(api => {
   ]);
   MOD(4,'Módulo 6 · Grau e adjetivo',[gsu4p,sin4p,gad4p,nml4p],'por');
 
+
+  /* Módulo 7 · CFP4 B7 p.91–96, B6 p.81–87 */
+  const pre4p=escolha('pre4p','Pronome pessoal reto',7,'EF04LP06','Pronome pessoal pode substituir o nome de quem participa da fala.',[
+    ['BIA PULOU. ? PULOU.','Qual pronome substitui BIA?','Ela',['Ele','Nós']],
+    ['LÉO CANTOU. ? CANTOU.','Qual pronome substitui LÉO?','Ele',['Ela','Nós']],
+    ['BIA E LÉO CORRERAM. ? CORRERAM.','Qual pronome substitui os dois?','Eles',['Ele','Ela']],
+    ['EU E BIA BRINCAMOS. ? BRINCAMOS.','Qual pronome substitui o grupo?','Nós',['Eles','Eu']]
+  ]);
+  const pob4p=escolha('pob4p','Pronome pessoal oblíquo',7,'EF04LP06','Pronomes como ME e TE podem completar o sentido do verbo.',[
+    ['BIA VIU A MIM. BIA ? VIU.','Qual pronome substitui A MIM?','me',['te','nos']],
+    ['EU VI VOCÊ. EU ? VI.','Qual pronome substitui VOCÊ?','te',['me','nos']],
+    ['LÉO CHAMOU A NÓS. LÉO ? CHAMOU.','Qual pronome substitui A NÓS?','nos',['me','te']],
+    ['BIA ME AJUDOU','Qual palavra substitui A MIM?','me',['ela','eu']]
+  ]);
+  const ptr4p=escolha('ptr4p','Pronome de tratamento',7,'EF04LP06','A forma de tratamento depende da pessoa e da situação.',[
+    ['AMIGO DA TURMA','Qual forma de tratamento cabe em conversa informal?','você',['Vossa Excelência','senhor']],
+    ['DIRETORA DA ESCOLA','Qual tratamento respeitoso cabe ao falar com ela?','senhora',['ele','eles']],
+    ['JUIZ EM ATO FORMAL','Qual tratamento formal é usado?','Vossa Excelência',['você','tu']],
+    ['PESSOA MAIS VELHA','Qual forma de tratamento respeitoso cabe?','senhor',['ele','eles']]
+  ]);
+  const lu4p=grafia('lu4p','L/U e QU/GU',7,'EF04LP01','Veja a escrita de L, U, QU e GU em cada palavra.',[
+    ['anel','aneu','anelu','O ___ BRILHOU.'],
+    ['degrau','degral','degrao','O ___ É ALTO.'],
+    ['queijo','gueijo','qeijo','O ___ DERRETEU.'],
+    ['guitarra','quitarra','güitarra','A ___ TEM CORDAS.']
+  ]);
+  MOD(4,'Módulo 7 · Pronomes',[pre4p,pob4p,ptr4p,lu4p],'por');
+
+  /* Módulo 8 · CFP4 B8 p.100–116 */
+  const ver4p=escolha('ver4p','Verbo e tempo',8,'EF04LP07','O verbo pode indicar passado, presente ou futuro.',[
+    ['ONTEM BIA CANTOU','Quando aconteceu a ação?','passado',['presente','futuro']],
+    ['HOJE BIA CANTA','Quando acontece a ação?','presente',['passado','futuro']],
+    ['AMANHÃ BIA CANTARÁ','Quando acontecerá a ação?','futuro',['passado','presente']],
+    ['ONTEM LÉO CORREU','Quando aconteceu a ação?','passado',['presente','futuro']]
+  ]);
+  const c1v4p=escolha('c1v4p','Verbos terminados em -AR',8,'EF04LP07','CANTAR é verbo terminado em -AR. Sua forma muda com o tempo.',[
+    ['HOJE EU ___','Qual forma de CANTAR completa no presente?','canto',['cantei','cantarei']],
+    ['ONTEM EU ___','Qual forma de CANTAR completa no passado?','cantei',['canto','cantarei']],
+    ['AMANHÃ EU ___','Qual forma de CANTAR completa no futuro?','cantarei',['canto','cantei']],
+    ['HOJE NÓS ___','Qual forma de CANTAR concorda com NÓS?','cantamos',['canto','cantam']]
+  ]);
+  const c2v4p=escolha('c2v4p','Verbos -ER e -IR',8,'EF04LP07','CORRER termina em -ER. PARTIR termina em -IR.',[
+    ['HOJE EU ___','Qual forma de CORRER completa no presente?','corro',['corri','correrei']],
+    ['ONTEM EU ___','Qual forma de CORRER completa no passado?','corri',['corro','correrei']],
+    ['HOJE EU ___','Qual forma de PARTIR completa no presente?','parto',['parti','partirei']],
+    ['ONTEM EU ___','Qual forma de PARTIR completa no passado?','parti',['parto','partirei']]
+  ]);
+  const am4p=escolha('am4p','-AM, -ÃO, A e HÁ',8,'EF04LP01','-AM costuma marcar passado; -ÃO pode marcar futuro. HÁ pode indicar tempo passado.',[
+    ['ONTEM ELES CANT__','Qual final completa a ação passada?','AM',['ÃO','A']],
+    ['AMANHÃ ELES CANTAR__','Qual final completa a ação futura?','ÃO',['AM','A']],
+    ['FAZ DOIS DIAS','Qual palavra indica tempo decorrido: ___ dois dias?','há',['a','à']],
+    ['DAQUI __ DOIS DIAS','Qual palavra indica tempo futuro?','a',['há','à']]
+  ]);
+  MOD(4,'Módulo 8 · Verbo',[ver4p,c1v4p,c2v4p,am4p],'por');
+
+  /* Módulo 9 · CFP4 B9 p.119–127 */
+  const suj4p=escolha('suj4p','Sujeito',9,'EF04LP05','Sujeito é de quem a frase fala.',[
+    ['O GATO DORMIU','Quem dormiu?','O GATO',['DORMIU','O']],
+    ['BIA PULOU','Quem pulou?','BIA',['PULOU','O']],
+    ['A BOLA ROLOU','O que rolou?','A BOLA',['ROLOU','A']],
+    ['LÉO E ANA CANTARAM','Quem cantou?','LÉO E ANA',['CANTARAM','ANA CANTARAM']]
+  ]);
+  const prd4p=escolha('prd4p','Predicado',9,'EF04LP05','Predicado conta algo sobre o sujeito.',[
+    ['O GATO DORMIU','O que se conta sobre o gato?','DORMIU',['O GATO','GATO']],
+    ['BIA PULOU ALTO','O que se conta sobre Bia?','PULOU ALTO',['BIA','ALTO']],
+    ['A BOLA ROLOU','O que se conta sobre a bola?','ROLOU',['A BOLA','BOLA']],
+    ['LÉO CANTOU BEM','O que se conta sobre Léo?','CANTOU BEM',['LÉO','BEM']]
+  ]);
+  const adv4p=escolha('adv4p','Advérbio',9,'EF04LP08','Advérbio pode indicar tempo, lugar ou modo.',[
+    ['BIA CHEGOU ONTEM','ONTEM indica tempo, lugar ou modo?','tempo',['lugar','modo']],
+    ['LÉO BRINCOU AQUI','AQUI indica tempo, lugar ou modo?','lugar',['tempo','modo']],
+    ['NINA CORREU DEPRESSA','DEPRESSA indica tempo, lugar ou modo?','modo',['tempo','lugar']],
+    ['DAVI SAIRÁ AMANHÃ','AMANHÃ indica tempo, lugar ou modo?','tempo',['lugar','modo']]
+  ]);
+  const pqe4p=escolha('pqe4p','Por que, porque, mas e mal',9,'EF04LP01','Cada forma tem função diferente na frase.',[
+    ['___ BIA FALTOU?','Qual forma inicia a pergunta?','Por que',['Porque','Porquê']],
+    ['BIA FALTOU ___ ESTAVA DOENTE.','Qual forma dá a explicação?','porque',['por que','porquê']],
+    ['EU QUERIA IR, ___ CHOVEU.','Qual palavra mostra oposição?','mas',['mais','mau']],
+    ['O GATO DORMIU ___.','Qual palavra indica o contrário de BEM?','mal',['mau','mais']]
+  ]);
+  MOD(4,'Módulo 9 · Oração e advérbio',[suj4p,prd4p,adv4p,pqe4p],'por');
+
   /* Unidades na ordem do plano. */
 });
