@@ -152,4 +152,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['dragão','dr',['d','dl'],'O ___ É DE FAZ DE CONTA.'],['fralda','fr',['f','fl'],'A ___ ESTÁ LIMPA.'],
     ['grilo','gr',['g','gl'],'O ___ SALTOU.'],['prato','pr',['p','pl'],'O ___ ESTÁ NA MESA.'],
     ['trem','tr',['t','tl'],'O ___ PARTIU.']]);
+  const al2p=ort('al2p','L ou U no fim da sílaba',6,[
+    ['sol','ol',['ou','o'],'O ___ BRILHOU.'],['anel','el',['eu','e'],'O ___ É DOURADO.'],
+    ['funil','il',['iu','i'],'O ___ ESTÁ NA COZINHA.'],['pulga','ul',['u','lu'],'A ___ PULOU.'],
+    ['degrau','au',['al','a'],'O ___ É ALTO.'],['chapéu','éu',['él','eu'],'O ___ CAIU.']]);
 });
