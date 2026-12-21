@@ -69,4 +69,8 @@ window.TRILHA_CONTEUDO.push(api => {
   MOD(2,'Módulo 1 · Alfabeto',[abc2p,voc2p,oab2p,nom2p],'por');
 
   // M2 · Sílabas (CFP2 B2 p.21, B12 p.99–100)
+  const sil2p=U2('sil2p','Separar sílabas','EF02LP02',2,[S('BOLA se separa em BO · LA.',PIC('bola')+D.palavra(['bo','la'])),S('Cada pedaço falado é uma sílaba.',D.palavra(['ca','sa']))],l=>{
+    const w=pick(PAL.filter(x=>x.s.length===(l<=2?2:l===3?3:4))), ans=w.s.join(' · '),e=[w.n.split('').join(' · '),w.s.slice(0,-1).join(' · ')+w.s.at(-1)].filter(x=>x!==ans);
+    return Q(`Como separar ${w.n.toUpperCase()} em sílabas?`,{pic:l===1?PIC(w.n):LE(w.n),opts:opts(ans,[...e,w.s.join('')]),ans,cls:'txt',ok:ans.toUpperCase(),dica:`Diga ${w.n.toUpperCase()} devagar, uma palma por parte.`,ajuda:l===1?D.palavra(w.s):''});
+  });
 });
