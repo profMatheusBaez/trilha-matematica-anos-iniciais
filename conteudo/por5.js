@@ -115,6 +115,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['EU CANTO.','CANTO está em qual modo?','indicativo',['subjuntivo','imperativo']],['QUE EU CANTE.','CANTE está em qual modo?','subjuntivo',['indicativo','imperativo']],['CANTE VOCÊ!','CANTE VOCÊ está em qual modo?','imperativo',['indicativo','subjuntivo']],['HOJE NÓS CANTAMOS.','CANTAMOS está em qual tempo?','presente',['futuro','pretérito perfeito']]]],
       ['irr5p','Verbos irregulares','EF05LP05','Verbos como pôr, ter, haver, ser e estar têm formas próprias.',[
         ['EU PONHO O LIVRO.','PONHO vem de qual verbo?','PÔR',['TER','HAVER']],['ELE TEM UM CÃO.','TEM vem de qual verbo?','TER',['SER','ESTAR']],['HÁ UM LIVRO AQUI.','HÁ vem de qual verbo?','HAVER',['TER','PÔR']],['NÓS SOMOS AMIGOS.','SOMOS vem de qual verbo?','SER',['ESTAR','HAVER']],['EU ESTOU AQUI.','ESTOU vem de qual verbo?','ESTAR',['SER','HAVER']]]],
+      ['ger5p','Gerúndio e particípio','EF05LP05','Gerúndio indica ação em curso; particípio aparece em tempos compostos.',[
+        ['ESTOU CANTANDO.','CANTANDO é?','gerúndio',['particípio','infinitivo']],['TENHO CANTADO.','CANTADO é?','particípio',['gerúndio','infinitivo']],['ESTOU CORRENDO.','CORRENDO é?','gerúndio',['particípio','infinitivo']],['TENHO ESCRITO.','ESCRITO é?','particípio',['gerúndio','infinitivo']]]]
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
