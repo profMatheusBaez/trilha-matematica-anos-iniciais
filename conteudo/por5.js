@@ -88,6 +88,10 @@ window.TRILHA_CONTEUDO.push(api => {
       ['sc5p','-AM, -ÃO e SC','EF05LP01','Observe o tempo verbal e a escrita das palavras.',[
         ['ONTEM ELES CANTARAM.','Qual terminação indica passado?','-AM',['-ÃO','SC']],['AMANHÃ ELES CANTARÃO.','Qual terminação indica futuro?','-ÃO',['-AM','SC']],['NASCER','Qual sequência completa NA__ER?','SC',['SS','S']],['PISCINA','Qual sequência completa PI__INA?','SC',['SS','S']]]]
     ]],
+    ['Adjetivo e numeral',[
+      ['adj5p','Adjetivo e locução adjetiva','EF05LP01','Adjetivo caracteriza um substantivo; locução adjetiva reúne palavras com essa função.',[
+        ['CASA BONITA','Em CASA BONITA, BONITA é?','adjetivo',['substantivo','verbo']],['AMOR DE MÃE','DE MÃE é?','locução adjetiva',['artigo','verbo']],['MENINO CALMO','Em MENINO CALMO, CALMO é?','adjetivo',['substantivo','pronome']],['LUZ DO SOL','DO SOL é?','locução adjetiva',['verbo','numeral']]]],
+    ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
 });
