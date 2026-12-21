@@ -21,9 +21,9 @@ window.TRILHA_CONTEUDO.push(api=>{
       ['prego de ferro','atraído'],['clipe de aço','atraído'],['chave de ferro','atraído'],
       ['borracha escolar','não atraído'],['régua de plástico','não atraído'],['pedaço de madeira','não atraído']]);
   const fla5c=P(1,'fla5c','Afunda ou flutua','EF05CI01',[
-    ['Um bloco maciço de madeira de pinho é colocado na água.','Ele flutua',['Ele sempre evapora','Ele se dissolve imediatamente'],'O pinho é menos denso que a água.'],
-    ['Uma pedra de granito maciça é colocada na água.','Ela afunda',['Ela vira vapor','Ela se dissolve imediatamente'],'O granito é mais denso que a água.'],
-    ['Uma rolha de cortiça é colocada na água.','Ela flutua',['Ela afunda sempre','Ela vira gelo'],'A cortiça costuma ser menos densa que a água.']]);
+    ['Um bloco maciço de madeira de pinho é colocado na água.','Ele flutua',['Ele afunda','Ele fica parado no meio da água'],'O pinho é menos denso que a água.'],
+    ['Uma pedra de granito maciça é colocada na água.','Ela afunda',['Ela flutua','Ela fica parada no meio da água'],'O granito é mais denso que a água.'],
+    ['Uma rolha de cortiça é colocada na água.','Ela flutua',['Ela afunda','Ela fica parada no meio da água'],'A cortiça costuma ser menos densa que a água.']]);
   MOD(ano,'Módulo 1 · Propriedades dos materiais',[pro5c,cnd5c,ima5c,fla5c],'cie');
 
   const AGU={evaporacao:'a água líquida vira vapor',condensacao:'o vapor forma gotinhas',precipitacao:'a água cai da nuvem',infiltracao:'a água entra no solo'};
@@ -57,7 +57,7 @@ window.TRILHA_CONTEUDO.push(api=>{
   const rrr5c=K(3,'rrr5c','Reduzir, reutilizar, reciclar','EF05CI05',
     {'reduzir':'evitar gerar resíduos','reutilizar':'usar de novo sem transformar a matéria','reciclar':'transformar o material em outro produto'},[
       ['comprar só o necessário','reduzir'],['evitar copos descartáveis','reduzir'],['usar pote vazio para guardar objetos','reutilizar'],
-      ['usar os dois lados do papel','reutilizar'],['fazer novo papel com papel usado','reciclar'],['transformar garrafas PET em fibras','reciclar']]);
+      ['transformar camiseta velha em pano de limpeza','reutilizar'],['fazer novo papel com papel usado','reciclar'],['transformar garrafas PET em fibras','reciclar']]);
   const sep5c=K(3,'sep5c','Separar misturas','EF05CI01',
     {'catação':'retirar partes com a mão','peneiração':'passar por uma peneira','filtração':'passar por um filtro'},[
       ['retirar pedras do feijão','catação'],['separar grãos diferentes com a mão','catação'],['separar areia de pedrinhas','peneiração'],
@@ -201,6 +201,6 @@ window.TRILHA_CONTEUDO.push(api=>{
   const cad5c=S(9,'cad5c','Cadeia alimentar','EF04CI04',
     ['capim','gafanhoto','sapo','cobra'],'A ação humana sobre uma espécie pode afetar as demais da cadeia.',D.cadeia());
   const pla5c=S(9,'pla5c','Polinização e sementes','EF03CI04',
-    ['flor','transporte do pólen','formação do fruto','semente'],'A polinização pode levar à formação de frutos com sementes.',D.planta(true));
+    ['flor','transporte do pólen','fecundação','fruto com sementes'],'A polinização pode levar à formação de frutos com sementes.',D.planta(true));
   MOD(ano,'Módulo 9 · Seres vivos',[dan5c,cpa5c,cad5c,pla5c],'cie');
 });
