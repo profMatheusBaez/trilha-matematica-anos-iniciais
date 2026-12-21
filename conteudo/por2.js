@@ -137,4 +137,10 @@ window.TRILHA_CONTEUDO.push(api => {
   const lh2p=ort('lh2p','LH, L e NH',5,[
     ['folha','lh',['l','nh'],'A ___ CAIU.'],['ninho','nh',['n','lh'],'O ___ ESTÁ NA ÁRVORE.'],
     ['chave','ch',['x','c'],'A ___ ABRIU A PORTA.'],['lata','l',['lh','n'],'A ___ É REDONDA.']]);
+  const ch2p=ort('ch2p','CH e X',5,[
+    ['chave','ch',['x','c'],'A ___ ABRIU A PORTA.'],['chinelo','ch',['x','c'],'O ___ É AZUL.'],
+    ['xícara','x',['ch','c'],'A ___ TEM LEITE.'],['xadrez','x',['ch','c'],'O ___ TEM PEÇAS.']]);
+  MOD(2,'Módulo 5 · Sons nasais e dígrafos',[mn2p,til2p,lh2p,ch2p],'por');
+
+  // M6 · Encontros (CFP2 B3, B5, B8)
 });
