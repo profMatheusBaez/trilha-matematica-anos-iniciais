@@ -102,4 +102,10 @@ window.TRILHA_CONTEUDO.push(api => {
     ['gato','ga',['gua','ja'],'O ___ MIOU.'],['gelo','ge',['gue','je'],'O ___ É FRIO.'],
     ['foguete','gue',['ge','güe'],'O ___ SUBIU.'],['guitarra','gui',['gi','güi'],'A ___ TEM CORDAS.'],
     ['girafa','gi',['ji','gui'],'A ___ É ALTA.']]);
+  const rr2p=ort('rr2p','R e RR',3,[
+    ['carro','rr',['r','l'],'O ___ PAROU.'],['arara','r',['rr','l'],'A ___ VOOU.'],
+    ['rato','r',['rr','l'],'O ___ CORREU.'],['rosa','r',['rr','l'],'A ___ FLORESCEU.']]);
+  MOD(2,'Módulo 3 · Sons parecidos',[pb2p,cq2p,ggu2p,rr2p],'por');
+
+  // M4 · S, SS, Ç, Z (CFP2 B5, B6, B9, B10, B12)
 });
