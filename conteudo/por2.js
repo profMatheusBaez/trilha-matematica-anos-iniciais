@@ -19,7 +19,7 @@ window.TRILHA_CONTEUDO.push(api => {
     const B=rows.map(([n,alvo,err,frase])=>({n,alvo,err,frase})), e=B[0];
     return U2(id,title,bncc,m,[S(`${e.n.toUpperCase()} tem ${e.alvo.toUpperCase()}.`,PIC(e.n)+D.palavra([e.alvo],0)),S('Leia as partes e observe como a palavra é escrita.',LE(B.slice(0,3).map(x=>x.n).join(' · ')))],l=>{
       const w=pick(B), i=w.n.indexOf(w.alvo), a=w.n.slice(0,i), b=w.n.slice(i+w.alvo.length);
-      if(l<=2)return Q('Complete o nome do desenho.',{pic:PIC(w.n)+LE(`${a}__${b}`),opts:opts(w.alvo,w.err),ans:w.alvo,cls:'txt',ok:w.n.toUpperCase(),dica:dica(w.n),ajuda:D.palavra([a,w.alvo,b].filter(Boolean),a?1:0)});
+      if(l<=2)return Q('Complete o nome do desenho.',{pic:PIC(w.n)+LE(`${a}__${b}`),opts:l===1?shuffle([w.alvo,w.err[0]]).map(v=>O(v,v.toUpperCase())):opts(w.alvo,w.err),ans:w.alvo,cls:'txt',ok:w.n.toUpperCase(),dica:dica(w.n),ajuda:D.palavra([a,w.alvo,b].filter(Boolean),a?1:0)});
       if(l===3)return Q('Qual escrita combina com o desenho?',{pic:PIC(w.n),opts:opts(w.n,w.err.map(x=>a+x+b)),ans:w.n,cls:'txt',ok:w.n.toUpperCase(),dica:dica(w.n),ajuda:LE(w.n)});
       return Q(`Complete a frase: ${w.frase.replace('___','?')}`,{pic:PIC(w.n),opts:opts(w.n,w.err.map(x=>a+x+b)),ans:w.n,cls:'txt',ok:w.frase.replace('___',w.n.toUpperCase()),dica:dica(w.n),ajuda:LE(w.n)});
     });
@@ -40,5 +40,6 @@ window.TRILHA_CONTEUDO.push(api => {
     });
   }
 
-  /* Unidades adicionadas abaixo na ordem exata do plano. */
+
+  // M1 · Alfabeto (CFP2 B11 p.91–98)
 });
