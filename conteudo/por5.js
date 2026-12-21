@@ -101,6 +101,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['Pronomes',[
       ['pes5p','Pronomes pessoais','EF05LP06','Pronome pessoal reto pode ser sujeito; oblíquo complementa o verbo; tratamento se dirige a alguém.',[
         ['EU LEIO.','EU é pronome pessoal?','reto',['oblíquo','de tratamento']],['ELA ME VIU.','ME é pronome pessoal?','oblíquo',['reto','de tratamento']],['VOCÊ CHEGOU.','VOCÊ é pronome?','de tratamento',['oblíquo','possessivo']],['NÓS ESTUDAMOS.','NÓS é pronome pessoal?','reto',['oblíquo','demonstrativo']]]],
+      ['pos5p','Pronomes possessivos','EF35LP14','Pronomes possessivos indicam posse.',[
+        ['MEU LIVRO','Qual palavra indica posse?','MEU',['LIVRO','O']],['NOSSA CASA','Qual palavra indica posse?','NOSSA',['CASA','A']],['TEU CADERNO','Qual palavra indica posse?','TEU',['CADERNO','UM']],['SUAS IDEIAS','Qual palavra indica posse?','SUAS',['IDEIAS','AS']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
