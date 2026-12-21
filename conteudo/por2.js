@@ -222,4 +222,11 @@ window.TRILHA_CONTEUDO.push(api => {
     const [base,ans,e1,e2]=pick(ANTONIMOS);return Q(l===4?`O contrário de ${base.toUpperCase()} é ___.`:`Qual palavra tem sentido contrário a ${base.toUpperCase()}?`,{pic:l===1?LE(`${base} · ${ans}`):LE(base),opts:opts(ans,[e1,e2]),ans,cls:'txt',ok:`${base.toUpperCase()} × ${ans.toUpperCase()}.`,dica:'Procure uma palavra de sentido contrário.',ajuda:LE(ans)});
   });
   const ACOES=[['pular','pulou','pula','pulará'],['cantar','cantou','canta','cantará'],['brincar','brincou','brinca','brincará']];
+  const aca2p=U2('aca2p','Ação e tempo','EF02LP10',9,[S('Bia PULA agora. PULA mostra a ação.',LE('Bia pula.')),S('ONTEM é passado; HOJE é presente; AMANHÃ é futuro.',LE('ontem · hoje · amanhã'))],l=>{
+    const [base,pas,pre,fut]=pick(ACOES),tempo=l===1?'hoje':l===2?'ontem':l===3?'amanhã':pick(['ontem','hoje','amanhã']),ans=tempo==='ontem'?pas:tempo==='hoje'?pre:fut;
+    return Q(`Complete: Bia ${tempo.toUpperCase()} ___. A ação é ${base.toUpperCase()}.`,{opts:shuffle([pas,pre,fut]).map(x=>O(x,x.toUpperCase())),ans,cls:'txt',ok:`Bia ${tempo} ${ans}.`,dica:`${tempo.toUpperCase()} indica ${tempo==='ontem'?'passado':tempo==='hoje'?'presente':'futuro'}.`,ajuda:l===1?LE(`hoje · ${pre}`):''});
+  });
+  MOD(2,'Módulo 9 · Adjetivo, sentido e ação',[adj2p,sin2p,ant2p,aca2p],'por');
+
+  /* Unidades adicionadas abaixo na ordem exata do plano. */
 });
