@@ -7,6 +7,7 @@ App de trilhas no estilo Duolingo para o **1º ao 5º ano**, alinhado à BNCC. E
 **Língua Portuguesa, 3º ao 5º ano:** cada ano tem 9 módulos, 36 unidades e 180 fases, seguindo a ordem e os IDs de `docs/PLANO-PORTUGUES.md`. Escolha o ano na seção **Português**.
 **Ciências, 1º e 2º anos:** cada ano tem 9 módulos, 36 unidades e 180 fases, seguindo `docs/PLANO-CIENCIAS.md`. As respostas são desenhos e todos os toques usam botões HTML. Escolha **Ciências** na página inicial.
 **Ciências, 3º e 4º anos:** cada ano tem 9 módulos, 36 unidades e 180 fases, seguindo a ordem do plano. As fases incluem classificação, previsão, sequência, conceitos e toque em diagramas.
+**Ciências, 5º ano:** 9 módulos, 36 unidades e 180 fases, seguindo `docs/PLANO-CIENCIAS.md`. O módulo de reprodução humana requer revisão do professor antes da publicação.
 
 | Disciplina / ano | Módulos | Unidades | Fases |
 | --- | --- | --- | --- |
@@ -48,6 +49,7 @@ Cada módulo tem **4 unidades × 5 fases = 20 fases** (45 módulos, 180 unidades
 - `conteudo/comum.js`: geradores reutilizáveis para conceitos, classificação, sequência e escolhas visuais de Ciências.
 - `conteudo/cie1.js` e `conteudo/cie2.js`: 36 unidades por ano, com desenhos reutilizáveis em `conteudo/desenhos.js`.
 - `conteudo/cie3.js` e `conteudo/cie4.js`: Ciências do 3º e 4º ano, com 36 unidades por ano.
+- `conteudo/cie5.js`: Ciências do 5º ano, com 36 unidades e diagramas de órgãos, água e circuito elétrico.
 - `conteudo/extra1.js` a `extra5.js`: unidades que completam cada módulo até 4 unidades.
 - `conteudo/ano1.js` a `ano5.js`: cada unidade é um registro `U({ ano, id, title, bncc, intro, gen })`. O gerador `gen(nível)` devolve uma questão de teclado (`t:'conta'`) ou de escolha (`t:'opc'`) para os níveis 1 a 4.
 
@@ -73,6 +75,7 @@ DISC=por ANO=3,4,5 node testes/jogador.mjs # três anos no PC e no celular
 node testes/ciencias1.mjs # IDs, ordem, questões e narração do 1º ano
 node testes/ciencias2.mjs # mesmas verificações para o 2º ano
 node testes/ciencias34.mjs # IDs, ordem, questões e narração do 3º e 4º ano
+node testes/ciencias5.mjs # mesmas verificações para o 5º ano
 DISC=cie ANO=1,2 node testes/jogador.mjs # Ciências no PC e no celular
 ```
 

@@ -322,6 +322,7 @@ button.pc:hover{transform:translateY(-3px)}
 .gopt svg{max-width:clamp(80px,10vw,190px);max-height:clamp(80px,16vh,190px)}
 .gopt small{font-size:.45em;font-weight:800;color:#455a64}
 .gopts.txt .gopt{font-size:clamp(20px,2vw,32px)}
+.gopts.cie-txt .gopt{max-width:100%;overflow-wrap:anywhere;text-align:center}
 .gopts.fila{flex-wrap:nowrap;width:100%}.gopts.fila .gopt{min-width:0;flex:1 1 0;padding:6px}.gopts.fila .gopt .dsn{width:calc(120px*var(--z))!important}
 @media (orientation:portrait),(max-width:820px){.gopts.fila{gap:4px}.gopts.fila .gopt{padding:2px;border-width:3px}.gopts.fila .gopt .dsn{width:58px!important}.perto .gopt{flex:none!important;padding:2px;border-width:3px}.perto .gopt .dsn{width:48px!important}.perto .crianca{width:80px!important}.addscene .barras{max-height:30vh}}
 .objrow.fila1{flex-wrap:nowrap;gap:clamp(6px,2vw,30px)}.objrow.fila1 .dsn{width:min(calc(130px*var(--z)),20vw)!important}
@@ -333,6 +334,7 @@ button.pc:hover{transform:translateY(-3px)}
 .ajuda{background:#fff8e1;border:3px dashed #ffb300;border-radius:18px;padding:8px 16px;font-size:clamp(17px,1.6vw,24px);font-weight:700;color:#5d4037;max-width:900px;text-align:center}
 .eq .box{min-width:1.6em}
 @media (orientation:portrait),(max-width:820px){.gopts{gap:10px}.gopt{min-width:0;flex:1 1 28%;min-height:72px;padding:8px;font-size:26px}.gopt svg{max-width:84px;max-height:84px}.gopts.txt .gopt{font-size:18px;flex-basis:44%}.anos button{font-size:14px;padding:5px 10px}.ajuda{font-size:15px}}
+@media (orientation:portrait),(max-width:820px){.gopts.cie-txt .gopt{flex-basis:100%;min-height:56px;padding:8px 12px;font-size:18px;line-height:1.2}}
 /* desenhos do conteúdo (conteudo/desenhos.js) */
 .armada{border-collapse:collapse;font-size:clamp(36px,4.4vw,72px);font-weight:900;font-family:ui-monospace,monospace}
 .armada td{width:.8em;text-align:center;padding:0 .04em;line-height:1.15}.armada td.op{color:#e53935;width:.9em}
@@ -401,6 +403,7 @@ button.pc:hover{transform:translateY(-3px)}
 <script src="conteudo/cie2.js"></script>
 <script src="conteudo/cie3.js"></script>
 <script src="conteudo/cie4.js"></script>
+<script src="conteudo/cie5.js"></script>
 <script>
 {
 /* =====================================================================
