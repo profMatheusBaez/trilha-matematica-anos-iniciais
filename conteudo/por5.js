@@ -48,6 +48,10 @@ window.TRILHA_CONTEUDO.push(api => {
       ['gue5p','GA, GUE, GUI, QUE, QUI','EF05LP01','Leia e escolha a escrita correta.',[
         ['GUERRA','Complete: ___RRA.','GUE',['GE','QUE']],['GUIA','Complete: ___A.','GUI',['GI','QUI']],['QUEIJO','Complete: ___IJO.','QUE',['GE','GUE']],['QUILO','Complete: ___LO.','QUI',['GI','GUI']]]]
     ]],
+    ['Acentuação',[
+      ['ton5p','Sílaba tônica','EF05LP03','Oxítona: última sílaba forte; paroxítona: penúltima; proparoxítona: antepenúltima.',[
+        ['CA-FÉ','CAFÉ é?','oxítona',['paroxítona','proparoxítona']],['JA-NE-LA','JANELA é?','paroxítona',['oxítona','proparoxítona']],['MÚ-SI-CA','MÚSICA é?','proparoxítona',['oxítona','paroxítona']],['A-NEL','ANEL é?','oxítona',['paroxítona','proparoxítona']]]],
+    ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
 });
