@@ -192,4 +192,9 @@ window.TRILHA_CONTEUDO.push(api => {
     return Q(l===4?`Na frase ${pessoa} pegou uma ${obj}, ${alvo} é nome próprio ou comum?`:`${alvo} é nome próprio ou comum?`,{pic:l===1?PIC(obj)+LE(pessoa):LE(alvo),opts:shuffle(['próprio','comum']).map(x=>O(x,x.toUpperCase())),ans,cls:'txt',ok:`${alvo}: nome ${ans}.`,dica:'Nome de pessoa é próprio. Nome de objeto é comum.',ajuda:LE(`${pessoa} · ${obj}`)});
   });
   const GENEROS=[['gato','gata','O GATO / A GATA'],['pato','pata','O PATO / A PATA'],['leão','leoa','O LEÃO / A LEOA'],['cavalo','égua','O CAVALO / A ÉGUA']];
+  const gen2p=U2('gen2p','Masculino e feminino','EF02LP11',8,[S('GATO é masculino; GATA é feminino.',PIC('gato')+LE('gato · gata')),S('O e A podem acompanhar as palavras.',LE('o gato · a gata'))],l=>{
+    const [mas,fem,ex]=pick(GENEROS),ans=l%2?fem:mas,alternativas=l%2?[mas,mas+'a',fem+'s']:[fem,mas+'s',mas+'a'];
+    return Q(l===4?`Complete a frase: ${l%2?'A':'O'} ___ correu. Pense em ${mas.toUpperCase()}.`:`Qual é a forma ${l%2?'feminina':'masculina'} de ${l%2?mas.toUpperCase():fem.toUpperCase()}?`,{pic:l===1?PIC(mas):LE(ex),opts:opts(ans,alternativas),ans,cls:'txt',ok:ex,dica:`Compare ${mas.toUpperCase()} e ${fem.toUpperCase()}.`,ajuda:LE(ex)});
+  });
+  const PLURAIS=[['gato','gatos'],['pato','patos'],['bola','bolas'],['flor','flores'],['pão','pães'],['leão','leões']];
 });
