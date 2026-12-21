@@ -94,4 +94,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['pato','p',['b','t'],'O ___ NADA.'],['bola','b',['p','d'],'A ___ ROLA.'],
     ['tatu','t',['d','p'],'O ___ CAVA.'],['dado','d',['t','b'],'O ___ CAIU.'],
     ['foca','f',['v','p'],'A ___ NADA.'],['vaca','v',['f','b'],'A ___ PASTA.']]);
+  const cq2p=ort('cq2p','C e QU',3,[
+    ['casa','ca',['qua','ka'],'A ___ TEM PORTA.'],['copo','co',['quo','ko'],'O ___ TEM ÁGUA.'],
+    ['queijo','que',['ce','qe'],'O ___ É AMARELO.'],['quiabo','qui',['ci','qi'],'O ___ É VERDE.'],
+    ['quadro','qua',['ca','cua'],'O ___ FICA NA PAREDE.']]);
 });
