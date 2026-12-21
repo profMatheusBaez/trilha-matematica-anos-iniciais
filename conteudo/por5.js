@@ -73,6 +73,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['CASA','CASA é substantivo?','simples',['composto','derivado']],['GUARDA-CHUVA','GUARDA-CHUVA é substantivo?','composto',['simples','derivado']],['PEDREIRO','PEDREIRO vem de PEDRA; é?','derivado',['primitivo','composto']],['PEDRA','PEDRA dá origem a PEDREIRO; é?','primitivo',['derivado','composto']]]],
       ['col5p','Coletivo','EF05LP01','Substantivo coletivo nomeia um conjunto.',[
         ['PEIXES','Qual coletivo indica um grupo de peixes?','CARDUME',['ENXAME','ALCATEIA']],['LOBOS','Qual coletivo indica um grupo de lobos?','ALCATEIA',['CARDUME','REBANHO']],['ABELHAS','Qual coletivo indica um grupo de abelhas?','ENXAME',['CARDUME','ALCATEIA']],['ILHAS','Qual coletivo indica um grupo de ilhas?','ARQUIPÉLAGO',['ENXAME','REBANHO']]]],
+      ['xch5p','X e CH','EF05LP01','Observe a escrita convencional com X ou CH.',[
+        ['CHUVA','Qual grafia é correta?','CHUVA',['XUVA','CHUFA']],['XÍCARA','Qual grafia é correta?','XÍCARA',['CHÍCARA','XICARA']],['CHAVE','Qual grafia é correta?','CHAVE',['XAVE','CHAVI']],['PEIXE','Qual grafia é correta?','PEIXE',['PEICHE','PEIXI']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
