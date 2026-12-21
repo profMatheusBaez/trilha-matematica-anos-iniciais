@@ -63,6 +63,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['QUE DIA É HOJE?','A frase faz uma pergunta. Qual sinal a encerra?','?',['!','.']],['QUE ALEGRIA!','A frase expressa emoção. Qual sinal a encerra?','!',['?','.']],['A AULA COMEÇOU.','A frase informa algo. Qual sinal a encerra?','.', ['?','!']],['CUIDADO!','A frase é uma advertência. Qual sinal a encerra?','!',['.','?']]]],
       ['sin5p','Sinônimo e antônimo','EF35LP12','Sinônimo tem sentido próximo; antônimo tem sentido oposto.',[
         ['FELIZ','Qual é sinônimo de FELIZ?','CONTENTE',['TRISTE','ZANGADO']],['ALTO','Qual é antônimo de ALTO?','BAIXO',['ELEVADO','GRANDE']],['RÁPIDO','Qual é sinônimo de RÁPIDO?','VELOZ',['LENTO','PARADO']],['CLARO','Qual é antônimo de CLARO?','ESCURO',['LUMINOSO','BRILHANTE']]]],
+      ['hom5p','Homônimos','EF35LP12','Palavras de som igual podem ter sentidos e grafias diferentes.',[
+        ['O CAVALO USA ___ .','Qual palavra completa a frase?','SELA',['CELA','SALA']],['O PRESO ESTÁ NA ___ .','Qual palavra completa a frase?','CELA',['SELA','SALA']],['O CARRO PRECISA DE ___ .','Qual palavra completa a frase?','CONSERTO',['CONCERTO','CONSERTOS']],['OUVI UM ___ DE PIANO.','Qual palavra completa a frase?','CONCERTO',['CONSERTO','CONSERTOS']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
