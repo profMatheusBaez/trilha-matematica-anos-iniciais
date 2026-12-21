@@ -134,4 +134,7 @@ window.TRILHA_CONTEUDO.push(api => {
     ['pão','ão',['ao','am'],'O ___ ASSOU.'],['maçã','ã',['a','an'],'A ___ CAIU.'],
     ['mãe','ãe',['ae','ai'],'A ___ CHEGOU.'],['leões','ões',['oes','ãos'],'OS ___ RUGIRAM.'],
     ['aviões','ões',['oes','ãos'],'OS ___ VOARAM.']],'EF02LP05');
+  const lh2p=ort('lh2p','LH, L e NH',5,[
+    ['folha','lh',['l','nh'],'A ___ CAIU.'],['ninho','nh',['n','lh'],'O ___ ESTÁ NA ÁRVORE.'],
+    ['chave','ch',['x','c'],'A ___ ABRIU A PORTA.'],['lata','l',['lh','n'],'A ___ É REDONDA.']]);
 });
