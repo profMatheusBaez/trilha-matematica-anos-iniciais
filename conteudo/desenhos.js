@@ -309,6 +309,16 @@ window.TRILHA_CONTEUDO.push(api => {
   };
   B.cabeca=['cabeça',C(60,56,37,'#ffccaa')+C(48,50,3,ink)+C(72,50,3,ink)+P('M45 69q15 13 30 0')];
   B.tronco=['tronco',R(25,22,70,83,'#90caf9',18)];
+  B.poste=['haste',P('M60 108V13','none')+P('M17 108h86')];
+  B.sombra=['sombra',P('M12 105h96M45 95l55-18','none')+C(23,25,13,'#ffca28')];
+  B.evaporacao=['evaporação',P('M9 93h102v20H9z','#64b5f6')+P('M35 82V25m-9 14 9-14 9 14M78 82V25m-9 14 9-14 9 14','none')];
+  B.condensacao=['condensação',P('M18 76q-14-1-14-17 0-16 19-18 8-25 32-24 24 1 31 23 18-2 19 17 0 18-21 19z','#cfd8dc')+C(43,97,5,'#64b5f6')+C(74,98,5,'#64b5f6')];
+  B.precipitacao=['precipitação',P('M17 60q-12-2-12-16 0-14 18-16 10-20 32-18 22 0 30 20 20-1 20 16 0 16-20 18z','#b0bec5')+P('M28 81l-7 19m36-19-7 19m36-19-7 19','none')];
+  B.infiltracao=['infiltração',P('M8 74q28-8 52 0t52 0v37H8z','#8d6e63')+P('M60 9v57m-11-13 11 13 11-13','none')];
+  B.cerebro=['cérebro',P('M23 62q-15-22 5-39 12-11 24-3 16-11 31 4 22 14 8 37-3 30-32 32z','#f48fb1')+P('M60 26v60M36 47q12-5 15 7m20-11q12 3 9 13')];
+  B.pulmoes=['pulmões',P('M55 38q-10-23-27-8Q14 43 20 80q5 27 25 25 15-5 10-36M65 38q10-23 27-8 14 13 8 50-5 27-25 25-15-5-10-36','#f48fb1')+P('M60 12v65M44 40 60 54l16-14')];
+  B.coracao=['coração',P('M60 102Q9 67 16 38q5-23 29-22 11 1 15 13 5-12 16-13 24-1 29 22 7 29-45 64z','#ef5350')];
+  B.estomago=['estômago',P('M65 13v39q0 11 20 9 16-3 17 15 2 26-35 31-39 1-44-27-4-17 12-22 19-3 22 15V13z','#ffb74d')];
   B.braco=['braço',P('M35 20L22 96q14 19 27 3L69 48z','#ffccaa')];
   B.perna=['perna',P('M39 13h45l-9 94H56l-7-49-7 49H23z','#90caf9')];
   B.ovelha=['ovelha',C(55,72,31,'#fff')+C(35,48,17,'#fff')+C(72,47,18,'#fff')+C(87,71,18,'#fff')+C(61,39,17,'#fff')+P('M35 91v20m42-20v20')+P('M70 52q33-15 33 14-4 24-31 16z','#a1887f')+C(88,64,3,ink)];
@@ -434,4 +444,15 @@ window.TRILHA_CONTEUDO.push(api => {
     const figura=`<svg viewBox="0 0 280 190" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 162h264"/><circle cx="${solX}" cy="36" r="20" fill="#ffca28"/><path d="M140 162V48" stroke="#8d6e63" stroke-width="14"/><path d="M140 162L${alvoX} 172" stroke="#78909c" stroke-width="15"/></g></svg>`;
     return sobre(figura,[['sol',cedo?13:87,19],['poste',50,54],['sombra',cedo?78:22,89]],rotulo,400,275);
   };
+  D.cicloAgua=(rotulo=false)=>{
+    const figura=`<svg viewBox="0 0 360 240" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="356" height="236" rx="20" fill="#e1f5fe"/><circle cx="42" cy="42" r="24" fill="#ffca28"/><path d="M0 180q90-25 180 0v60H0z" fill="#64b5f6"/><path d="M180 180l68-73 48 44 64-26v115H180z" fill="#8bc34a"/><path d="M129 55q-14-1-14-14t17-13q8-19 30-15 19 2 21 17 17-3 20 11 1 14-16 14zM245 62q-12-2-12-13t15-12q7-16 27-13 15 2 18 16 17-3 18 11 2 12-13 12z" fill="#fff"/><path d="M63 156V90m-8 11 8-11 8 11m187-17-8 21m29-21-8 21m28-21-8 21M310 177v37m-8-11 8 11 8-11" fill="none" stroke="#0288d1" stroke-width="5"/></g></svg>`;
+    return sobre(figura,[['evaporacao',22,62],['condensacao',46,15],['precipitacao',77,47],['infiltracao',80,87]],rotulo,420,280);
+  };
+  D.corpo=(rotulo=false)=>{
+    const figura=`<svg viewBox="0 0 200 300" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="43" r="34" fill="#ffccaa"/><path d="M75 42q-5-20 18-25 28-8 34 18-12 2-22-4-11 13-30 11z" fill="#f48fb1"/><path d="M85 77v14M115 77v14"/><rect x="42" y="89" width="116" height="170" rx="48" fill="#ffe0b2"/><path d="M42 108L17 205m141-97 25 97M73 253l-15 42m70-42 15 42" fill="none" stroke="#ffccaa" stroke-width="19"/><ellipse cx="73" cy="138" rx="19" ry="29" fill="#f48fb1"/><ellipse cx="128" cy="138" rx="19" ry="29" fill="#f48fb1"/><path d="M109 135q11-10 19 3-4 20-20 28-16-12-10-26 4-8 11-5z" fill="#ef5350"/><path d="M100 169q0 22 21 23 25 2 21 23-5 30-38 31-37-2-38-29 0-19 24-17 12 1 10-31z" fill="#ffb74d"/></g></svg>`;
+    return sobre(figura,[['cerebro',50,13],['pulmoes',33,46],['coracao',68,51],['estomago',51,73]],rotulo,240,350);
+  };
+  D.lua=()=>`<div style="display:flex;gap:8px;justify-content:center;align-items:center">${['#163040','#cfd8dc','#fff','#cfd8dc'].map((c,i)=>`<svg class="dsn" viewBox="0 0 80 80" style="width:calc(62px*var(--z));max-width:21%" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="${c}" stroke="${ink}" stroke-width="3"/>${i===1?'<path d="M40 10a30 30 0 0 1 0 60" fill="#fff"/>':i===3?'<path d="M40 10a30 30 0 0 0 0 60" fill="#fff"/>':''}</svg>`).join('')}</div>`;
+  D.estados=()=>`<div style="display:flex;gap:8px;justify-content:center">${[['sólido','#90caf9','M18 40h64v45H18z'],['líquido','#42a5f5','M15 62q22-10 43 0t47 0v30H15z'],['gasoso','#b3e5fc','M36 38q-9-14 8-20 17-3 17 12 17-8 23 8 3 15-15 19H36q-18-4-18-18 2-15 18-11z']].map(([nome,cor,forma])=>`<div style="text-align:center;font-weight:700;font-size:clamp(13px,1.7vw,20px)"><svg class="dsn" viewBox="0 0 120 120" style="width:calc(85px*var(--z));max-width:25vw" aria-hidden="true"><g stroke="${ink}" stroke-width="3"><path d="${forma}" fill="${cor}"/></g></svg><div>${nome}</div></div>`).join('')}</div>`;
+  D.cadeia=()=>`<div style="display:flex;align-items:center;justify-content:center;gap:3px">${[['capim','#66bb6a','M27 60V22m0 25-12-17m12 17 12-20M44 60V24m0 19 12-14'],['gafanhoto','#8bc34a','M15 49q24-22 49 0M22 49l-9 12m25-15-7 16m24-13 11 12M55 42l12-17'],['sapo','#4caf50','M18 54q22-25 44 0zM23 39a6 6 0 1 0 1 0m32 0a6 6 0 1 0 1 0'],['cobra','#7cb342','M15 60q10-23 22-5t22-2q12-16-4-24m0 0q-7-9 5-8']].map(([nome,cor,forma],i)=>`${i?'<span style="font-size:clamp(20px,2vw,28px)">→</span>':''}<div style="text-align:center;font-size:clamp(11px,1.3vw,17px);font-weight:700"><svg class="dsn" viewBox="0 0 80 80" style="width:calc(62px*var(--z));max-width:17vw" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="${cor}" stroke="${ink}" stroke-width="3"/><path d="${forma}" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/></svg><div>${nome}</div></div>`).join('')}</div>`;
 });
