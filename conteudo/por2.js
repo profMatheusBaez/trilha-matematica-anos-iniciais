@@ -119,4 +119,11 @@ window.TRILHA_CONTEUDO.push(api => {
   const sz2p=ort('sz2p','S e Z',4,[
     ['zebra','z',['s','x'],'A ___ TEM LISTRAS.'],['zíper','z',['s','x'],'O ___ FECHOU.'],
     ['casa','s',['z','ss'],'A ___ TEM TELHADO.'],['rosa','s',['z','ss'],'A ___ TEM ESPINHOS.']]);
+  const sx2p=U2('sx2p','Sons do X','EF02LP03',4,[S('XÍCARA tem X com som de CH.',PIC('xícara')+LE('XÍCARA')),S('TÁXI: X soa KS. EXAME: X soa Z.',LE('TÁXI → KS · EXAME → Z'))],l=>{
+    const w=pick([['xícara','CH'],['táxi','KS'],['exame','Z']]), n=w[0], som=w[1];
+    return Q(l===4?`Qual desenho representa ${n.toUpperCase()}?`:`Qual palavra tem X com som de ${som}?`,{opts:shuffle(['xícara','táxi','exame']).map(x=>O(x,PIC(x)+(x==='exame'?'<small>exame de raio X</small>':''),x)),ans:n,cls:'cenas',ok:`${n.toUpperCase()}: som de ${som}.`,dica:`Leia ${n.toUpperCase()} e compare o som.`,ajuda:LE('XÍCARA → CH · TÁXI → KS · EXAME → Z')});
+  });
+  MOD(2,'Módulo 4 · S, SS, Ç, Z',[ss2p,ce2p,sz2p,sx2p],'por');
+
+  // M5 · Sons nasais e dígrafos (CFP2 B7, B9, B12)
 });
