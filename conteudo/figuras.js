@@ -163,6 +163,8 @@ window.TRILHA_CONTEUDO.push(api => {
   F.violino = path('M44 47q-20 0-17 15 3 13 13 9-1 11-17 14-4 26 37 26 39 0 35-26-16-3-17-14 10 4 13-9 3-15-17-15z','#bc8b63')+rect(54,17,12,55,'#8d6e63',2)+rect(51,6,18,19,'#bc8b63',4)+path('M47 12h5m16 7h7M43 81q-8 5-3 13m39-13q8 5 3 13M53 88h15M59 29v67M104 18v91','none','stroke-width="3"');
   F['vulcão'] = path('M8 111L46 42h28l38 69z','#a1887f')+path('M46 42h28l10 30-16-5-9 18-10-17-18 1z','#ff7043')+path('M51 27L39 8m26 18l3-21m10 24l20-17','none','stroke="#ff7043" stroke-width="7"');
   F.tijolo = path('M12 44l24-26h63l10 18v53l-25 20H12z','#ef9a9a')+path('M12 44h72l25-8M84 44v65M29 31h16m9 0h16m9 0h15','none','stroke-width="6"');
+  F['chapéu'] = path('M12 85h96q-6 25-48 25T12 85z','#a1887f')+path('M31 88L43 24q17-18 34 0l12 64z','#bc8b63')+path('M36 65h48l5 20H31z','#ef5350');
+  F.degrau = path('M10 99V78h33V56h32V34h35v76H10z','#b0bec5')+path('M10 78h33m0-22h32m0-22h35M44 78v32m32-54v54');
   D.figNomes = Object.freeze([...antigos, ...Object.keys(F)]);
   D.fig = (nome,tam=110) => {
     if (antigos.includes(nome)) return D.objeto(nome,tam);
