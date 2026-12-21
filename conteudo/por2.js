@@ -187,4 +187,9 @@ window.TRILHA_CONTEUDO.push(api => {
 
   // M8 · Substantivo (CFP2 B13 p.108–118)
   const PROPRIOS=[['Bia','bola'],['Léo','pato'],['Ana','casa'],['Davi','gato'],['Nina','pipa']];
+  const pc2p=U2('pc2p','Próprio ou comum','EF02LP01',8,[S('Bia é nome próprio de uma pessoa.',LE('Bia · bola')),S('Bola é nome comum de um objeto.',PIC('bola')+LE('bola'))],l=>{
+    const [pessoa,obj]=pick(PROPRIOS),pro=l%2===1,alvo=pro?pessoa:obj,ans=pro?'próprio':'comum';
+    return Q(l===4?`Na frase ${pessoa} pegou uma ${obj}, ${alvo} é nome próprio ou comum?`:`${alvo} é nome próprio ou comum?`,{pic:l===1?PIC(obj)+LE(pessoa):LE(alvo),opts:shuffle(['próprio','comum']).map(x=>O(x,x.toUpperCase())),ans,cls:'txt',ok:`${alvo}: nome ${ans}.`,dica:'Nome de pessoa é próprio. Nome de objeto é comum.',ajuda:LE(`${pessoa} · ${obj}`)});
+  });
+  const GENEROS=[['gato','gata','O GATO / A GATA'],['pato','pata','O PATO / A PATA'],['leão','leoa','O LEÃO / A LEOA'],['cavalo','égua','O CAVALO / A ÉGUA']];
 });
