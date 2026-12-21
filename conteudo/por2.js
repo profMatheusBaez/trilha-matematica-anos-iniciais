@@ -168,4 +168,9 @@ window.TRILHA_CONTEUDO.push(api => {
     const [n,e1,e2]=pick(ACENTOS);return Q(l===4?`Bia viu um(a) ${n.toUpperCase()}. Qual grafia completa a frase?`:'Qual escrita combina com o desenho?',{pic:PIC(n),opts:opts(n,[e1,e2]),ans:n,cls:'txt',ok:n.toUpperCase(),dica:`Compare o acento de ${n.toUpperCase()}.`,ajuda:LE(n)});
   });
   const PONTOS=[['A BOLA ROLOU','.','conta algo'],['O GATO DORMIU','.','conta algo'],['ONDE ESTÁ O PATO','?','pergunta'],['QUEM PEGOU A PIPA','?','pergunta'],['QUE FLOR LINDA','!','admiração'],['VIVA, GANHAMOS','!','alegria']];
+  const pto2p=U2('pto2p','Ponto final, ? e !','EF02LP09',7,[S('Uma frase que conta algo termina com ponto final.',D.balao('A BOLA ROLOU.')),S('Pergunta termina com ?. Alegria pode terminar com !',D.balao('ONDE ESTÁ A BOLA?'))],l=>{
+    const [f,ans,tipo]=pick(PONTOS),p=l===4?`Qual sinal termina esta frase que mostra ${tipo}?`:`Qual sinal completa a frase que ${tipo}?`;
+    return Q(p,{pic:D.balao(f+' __'),opts:shuffle(['.','?','!']).map(x=>O(x,x)),ans,cls:'txt',ok:f+ans,dica:`Esta frase expressa ${tipo}.`,ajuda:'. conta · ? pergunta · ! exclama'});
+  });
+  const FALANTES=[['Tuca','A BOLA ROLOU.'],['Bia','ONDE ESTÁ A PIPA?'],['Léo','QUE DIA LINDO!']];
 });
