@@ -125,6 +125,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['ELA CHEGOU ONTEM.','ONTEM indica?','tempo',['lugar','modo']],['ELE MORA AQUI.','AQUI indica?','lugar',['tempo','intensidade']],['ELA FALOU CALMAMENTE.','CALMAMENTE indica?','modo',['lugar','tempo']],['ELE CORREU MUITO.','MUITO indica?','intensidade',['tempo','lugar']]]],
       ['prp5p','Preposição, crase e conjunção','EF05LP08','Preposição liga termos; conjunção liga orações. Crase une a preposição a ao artigo a.',[
         ['LIVRO DE ANA','DE é?','preposição',['conjunção','advérbio']],['SAÍ E VOLTEI.','E liga ações; é?','conjunção',['preposição','advérbio']],['FUI À ESCOLA.','À indica?','crase',['conjunção','advérbio']],['ELE SAIU COM A MÃE.','COM é?','preposição',['conjunção','artigo']]]],
+      ['pqe5p','Interjeição, porquês e tem/têm','EF05LP08','Interjeição expressa emoção; por que pergunta, porque explica; tem é singular e têm é plural.',[
+        ['UFA! TERMINEI.','UFA! é?','interjeição',['preposição','conjunção']],['POR QUE VOCÊ SAIU?','Qual forma inicia essa pergunta?','POR QUE',['PORQUE','PORQUÊ']],['SAÍ PORQUE CHOVIA.','Qual forma apresenta a explicação?','PORQUE',['POR QUE','PORQUÊ']],['VOCÊ SAIU POR QUÊ?','Qual forma termina essa pergunta?','POR QUÊ',['POR QUE','PORQUE']],['NÃO SEI O PORQUÊ.','Qual forma é substantivo?','PORQUÊ',['PORQUE','POR QUÊ']],['ELE TEM UM LIVRO.','Qual forma acompanha ELE?','TEM',['TÊM','TÉM']],['ELES TÊM LIVROS.','Qual forma acompanha ELES?','TÊM',['TEM','TÉM']]]]
     ]]
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
