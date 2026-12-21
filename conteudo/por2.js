@@ -49,4 +49,10 @@ window.TRILHA_CONTEUDO.push(api => {
     const err=l===1?'bcdfglmnpstv'.split(''):l===2?'BCDFGLMNPSTV'.split(''):[`${c} ${pick('bcdfglmnpstv'.replace(c.toLowerCase(),''))}`,`${pick('BCDFGLMNPSTV'.replace(c,''))} ${c.toLowerCase()}`];
     return Q(p,{pic:LE(l===1?c:l===2?c.toLowerCase():c),opts:opts(ans,err),ans,cls:'txt',ok:`${c} e ${c.toLowerCase()} são a mesma letra.`,dica:'Compare o formato da letra.',ajuda:LE(`${c} ${c.toLowerCase()}`)});
   });
+  const voc2p=U2('voc2p','Vogais e consoantes','EF02LP01',1,[S('A, E, I, O, U são vogais.',D.palavra(['A','E','I','O','U'])),S('B, C e D são consoantes.',D.palavra(['B','C','D']))],l=>{
+    const n=pick(FIGS),c=n[0].toUpperCase(),vog='AEIOU'.includes(c),ans=vog?'vogal':'consoante';
+    if(l===4)return Q(`Qual desenho começa com uma ${ans}?`,{opts:figs(n,FIGS.filter(x=>('aeiou'.includes(x[0]))!==vog)),ans:n,cls:'cenas',ok:`${n.toUpperCase()} começa com ${c}.`,dica:`${c} é ${ans}.`,ajuda:LE(n)});
+    return Q(l===1?'A primeira letra do desenho é vogal ou consoante?':l===2?`A letra ${c} é vogal ou consoante?`:`${n.toUpperCase()} começa com vogal ou consoante?`,{pic:l===2?LE(c):PIC(n),opts:shuffle(['vogal','consoante']).map(x=>O(x,x.toUpperCase())),ans,cls:'txt',ok:`${c} é ${ans}.`,dica:'As vogais são A, E, I, O, U.',ajuda:'A · E · I · O · U'});
+  });
+  const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 });
