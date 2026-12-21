@@ -61,18 +61,19 @@ window.TRILHA_CONTEUDO.push(api => {
       return {t:'opc',p,s:p,pic:`<div style="position:relative">${D[figura](false)}${cue}</div>`,ans:c,ok:`${D.cieNome(c)} ${partes[c]}.`,dica:why,ajuda:l===1?partes[c]:''};
     }});
   }
-  function conceitos(ano,m,id,title,bncc,bank){
+  function conceitos(ano,m,id,title,bncc,bank,extra=null){
     const B=bank.map(([k,d,e])=>({k,d,e}));
     return U({ano,id,title,bncc,color:cores[m-1],intro:[
       txt(`${B[0].e} ${B[0].k}: ${B[0].d}.`,card(B[0].k)),
-      txt(`${B[1].e} ${B[1].k}: ${B[1].d}.`,card(B[1].k))
+      txt(`${B[1].e} ${B[1].k}: ${B[1].d}.`,card(B[1].k)),
+      ...(extra?[txt(extra[0],extra[1])]:[])
     ],gen(l){
       const x=pick(B);let p,ans,opts;
       if(l===1){p=`${x.d}: que nome tem?`;ans=x.k;opts=sortear(ans,B.map(y=>y.k),2);}
       else if(l===2){const ver=rnd(0,1)===1,d=ver?x.d:pick(B.filter(y=>y.k!==x.k)).d;p=`Verdadeiro ou falso? ${x.k}: ${d}.`;ans=ver?'V':'F';opts=['V','F'];}
       else if(l===3){p=`${x.k}: o que é?`;ans=x.d;opts=sortear(ans,B.map(y=>y.d),3);}
       else {p=`${x.e} Que conceito explica isso?`;ans=x.k;opts=sortear(ans,B.map(y=>y.k),3);}
-      return {t:'opc',p,s:p,opts:opts.map(v=>O(v,v==='V'?'Verdadeiro':v==='F'?'Falso':v)),ans,cls:'txt',ok:`${x.k}: ${x.d}.`,dica:`${x.e} ${x.k}: ${x.d}.`,ajuda:l===1?x.e:''};
+      return {t:'opc',p,s:p,opts:opts.map(v=>O(v,v==='V'?'Verdadeiro':v==='F'?'Falso':v)),ans,cls:'txt cie-txt',ok:`${x.k}: ${x.d}.`,dica:`${x.e} ${x.k}: ${x.d}.`,ajuda:l===1?x.e:''};
     }});
   }
   function classifica(ano,m,id,title,bncc,groups,bank,extra=''){
@@ -86,7 +87,7 @@ window.TRILHA_CONTEUDO.push(api => {
       if(l<=2){p=`${x.item}: em que grupo fica?`;ans=x.g;opts=sortear(ans,gs,l===1?2:3);}
       else if(l===3){p=`Qual exemplo pertence ao grupo ${x.g}?`;ans=x.item;opts=sortear(ans,B.filter(y=>y.g!==x.g).map(y=>y.item),3);}
       else {const ver=rnd(0,1)===1,g=ver?x.g:pick(gs.filter(y=>y!==x.g));p=`Verdadeiro ou falso? ${x.item} pertence ao grupo ${g}.`;ans=ver?'V':'F';opts=['V','F'];}
-      return {t:'opc',p,s:p,opts:opts.map(v=>O(v,v==='V'?'Verdadeiro':v==='F'?'Falso':v)),ans,cls:'txt',ok:`${x.item}: ${x.g}. ${groups[x.g]}.`,dica:`${groups[x.g]}.`,ajuda:l===1?groups[x.g]:''};
+      return {t:'opc',p,s:p,opts:opts.map(v=>O(v,v==='V'?'Verdadeiro':v==='F'?'Falso':v)),ans,cls:'txt cie-txt',ok:`${x.item}: ${x.g}. ${groups[x.g]}.`,dica:`${groups[x.g]}.`,ajuda:l===1?groups[x.g]:''};
     }});
   }
   function ordem(ano,m,id,title,bncc,steps,why,pic=''){
@@ -96,13 +97,13 @@ window.TRILHA_CONTEUDO.push(api => {
     ],gen(l){
       const antes=l===2||(l===4&&rnd(0,1)===1),i=rnd(antes?1:0,antes?steps.length-1:steps.length-2);
       const ans=steps[i+(antes?-1:1)],p=`Na sequência ${title.toLowerCase()}, o que vem ${antes?'antes':'depois'} de ${steps[i]}?`;
-      return {t:'opc',p,s:p,pic:l===1?pic:'',opts:sortear(ans,steps,l<=2?2:3).map(v=>O(v,v)),ans,cls:'txt',ok:`${steps[i]} → ${ans}.`,dica:why,ajuda:l===1?steps.join(' → '):''};
+      return {t:'opc',p,s:p,pic:l===1?pic:'',opts:sortear(ans,steps,l<=2?2:3).map(v=>O(v,v)),ans,cls:'txt cie-txt',ok:`${steps[i]} → ${ans}.`,dica:why,ajuda:l===1?steps.join(' → '):''};
     }});
   }
   function preve(ano,m,id,title,bncc,cases){
     return U({ano,id,title,bncc,color:cores[m-1],intro:cases.slice(0,2).map(([sit,resultado,,por])=>txt(`${sit} ${resultado}. ${por}`,card(resultado))),gen(l){
       const [sit,resultado,erros,por]=pick(cases),p=`${sit} O que acontece?`;
-      return {t:'opc',p,s:p,opts:shuffle([resultado,...shuffle(erros).slice(0,l<=2?1:2)]).map(v=>O(v,v)),ans:resultado,cls:'txt',ok:`${resultado}. ${por}`,dica:por,ajuda:l===1?por:''};
+      return {t:'opc',p,s:p,opts:shuffle([resultado,...shuffle(erros).slice(0,l<=2?1:2)]).map(v=>O(v,v)),ans:resultado,cls:'txt cie-txt',ok:`${resultado}. ${por}`,dica:por,ajuda:l===1?por:''};
     }});
   }
   api.CIE={visual,visualDuplo,sequencia,classificaVisual,toque,conceitos,classifica,ordem,preve,cores};
