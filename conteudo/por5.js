@@ -65,6 +65,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['FELIZ','Qual é sinônimo de FELIZ?','CONTENTE',['TRISTE','ZANGADO']],['ALTO','Qual é antônimo de ALTO?','BAIXO',['ELEVADO','GRANDE']],['RÁPIDO','Qual é sinônimo de RÁPIDO?','VELOZ',['LENTO','PARADO']],['CLARO','Qual é antônimo de CLARO?','ESCURO',['LUMINOSO','BRILHANTE']]]],
       ['hom5p','Homônimos','EF35LP12','Palavras de som igual podem ter sentidos e grafias diferentes.',[
         ['O CAVALO USA ___ .','Qual palavra completa a frase?','SELA',['CELA','SALA']],['O PRESO ESTÁ NA ___ .','Qual palavra completa a frase?','CELA',['SELA','SALA']],['O CARRO PRECISA DE ___ .','Qual palavra completa a frase?','CONSERTO',['CONCERTO','CONSERTOS']],['OUVI UM ___ DE PIANO.','Qual palavra completa a frase?','CONCERTO',['CONSERTO','CONSERTOS']]]],
+      ['gjh5p','G, J e H inicial','EF05LP01','Observe a grafia de cada palavra.',[
+        ['GIRAFA','Qual palavra está correta?','GIRAFA',['JIRAFA','HIRAFA']],['JANELA','Qual palavra está correta?','JANELA',['GANELA','HANELA']],['HOJE','Qual palavra está correta?','HOJE',['OJE','GOJE']],['HOMEM','Qual palavra está correta?','HOMEM',['OMEM','JOMEM']]]]
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
