@@ -15,7 +15,7 @@ window.TRILHA_CONTEUDO.push(api => {
     const B=linhas.map(([texto,p,c,e])=>({texto,p,c,e})), a=B[0];
     return unit(id,title,m,bncc,[P(exp,L(a.texto)),P(`Veja como resolver: ${a.p} ${a.c}.`,L(a.texto+' → '+a.c))],l=>{
       const x=pick(B), p=l===4?`Leia a frase e responda: ${x.p}`:x.p;
-      return q(p,{pic:L(x.texto),opts:opts(x.c,x.e),ans:x.c,cls:'txt',ok:`${x.c}.`,dica:`Observe ${x.texto}.`,ajuda:l===1?`${a.texto} → ${a.c}`:''});
+      return q(p,{pic:L(x.texto),opts:opts(x.c,l===1?x.e.slice(0,1):x.e),ans:x.c,cls:'txt',ok:`${x.c}.`,dica:`Observe ${x.texto}.`,ajuda:l===1?`${a.texto} → ${a.c}`:''});
     });
   }
   function grafia(id,title,m,bncc,exp,linhas){
@@ -37,4 +37,11 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   /* Unidades na ordem do plano. */
+  const dados=[
+    ['Sons da palavra',[
+      ['dit5p','Ditongos','EF05LP01','Duas vogais na mesma sílaba formam ditongo.',[
+        ['PAI','O encontro AI de PAI é?','ditongo decrescente',['ditongo crescente','hiato']],['QUASE','O encontro UA de QUASE é?','ditongo crescente',['ditongo decrescente','hiato']],['MÃE','O encontro ÃE de MÃE é?','ditongo nasal',['ditongo oral','hiato']],['BOI','O encontro OI de BOI é?','ditongo oral',['ditongo nasal','hiato']]]],
+    ]],
+  ];
+  dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
 });
