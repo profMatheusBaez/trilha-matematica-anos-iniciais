@@ -214,4 +214,8 @@ window.TRILHA_CONTEUDO.push(api => {
     const [n,ans,e1,e2]=pick(ADJETIVOS);return Q(l===4?`Complete: ${n==='gelo'||n==='sol'?'O':'A'} ${n.toUpperCase()} é ___.`:`Como é o desenho de ${n.toUpperCase()}?`,{pic:PIC(n),opts:opts(ans,[e1,e2]),ans,cls:'txt',ok:`${n.toUpperCase()} ${ans.toUpperCase()}.`,dica:`Observe a característica de ${n.toUpperCase()}.`,ajuda:LE(ans)});
   });
   const SINONIMOS=[['feliz','alegre','triste','bravo'],['bonito','belo','feio','sujo'],['rápido','veloz','lento','parado'],['grande','enorme','pequeno','curto']];
+  const sin2p=U2('sin2p','Sinônimos','EF02LP10',9,[S('FELIZ e ALEGRE têm sentidos parecidos.',LE('feliz · alegre')),S('Palavras de sentido parecido são sinônimos.',LE('bonito · belo'))],l=>{
+    const [base,ans,e1,e2]=pick(SINONIMOS);return Q(l===4?`Bia está ${base.toUpperCase()}. Qual palavra pode entrar no lugar de ${base.toUpperCase()}?`:`Qual palavra tem sentido parecido com ${base.toUpperCase()}?`,{pic:l===1?LE(`${base} · ${ans}`):LE(base),opts:opts(ans,[e1,e2]),ans,cls:'txt',ok:`${base.toUpperCase()} e ${ans.toUpperCase()}.`,dica:'Procure uma palavra de sentido parecido.',ajuda:LE(ans)});
+  });
+  const ANTONIMOS=[['feliz','triste','alegre','contente'],['claro','escuro','brilhante','iluminado'],['grande','pequeno','enorme','gigante'],['quente','frio','morno','aquecido']];
 });
