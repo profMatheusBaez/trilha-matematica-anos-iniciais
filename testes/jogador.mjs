@@ -25,7 +25,7 @@ const CORTE = () => {
   if (sc) { const r = sc.getBoundingClientRect();
     if (sc.scrollHeight > sc.clientHeight + 3 || sc.scrollWidth > sc.clientWidth + 3) out.push(`cena ${sc.scrollWidth}x${sc.scrollHeight} > ${sc.clientWidth}x${sc.clientHeight}`);
     for (const el of sc.querySelectorAll('svg,button,.eq,.basket,table,img,.gopt')) { const b = el.getBoundingClientRect(); if (!b.width) continue;
-      if (b.top < r.top-3 || b.bottom > r.bottom+3 || b.left < r.left-3 || b.right > r.right+3) { out.push('fora: '+(el.className.baseVal ?? el.className)); break; } } }
+      if (b.top < r.top-3 || b.bottom > r.bottom+3 || b.left < r.left-3 || b.right > r.right+3) { out.push(`fora: ${el.className.baseVal ?? el.className} (${Math.round(b.left)},${Math.round(b.top)}..${Math.round(b.right)},${Math.round(b.bottom)} / ${Math.round(r.left)},${Math.round(r.top)}..${Math.round(r.right)},${Math.round(r.bottom)})`); break; } } }
   for (const id of ['pad','prompt']) { const e = document.getElementById(id); if (e && e.offsetParent){ const b = e.getBoundingClientRect(); if (b.bottom > vh+2 || b.right > vw+2) out.push(id+' fora'); } }
   return out.join('; ');
 };
