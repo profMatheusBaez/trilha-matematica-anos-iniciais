@@ -274,11 +274,13 @@ window.TRILHA_CONTEUDO.push(api => {
     ['NINA CORREU DEPRESSA','DEPRESSA indica tempo, lugar ou modo?','modo',['tempo','lugar']],
     ['DAVI SAIRÁ AMANHÃ','AMANHÃ indica tempo, lugar ou modo?','tempo',['lugar','modo']]
   ]);
-  const pqe4p=escolha('pqe4p','Por que, porque, mas e mal',9,'EF04LP01','Cada forma tem função diferente na frase.',[
+  const pqe4p=escolha('pqe4p','Por que, porque, mais/mas, mau/mal',9,'EF04LP01','Cada forma tem função diferente na frase.',[
     ['___ BIA FALTOU?','Qual forma inicia a pergunta?','Por que',['Porque','Porquê']],
     ['BIA FALTOU ___ ESTAVA DOENTE.','Qual forma dá a explicação?','porque',['por que','porquê']],
     ['EU QUERIA IR, ___ CHOVEU.','Qual palavra mostra oposição?','mas',['mais','mau']],
-    ['O GATO DORMIU ___.','Qual palavra indica o contrário de BEM?','mal',['mau','mais']]
+    ['O GATO DORMIU ___.','Qual palavra indica o contrário de BEM?','mal',['mau','mais']],
+    ['BIA QUER ___ ÁGUA.','Qual palavra indica maior quantidade?','mais',['mas','mal']],
+    ['O LOBO É ___.','Qual palavra indica o contrário de BOM?','mau',['mal','mas']]
   ]);
   MOD(4,'Módulo 9 · Oração e advérbio',[suj4p,prd4p,adv4p,pqe4p],'por');
 
