@@ -53,6 +53,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['CA-FÉ','CAFÉ é?','oxítona',['paroxítona','proparoxítona']],['JA-NE-LA','JANELA é?','paroxítona',['oxítona','proparoxítona']],['MÚ-SI-CA','MÚSICA é?','proparoxítona',['oxítona','paroxítona']],['A-NEL','ANEL é?','oxítona',['paroxítona','proparoxítona']]]],
       ['ace5p','Acentue as palavras','EF05LP03','Observe a posição do acento gráfico.',[
         ['LÁPIS','Qual grafia é correta?','LÁPIS',['LAPIS','LAPÍS']],['MÚSICA','Qual grafia é correta?','MÚSICA',['MUSICA','MUSÍCA']],['CAFÉ','Qual grafia é correta?','CAFÉ',['CAFE','CÁFE']],['ÁRVORE','Qual grafia é correta?','ÁRVORE',['ARVORE','ARVÓRE']]]],
+      ['art5p','Artigos','EF05LP06','Artigos acompanham substantivos; definidos: o, a; indefinidos: um, uma.',[
+        ['A MENINA','Em A MENINA, A é artigo?','definido',['indefinido','pronome']],['UM LIVRO','Em UM LIVRO, UM é artigo?','indefinido',['definido','verbo']],['O CÃO','Em O CÃO, O é artigo?','definido',['indefinido','numeral']],['UMA CASA','Em UMA CASA, UMA é artigo?','indefinido',['definido','pronome']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
