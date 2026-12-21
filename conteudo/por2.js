@@ -1,0 +1,44 @@
+/* Português · 2º ano. Plano: docs/PLANO-PORTUGUES.md, seção 4.
+   Conteúdo e frases próprios; 9 módulos × 4 unidades × 5 fases. */
+window.TRILHA_CONTEUDO.push(api => {
+  const { U, MOD, pick, shuffle, D } = api;
+  const ano=2, C=['#1565c0','#2e7d32','#e65100','#6a1b9a','#c2185b','#00838f','#5d4037','#3949ab','#558b2f'];
+  const O=(v,h=v,a=v)=>({v,h,a}), S=(p,html)=>({p,s:p,html});
+  const Q=(p,x)=>({t:'opc',p,s:p,...x});
+  const U2=(id,title,bncc,m,intro,gen)=>U({ano,id,title,bncc,color:C[m-1],intro,gen});
+  const opts=(c,erros)=>shuffle([c,...shuffle([...new Set(erros)].filter(x=>x!==c)).slice(0,2)]).map(v=>O(v,String(v).toUpperCase()));
+  const PIC=n=>D.fig(n,110), LE=t=>D.leitura(t.toUpperCase());
+  const FIGS=['bola','casa','gato','pato','mala','sapo','dado','vaca','foca','lata','pipa','mesa','pente','navio','janela','cavalo','zebra','xícara','peixe','chave','folha','ninho','queijo','gelo','girafa','foguete','carro','rosa','pássaro','poço','maçã','pão','leões','aviões','blusa','flor','prato','trem','fralda'];
+  const figs=(c,erros=[])=>shuffle([c,...new Set([...erros,...shuffle(FIGS)].filter(x=>x!==c))].slice(0,3)).map(n=>O(n,PIC(n),n));
+  const PAL=['bo-la','ca-sa','ga-to','pa-to','sa-po','ma-la','da-do','pi-pa','fo-ca','va-ca','na-vi-o','ja-ne-la','ca-va-lo','ba-na-na','bo-ne-ca','e-le-fan-te','he-li-cóp-te-ro','hi-po-pó-ta-mo'].map(x=>({n:x.replaceAll('-',''),s:x.split('-')}));
+  const dica=n=>`Observe ${n.toUpperCase()} e leia por partes.`;
+  const mesa=(n,com)=>com?PIC(n):LE(n);
+  // Ortografia: desenho + lacuna, depois três grafias, e uso em uma frase própria.
+  // Cada linha: palavra, trecho correto, dois trechos incorretos, frase curta.
+  function ort(id,title,m,rows,bncc='EF02LP03'){
+    const B=rows.map(([n,alvo,err,frase])=>({n,alvo,err,frase})), e=B[0];
+    return U2(id,title,bncc,m,[S(`${e.n.toUpperCase()} tem ${e.alvo.toUpperCase()}.`,PIC(e.n)+D.palavra([e.alvo],0)),S('Leia as partes e observe como a palavra é escrita.',LE(B.slice(0,3).map(x=>x.n).join(' · ')))],l=>{
+      const w=pick(B), i=w.n.indexOf(w.alvo), a=w.n.slice(0,i), b=w.n.slice(i+w.alvo.length);
+      if(l<=2)return Q('Complete o nome do desenho.',{pic:PIC(w.n)+LE(`${a}__${b}`),opts:opts(w.alvo,w.err),ans:w.alvo,cls:'txt',ok:w.n.toUpperCase(),dica:dica(w.n),ajuda:D.palavra([a,w.alvo,b].filter(Boolean),a?1:0)});
+      if(l===3)return Q('Qual escrita combina com o desenho?',{pic:PIC(w.n),opts:opts(w.n,w.err.map(x=>a+x+b)),ans:w.n,cls:'txt',ok:w.n.toUpperCase(),dica:dica(w.n),ajuda:LE(w.n)});
+      return Q(`Complete a frase: ${w.frase.replace('___','?')}`,{pic:PIC(w.n),opts:opts(w.n,w.err.map(x=>a+x+b)),ans:w.n,cls:'txt',ok:w.frase.replace('___',w.n.toUpperCase()),dica:dica(w.n),ajuda:LE(w.n)});
+    });
+  }
+  // Escolha do desenho. O nome da resposta é único; distratores são escolhidos por tema.
+  function visual(id,title,m,items,bncc='EF02LP02'){
+    const e=items[0];return U2(id,title,bncc,m,[S(`${e[0].toUpperCase()} é o exemplo.`,PIC(e[0])+LE(e[0])),S('Observe o desenho e a palavra.',PIC(e[0])+D.palavra(e[0].split('')))],l=>{
+      const [n,p,al]=pick(items), opts=figs(n,al);
+      return Q(l===4?`Leia e toque em ${n.toUpperCase()}.`:p,{opts,ans:n,cls:'cenas',ok:n.toUpperCase(),dica:dica(n),ajuda:LE(n)});
+    });
+  }
+  // Classes: dois passos visuais; os níveis avançam para uma frase contextual.
+  function classe(id,title,m,rows,bncc='EF02LP11'){
+    const e=rows[0];return U2(id,title,bncc,m,[S(e[1],PIC(e[0])+LE(e[2])),S(e[3],LE(e[4]))],l=>{
+      const r=pick(rows), [n,pergunta,certo,exp,exemplo,err1,err2,frase]=r;
+      const p=l===1?pergunta:l===2?`Em ${n.toUpperCase()}, qual forma é adequada?`:l===3?`Escolha a forma correta para ${n.toUpperCase()}.`:`Complete a frase: ${frase.replace('___','?')}`;
+      return Q(p,{pic:l<=2?PIC(n):LE(frase.replace('___','___')),opts:opts(certo,[err1,err2]),ans:certo,cls:'txt',ok:frase.replace('___',certo.toUpperCase()),dica:exp,ajuda:l===1?LE(exemplo):''});
+    });
+  }
+
+  /* Unidades adicionadas abaixo na ordem exata do plano. */
+});
