@@ -42,4 +42,11 @@ window.TRILHA_CONTEUDO.push(api => {
 
 
   // M1 · Alfabeto (CFP2 B11 p.91–98)
+  const abc2p=U2('abc2p','Maiúscula e minúscula','EF02LP01',1,[S('B e b são a mesma letra.',LE('B b · P p')),S('A primeira letra dos nomes próprios é maiúscula.',LE('Bia · Léo'))],l=>{
+    const c=pick('BCDFGLMNPSTV'.split('')), p=l===1?'Qual minúscula corresponde à letra maiúscula?':l===2?'Qual maiúscula corresponde à letra minúscula?':l===3?'Qual par mostra a mesma letra?':'Qual letra maiúscula inicia o nome do desenho?';
+    if(l===4){const n=pick(FIGS.filter(x=>x[0]===c.toLowerCase()));return Q(p,{pic:PIC(n),opts:opts(c,['B','C','D','F','G','L','M','N','P','S','T','V']),ans:c,cls:'txt',ok:`${n.toUpperCase()} começa com ${c}.`,dica:`Observe ${n.toUpperCase()}.`,ajuda:LE(n)});}
+    const ans=l===1?c.toLowerCase():l===2?c:`${c} ${c.toLowerCase()}`;
+    const err=l===1?'bcdfglmnpstv'.split(''):l===2?'BCDFGLMNPSTV'.split(''):[`${c} ${pick('bcdfglmnpstv'.replace(c.toLowerCase(),''))}`,`${pick('BCDFGLMNPSTV'.replace(c,''))} ${c.toLowerCase()}`];
+    return Q(p,{pic:LE(l===1?c:l===2?c.toLowerCase():c),opts:opts(ans,err),ans,cls:'txt',ok:`${c} e ${c.toLowerCase()} são a mesma letra.`,dica:'Compare o formato da letra.',ajuda:LE(`${c} ${c.toLowerCase()}`)});
+  });
 });
