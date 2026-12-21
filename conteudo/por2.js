@@ -126,4 +126,8 @@ window.TRILHA_CONTEUDO.push(api => {
   MOD(2,'Módulo 4 · S, SS, Ç, Z',[ss2p,ce2p,sz2p,sx2p],'por');
 
   // M5 · Sons nasais e dígrafos (CFP2 B7, B9, B12)
+  const mn2p=ort('mn2p','M antes de P e B',5,[
+    ['tampa','am',['an','ã'],'A ___ FECHOU O POTE.'],['lâmpada','âm',['ân','ã'],'A ___ ACENDEU.'],
+    ['empada','em',['en','e'],'A ___ É QUENTE.'],['carimbo','im',['in','i'],'O ___ MARCOU O PAPEL.'],
+    ['bombom','om',['on','o'],'O ___ É DOCE.']],'EF02LP05');
 });
