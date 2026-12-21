@@ -82,4 +82,12 @@ window.TRILHA_CONTEUDO.push(api => {
     return Q(`Qual palavra se forma com ${embar.join(' · ').toUpperCase()}?`,{pic:l===1?PIC(w.n):D.palavra(embar),opts:opts(w.n,FIGS.filter(x=>x!==w.n&&x.length>=w.n.length-2&&x.length<=w.n.length+2)),ans:w.n,cls:'txt',ok:w.n.toUpperCase(),dica:`Ordene as partes: ${w.s.join(' · ').toUpperCase()}.`,ajuda:l===1?D.palavra(w.s):''});
   });
   const TROCAS=[['mala','bola','MA','BO'],['pato','gato','PA','GA'],['casa','mesa','CA','ME'],['foca','vaca','FO','VA']];
+  const tro2p=U2('tro2p','Trocar uma sílaba','EF02LP02',2,[S('Trocando PA por GA, PATO vira GATO.',PIC('pato')+PIC('gato')+D.palavra(['PA','GA'])),S('Uma parte diferente forma outra palavra.',LE('PA-TO → GA-TO'))],l=>{
+    const [a,b,sa,sb]=pick(TROCAS),p=l===4?`Troque ${sa} por ${sb} em ${a.toUpperCase()}. Qual palavra se forma?`:`Qual desenho mostra ${b.toUpperCase()}, depois da troca?`;
+    return Q(p,{pic:l<=2?PIC(a)+D.palavra([sa,sb]):LE(`${a} → ?`),opts:figs(b,[a,...FIGS.filter(x=>x!==a&&x!==b)]),ans:b,cls:'cenas',ok:`${a.toUpperCase()} → ${b.toUpperCase()}`,dica:`A primeira sílaba agora é ${sb}.`,ajuda:LE(b)});
+  });
+  MOD(2,'Módulo 2 · Sílabas',[sil2p,qnt2p,des2p,tro2p],'por');
+
+
+  // M3 · Sons parecidos (CFP2 B3, B6, B9)
 });
