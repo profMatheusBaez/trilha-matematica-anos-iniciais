@@ -1,6 +1,14 @@
-# Trilha de Matemática · Anos iniciais
+# Trilhas de aprendizagem · Matemática e Língua Portuguesa
 
 App de matemática no estilo Duolingo para o **1º ao 5º ano**, alinhado à BNCC. Ele roda no PC do laboratório (monitor 23", 1920×1080) e no celular, em casa. Funciona sem internet depois da primeira visita (PWA).
+
+**Língua Portuguesa, 1º ano:** 9 módulos, 36 unidades e 180 fases de alfabetização, conforme `docs/PLANO-PORTUGUES.md`. Na página inicial, escolha **Português → 1º ano**. Os demais anos de Português ainda não têm trilha.
+
+| Disciplina / ano | Módulos | Unidades | Fases |
+| --- | --- | --- | --- |
+| Língua Portuguesa · 1º | 9 (letras e vogais; sílabas; famílias; letras especiais; dígrafos; sons nasais; encontros e frases) | 36 | 180 |
+
+O texto das novas atividades contém a mesma informação da narração. Figuras são usadas nas escolhas de objetos; letras, sílabas, palavras e números aparecem nas atividades que pedem leitura, escrita por escolha ou contagem. A figura de exame de raio X tem legenda para explicitar seu significado.
 
 **Jogar:** abra `index.html` no navegador ou use o link do GitHub Pages do repositório. No topo da tela inicial, escolha o ano.
 
@@ -26,6 +34,8 @@ Cada módulo tem **4 unidades × 5 fases = 20 fases** (45 módulos, 180 unidades
 
 - `index.html`: motor (trilha, fila, ciclo de resposta, recompensa, progresso) e os módulos 1 a 5 do 1º ano, que têm mecânicas próprias (ligar frutas, separar em caixas, colar de contas...).
 - `conteudo/desenhos.js`: todos os desenhos em SVG (relógio, cédulas e moedas, frações, material dourado, malha, plano cartesiano, gráficos, sólidos, balança, dado...).
+- `conteudo/figuras.js`: 147 figuras próprias/reutilizadas para alfabetização (`D.fig`), cartões de sílabas e letras, leitura e balões. Carregado depois dos arquivos antigos e antes de Português; os nomes das funções ficam estáveis para a futura identidade visual.
+- `conteudo/por1.js`: as 36 unidades de Português, na ordem e com os IDs do plano. Usa `familia()` e o padrão de ortografia do modelo testado, com os tipos existentes `opc` e `conta`.
 - `conteudo/extra1.js` a `extra5.js`: unidades que completam cada módulo até 4 unidades.
 - `conteudo/ano1.js` a `ano5.js`: cada unidade é um registro `U({ ano, id, title, bncc, intro, gen })`. O gerador `gen(nível)` devolve uma questão de teclado (`t:'conta'`) ou de escolha (`t:'opc'`) para os níveis 1 a 4.
 
@@ -39,6 +49,13 @@ npx playwright install chromium
 npm test                  # jogador automático: todas as fases no PC e no celular
 ANO=3 npm test            # só um ano
 node testes/fuzz.mjs      # gera milhares de questões e confere se estão bem formadas
+node testes/audio.mjs     # confere fala e informação disponível na tela
+node testes/portugues.mjs # IDs, ordem, módulos, figuras e paridade p/s do 1º ano
+DISC=por ANO=1 node testes/jogador.mjs # 180 fases de Português no PC e no celular
 ```
+
+No PowerShell, defina as variáveis antes do comando: `$env:N='200'; node testes/fuzz.mjs` e `$env:DISC='por'; $env:ANO='1'; node testes/jogador.mjs`.
+
+Não foi criada a mecânica `monta`: as atividades usam os botões HTML do motor existente. Escrita à mão e produção livre de texto permanecem atividades mediadas pelo professor. A nova identidade visual será feita em outra etapa.
 
 O jogador automático erra de propósito em algumas fases e salva prints em `testes/prints/`.
