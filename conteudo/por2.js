@@ -147,4 +147,9 @@ window.TRILHA_CONTEUDO.push(api => {
     ['blusa','bl',['b','br'],'A ___ É ROSA.'],['clipe','cl',['c','cr'],'O ___ PRENDE PAPÉIS.'],
     ['flor','fl',['f','fr'],'A ___ NASCEU.'],['globo','gl',['g','gr'],'O ___ MOSTRA A TERRA.'],
     ['planta','pl',['p','pr'],'A ___ CRESCEU.']]);
+  const br2p=ort('br2p','BR, CR, DR e TR',6,[
+    ['brócolis','br',['b','bl'],'O ___ É VERDE.'],['cravo','cr',['c','cl'],'O ___ É UMA FLOR.'],
+    ['dragão','dr',['d','dl'],'O ___ É DE FAZ DE CONTA.'],['fralda','fr',['f','fl'],'A ___ ESTÁ LIMPA.'],
+    ['grilo','gr',['g','gl'],'O ___ SALTOU.'],['prato','pr',['p','pl'],'O ___ ESTÁ NA MESA.'],
+    ['trem','tr',['t','tl'],'O ___ PARTIU.']]);
 });
