@@ -77,4 +77,9 @@ window.TRILHA_CONTEUDO.push(api => {
     const w=pick(PAL.filter(x=>x.s.length===(l===1?2:l===2?3:l===3?3:4))),p=`Quantas sílabas tem ${w.n.toUpperCase()}?`;
     return {t:'conta',p,s:p,pic:l===1?PIC(w.n):LE(w.n),eq:'{?}',ans:w.s.length,ok:`${w.s.join(' · ').toUpperCase()} tem ${w.s.length} sílabas.`,dica:'Conte uma palma por sílaba.',ajuda:D.palavra(w.s)};
   });
+  const des2p=U2('des2p','Desembaralhar sílabas','EF02LP02',2,[S('BO e LA, na ordem certa, formam BOLA.',PIC('bola')+D.palavra(['bo','la'])),S('A ordem das sílabas muda a palavra.',LE('BO · LA → BOLA'))],l=>{
+    const w=pick(PAL.filter(x=>x.s.length===(l<=2?2:l===3?3:4))), embar=shuffle(w.s);
+    return Q(`Qual palavra se forma com ${embar.join(' · ').toUpperCase()}?`,{pic:l===1?PIC(w.n):D.palavra(embar),opts:opts(w.n,FIGS.filter(x=>x!==w.n&&x.length>=w.n.length-2&&x.length<=w.n.length+2)),ans:w.n,cls:'txt',ok:w.n.toUpperCase(),dica:`Ordene as partes: ${w.s.join(' · ').toUpperCase()}.`,ajuda:l===1?D.palavra(w.s):''});
+  });
+  const TROCAS=[['mala','bola','MA','BO'],['pato','gato','PA','GA'],['casa','mesa','CA','ME'],['foca','vaca','FO','VA']];
 });
