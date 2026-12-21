@@ -112,4 +112,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['casa','s',['ss','z'],'A ___ TEM JANELA.'],['rosa','s',['ss','z'],'A ___ É VERMELHA.'],
     ['pássaro','ss',['s','ç'],'O ___ CANTOU.'],['osso','ss',['s','ç'],'O ___ CAIU.'],
     ['vassoura','ss',['s','ç'],'A ___ VARREU O CHÃO.']]);
+  const ce2p=ort('ce2p','C e Ç',4,[
+    ['cenoura','ce',['se','çe'],'A ___ É LARANJA.'],['cidade','ci',['si','çi'],'A ___ TEM RUAS.'],
+    ['poço','ço',['co','so'],'O ___ TEM ÁGUA.'],['laço','ço',['co','so'],'O ___ É ROSA.'],
+    ['taça','ça',['ca','sa'],'A ___ CAIU.']]);
 });
