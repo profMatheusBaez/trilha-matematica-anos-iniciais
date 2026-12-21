@@ -210,4 +210,8 @@ window.TRILHA_CONTEUDO.push(api => {
 
   // M9 · Adjetivo, sentido e ação (CFP2 B14 p.119–128)
   const ADJETIVOS=[['bola','redonda','quadrada','listrada'],['gelo','frio','quente','macio'],['girafa','alta','baixa','pequena'],['sol','brilhante','escuro','molhado']];
+  const adj2p=U2('adj2p','Como é?','EF02LP10',9,[S('A bola é redonda. REDONDA diz como ela é.',PIC('bola')+LE('bola redonda')),S('A palavra que diz como é chama adjetivo.',LE('a bola redonda'))],l=>{
+    const [n,ans,e1,e2]=pick(ADJETIVOS);return Q(l===4?`Complete: ${n==='gelo'||n==='sol'?'O':'A'} ${n.toUpperCase()} é ___.`:`Como é o desenho de ${n.toUpperCase()}?`,{pic:PIC(n),opts:opts(ans,[e1,e2]),ans,cls:'txt',ok:`${n.toUpperCase()} ${ans.toUpperCase()}.`,dica:`Observe a característica de ${n.toUpperCase()}.`,ajuda:LE(ans)});
+  });
+  const SINONIMOS=[['feliz','alegre','triste','bravo'],['bonito','belo','feio','sujo'],['rápido','veloz','lento','parado'],['grande','enorme','pequeno','curto']];
 });
