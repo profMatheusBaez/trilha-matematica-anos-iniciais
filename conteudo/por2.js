@@ -62,4 +62,11 @@ window.TRILHA_CONTEUDO.push(api => {
     return Q(l===1?`Qual letra vem depois de ${c}?`:l===2?`Qual letra vem antes de ${c}?`:`Entre ${ant} e ${dep}, qual vem primeiro?`,{pic:D.palavra([ant,c,dep],-1,l===1?2:l===2?0:-1),opts:opts(ans,[c,dep,ABC[i+2]]),ans,cls:'txt',ok:`${ant} · ${c} · ${dep}`,dica:'Leia as letras da esquerda para a direita.',ajuda:D.palavra([ant,c,dep])});
   });
   const NOMES=['Bia','Léo','Ana','Davi','Lia','Caio','Nina','Théo','Rafa','Malu'];
+  const nom2p=U2('nom2p','Nome próprio','EF02LP01',1,[S('O nome de uma pessoa começa com maiúscula.',LE('Bia · Léo')),S('Nomes de objetos começam com minúscula no meio da frase.',LE('Bia viu uma bola.'))],l=>{
+    const n=pick(NOMES), err1=n.toLowerCase(), err2=n.toUpperCase().slice(0,2)+n.slice(2);
+    return Q(l===4?`Complete: ___ viu uma bola. O nome é ${n}.`:`Qual escrita está correta para o nome ${n}?`,{pic:l===1?LE(n):'',opts:opts(n,[err1,err2]),ans:n,cls:'txt',ok:`${n} começa com maiúscula.`,dica:'Nome de pessoa começa com letra maiúscula.',ajuda:LE(n)});
+  });
+  MOD(2,'Módulo 1 · Alfabeto',[abc2p,voc2p,oab2p,nom2p],'por');
+
+  // M2 · Sílabas (CFP2 B2 p.21, B12 p.99–100)
 });
