@@ -121,6 +121,8 @@ window.TRILHA_CONTEUDO.push(api => {
     ['Oração e ligações',[
       ['suj5p','Sujeito e predicado','EF05LP07','Sujeito é de quem se fala; predicado informa algo sobre o sujeito.',[
         ['O CÃO LATE.','Qual é o sujeito?','O CÃO',['LATE','O CÃO LATE']],['A MENINA CANTA.','Qual é o predicado?','CANTA',['A MENINA','A MENINA CANTA']],['OS PÁSSAROS VOAM.','Qual é o sujeito?','OS PÁSSAROS',['VOAM','OS PÁSSAROS VOAM']],['PEDRO CORRE.','Qual é o predicado?','CORRE',['PEDRO','PEDRO CORRE']]]],
+      ['adv5p','Advérbio','EF05LP07','Advérbio pode indicar tempo, lugar, modo ou intensidade.',[
+        ['ELA CHEGOU ONTEM.','ONTEM indica?','tempo',['lugar','modo']],['ELE MORA AQUI.','AQUI indica?','lugar',['tempo','intensidade']],['ELA FALOU CALMAMENTE.','CALMAMENTE indica?','modo',['lugar','tempo']],['ELE CORREU MUITO.','MUITO indica?','intensidade',['tempo','lugar']]]],
     ]]
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
