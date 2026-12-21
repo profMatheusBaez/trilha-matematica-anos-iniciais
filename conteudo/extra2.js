@@ -81,7 +81,7 @@ window.TRILHA_CONTEUDO.push(api => {
   const rep2 = U({ ano, id:'rep2', title:'Repartir igualmente', bncc:'EF02MA08', color:'#00838f',
     intro:[ { p:'12 balas para 3 crianças', s:'Doze balas repartidas entre três crianças: dê uma para cada, de novo e de novo, até acabar. Cada uma fica com quatro.', html:D.grupos(3,4) } ],
     gen(l){ const k = pick(l===1?[2]:l===2?[2,3]:[2,3,4,5]), q = rnd(2, l===4?8:5), n = k*q, x = pick(['balas','figurinhas','lápis','biscoitos']);
-      return { t:'conta', pic: l<=2 ? D.grupos(k,q) : '', p:`${n} ${x} para ${k} crianças. Quanto cada uma ganha?`, s:`${n} ${x} repartidos igualmente entre ${k} crianças. Quanto cada uma ganha?`, eq:`${n} ÷ ${k} = {?}`, ans:q, ok:`Cada uma ganha ${q}.`, dica:`Que número vezes ${k} dá ${n}?` }; } });
+      return { t:'conta', pic: l<=2 ? D.grupos(k,q) : '', p:`${n} ${x} divididos igualmente entre ${k} crianças. Quanto cada uma ganha?`, s:`${n} ${x} repartidos igualmente entre ${k} crianças. Quanto cada uma ganha?`, eq:`${n} ÷ ${k} = {?}`, ans:q, ok:`Cada uma ganha ${q}.`, dica:`Que número vezes ${k} dá ${n}?` }; } });
   ADD(5, lin2, rep2);
 
   /* ---------- Módulo 6 · Sequências e padrões ---------- */
@@ -104,7 +104,7 @@ window.TRILHA_CONTEUDO.push(api => {
     intro:[ { p:'A estrela está em C2', s:'Para achar a casa, procure a letra em cima e o número do lado. A estrela está na coluna C, linha dois: C2.', html:quad(4,3,[2,1],'★') } ],
     gen(l){ const cols = l===1?3:l===2?4:5, rows = l===1?3:4, c = rnd(0,cols-1), r = rnd(0,rows-1), ic = pick(['★','♥','●','▲']), ans = LET[c]+(r+1);
       const al = [LET[r%cols]+(c+1), LET[(c+1)%cols]+(r+1), LET[c]+((r+1)%rows+1)].filter(v=>v!==ans);
-      return { t:'opc', pic:quad(cols,rows,[c,r],ic), p:`Em que casa está o <em>${ic}</em>? (letra e número)`, s:'Em que casa está o desenho? Diga a letra e depois o número.', opts:shuffle([ans, ...[...new Set(al)].slice(0,2)]).map(v=>O(v,v)), ans, cls:'txt', ok:`Coluna ${LET[c]}, linha ${r+1}: ${ans}.`, dica:'A letra fica em cima; o número, do lado.' }; } });
+      return { t:'opc', pic:quad(cols,rows,[c,r],ic), p:`Em que casa está o <em>${ic}</em>? (letra e depois número)`, s:'Em que casa está o desenho? Diga a letra e depois o número.', opts:shuffle([ans, ...[...new Set(al)].slice(0,2)]).map(v=>O(v,v)), ans, cls:'txt', ok:`Coluna ${LET[c]}, linha ${r+1}: ${ans}.`, dica:'A letra fica em cima; o número, do lado.' }; } });
   const filaG = (n,p1,p2) => `<div class="objrow" style="flex-wrap:nowrap;gap:4px;width:100%">${Array.from({length:n},(_,i)=>`<div style="flex:1;aspect-ratio:1;border:3px solid #b0bec5;border-radius:10px;display:grid;place-items:center;max-width:calc(90px*var(--z))">${i===p1?`<svg class="dsn" viewBox="0 0 120 110" style="width:90%">${D.gato}</svg>`:i===p2?`<svg class="dsn" viewBox="0 0 120 110" style="width:90%">${D.bolaS}</svg>`:''}</div>`).join('')}</div>`;
   const pas2 = U({ ano, id:'pas2', title:'Quantos passos?', bncc:'EF02MA12', color:'#00695c',
     intro:[ { p:'Do gato até a bola', s:'Conte as casas que o gato anda até chegar na bola. Cada casa é um passo. Aqui são três passos.', html:filaG(6,1,4) } ],
@@ -151,6 +151,6 @@ window.TRILHA_CONTEUDO.push(api => {
       if (l<=3){ const i = rnd(0,2); return { t:'conta', pic:tb, p:`Quantos votos teve ${nomes[i]}?`, s:`Cada grupo cortado vale cinco. Quantos votos teve ${nomes[i]}?`, eq:'{?}', ans:vs[i], ok:`${nomes[i]}: ${vs[i]}.`, dica:'Conte de 5 em 5 os grupos cortados, depois os tracinhos soltos.' }; }
       const i = vs.indexOf(Math.max(...vs)); if (vs.filter(v=>v===vs[i]).length>1) vs[i]++;
       const tb2 = D.tabela(['Fruta','Votos'], nomes.map((n,k)=>[n, rot(vs[k])]));
-      return { t:'opc', pic:tb2, p:'Qual fruta ganhou?', s:'Qual fruta teve mais votos?', opts:nomes.map(n=>O(n,n)), ans:nomes[i], cls:'txt', ok:`${nomes[i]} ganhou com ${vs[i]}.`, dica:'Conte os votos de cada fruta e compare.' }; } });
+      return { t:'opc', pic:tb2, p:'Qual fruta teve mais votos?', s:'Qual fruta teve mais votos?', opts:nomes.map(n=>O(n,n)), ans:nomes[i], cls:'txt', ok:`${nomes[i]} ganhou com ${vs[i]}.`, dica:'Conte os votos de cada fruta e compare.' }; } });
   ADD(10, pic2, pes2);
 });

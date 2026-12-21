@@ -138,7 +138,7 @@ window.TRILHA_CONTEUDO.push(api => {
     ],
     gen(l){
       const d = rnd(2, l===1?4:5), q = rnd(2, l<=2?5:10), tot = d*q, n = pick(NOMES);
-      if (l===1) return { t:'conta', pic:D.grupos(d,q,'#ec407a'), p:`${tot} balas para ${d} crianças`, s:`${tot} balas foram divididas igualmente entre ${d} crianças. Quantas cada uma ganhou?`, eq:`${tot} ÷ ${d} = {?}`, ans:q, ok:`Cada uma ganhou ${q}.`, dica:'Conte as balas de um prato.' };
+      if (l===1) return { t:'conta', pic:D.grupos(d,q,'#ec407a'), p:`${tot} balas divididas igualmente entre ${d} crianças. Quantas cada uma ganhou?`, s:`${tot} balas foram divididas igualmente entre ${d} crianças. Quantas cada uma ganhou?`, eq:`${tot} ÷ ${d} = {?}`, ans:q, ok:`Cada uma ganhou ${q}.`, dica:'Conte as balas de um prato.' };
       if (l===2) return { t:'conta', pic:D.bolinhas(tot,'#66bb6a'), p:`${tot} lápis em caixas de ${q}`, s:`${tot} lápis em caixas com ${q} cada. Quantas caixas?`, eq:`${tot} ÷ ${q} = {?}`, ans:d, ok:`${d} caixas.`, dica:`Separe de ${q} em ${q} e conte os grupos.` };
       if (l===3) return { t:'conta', p:`${tot} ÷ ${d}`, s:`Quanto é ${tot} dividido por ${d}?`, eq:`${tot} ÷ ${d} = {?}`, ans:q, ok:`${d} × ${q} = ${tot}.`, dica:`Qual número vezes ${d} dá ${tot}?` };
       const txt = `${n} quer guardar ${tot} figurinhas em páginas com ${d} cada. Quantas páginas vai usar?`;

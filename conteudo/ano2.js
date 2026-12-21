@@ -321,7 +321,7 @@ window.TRILHA_CONTEUDO.push(api => {
       const pic = l===1 ? D.tabela(['Esporte','Votos'], es.map((e,i)=>[`${e[0]} ${e[1]}`, vs[i]])) : D.barras(es.map((e,i)=>[e[0], vs[i]]), { passo:l>=3?2:1 });
       const imax = vs.indexOf(Math.max(...vs));
       if (l===4){ const tot = vs.reduce((a,b)=>a+b,0); return { t:'conta', pic, p:'Quantas crianças votaram ao todo?', s:'Quantas crianças votaram ao todo?', eq:`${vs.join(' + ')} = {?}`, ans:tot, ok:`${tot} crianças.`, dica:'Some os votos de todas as colunas.' }; }
-      if (l===3){ return { t:'opc', pic, p:'Qual esporte ganhou?', s:'Qual esporte teve mais votos?', opts: es.map((e,i)=>O(String(i), `${e[0]}<small>${e[1]}</small>`, e[1])), ans:String(imax), cls:'mini', ok:`${es[imax][1]}: ${vs[imax]} votos.`, dica:'Procure a coluna mais alta.' }; }
+      if (l===3){ return { t:'opc', pic, p:'Qual esporte teve mais votos?', s:'Qual esporte teve mais votos?', opts: es.map((e,i)=>O(String(i), `${e[0]}<small>${e[1]}</small>`, e[1])), ans:String(imax), cls:'mini', ok:`${es[imax][1]}: ${vs[imax]} votos.`, dica:'Procure a coluna mais alta.' }; }
       const i = rnd(0,n-1);
       return { t:'conta', pic, p:`Quantos votos teve ${es[i][0]}?`, s:`Quantos votos teve ${es[i][1]}?`, eq:`${es[i][0]} = {?}`, ans:vs[i], ok:`${vs[i]} votos.`, dica:l===1?'Procure a linha do esporte na tabela.':'Siga o topo da coluna até os números da esquerda.' };
     } });

@@ -94,7 +94,7 @@ window.TRILHA_CONTEUDO.push(api => {
       return { t:'opc', p:`Qual é múltiplo de ${k}?`, s:`Qual destes números divide por ${k} sem sobrar?`, opts:shuffle([sim, ...al.slice(0,2)]).map(v=>O(String(v),String(v))), ans:String(sim), cls:'txt', ok:`${sim} = ${k} × ${sim/k}.`, dica:`Divida cada um por ${k} e veja qual não sobra nada.` }; } });
   const eqd4 = U({ ano, id:'eqd4', title:'Os dois lados iguais', bncc:'EF04MA14, EF04MA15', color:'#1565c0',
     intro:[ { p:'35 + ? = 50 − 5', s:'O sinal de igual é como uma balança equilibrada. Do lado direito, cinquenta menos cinco dá quarenta e cinco. Então trinta e cinco mais dez equilibra.', html:`${D.balanca('35 + ?','50 − 5',0)}<div class="eqbig">35 + 10 = 50 − 5</div>` } ],
-    gen(l){ const a = rnd(10, l<=2?50:200), b = rnd(5, 60), c = rnd(2, 30), dir = a+b;
+    gen(l){ const a = rnd(10, l<=2?50:200), b = rnd(5, 60), dir = a+b, c = rnd(2, Math.min(30,dir));
       if (l<=2) return { t:'conta', p:'Equilibre a igualdade', s:`${a} mais quanto é igual a ${dir+c} menos ${c}?`, eq:`${a} + {?} = ${dir+c} − ${c}`, ans:b, ok:`Os dois lados dão ${dir}.`, dica:`Calcule o lado direito primeiro: ${dir+c} − ${c}.` };
       if (l===3){ const x = rnd(2,9), y = rnd(2,9); return { t:'conta', p:'Equilibre a igualdade', s:`${x} vezes ${y*2} é igual a ${x*2} vezes quanto?`, eq:`${x} × ${y*2} = ${x*2} × {?}`, ans:y, ok:`Os dois lados dão ${x*y*2}.`, dica:'Se um fator dobra, o outro cai pela metade.' }; }
       return { t:'conta', p:'Equilibre a igualdade', s:`Quanto falta? ${a} mais ${b} é igual a quanto mais ${c}?`, eq:`${a} + ${b} = {?} + ${c}`, ans:dir-c, ok:`Os dois lados dão ${dir}.`, dica:`Some ${a} + ${b} e tire ${c}.` }; } });
@@ -126,8 +126,8 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){ const CS = ['Azul','Verde','Rosa','Roxo'].slice(0, l===1?3:4), vs = CS.map(()=>rnd(1, l===1?4:6)); let mx = Math.max(...vs); if (vs.filter(v=>v===mx).length>1){ vs[vs.indexOf(mx)]++; mx++; }
       const lista = shuffle(CS.flatMap((c,i)=>Array(vs[i]).fill(c)));
       const pic = `<div class="eqbig" style="font-size:calc(24px*var(--z));line-height:1.5;max-width:900px">${lista.join(', ')}</div>`;
-      if (l<=2){ const i = rnd(0,CS.length-1); return { t:'conta', pic, p:`Quantos votos teve ${CS[i]}?`, s:`Conte na lista: quantas vezes aparece ${CS[i]}?`, eq:'{?}', ans:vs[i], ok:`${CS[i]}: ${vs[i]}.`, dica:'Risque cada voto contado para não repetir.' }; }
-      if (l===3) return { t:'opc', pic, p:'Qual cor foi a mais votada?', s:'Conte os votos. Qual cor apareceu mais vezes?', opts:CS.map(c=>O(c,c)), ans:CS[vs.indexOf(mx)], cls:'txt', ok:`${CS[vs.indexOf(mx)]} com ${mx}.`, dica:'Conte cada cor e compare.' };
+      if (l<=2){ const i = rnd(0,CS.length-1); return { t:'conta', pic, p:`Quantas vezes ${CS[i]} aparece na lista de votos?`, s:`Conte na lista: quantas vezes aparece ${CS[i]}?`, eq:'{?}', ans:vs[i], ok:`${CS[i]}: ${vs[i]}.`, dica:'Risque cada voto contado para não repetir.' }; }
+      if (l===3) return { t:'opc', pic, p:'Qual cor apareceu mais vezes na lista de votos?', s:'Conte os votos. Qual cor apareceu mais vezes?', opts:CS.map(c=>O(c,c)), ans:CS[vs.indexOf(mx)], cls:'txt', ok:`${CS[vs.indexOf(mx)]} com ${mx}.`, dica:'Conte cada cor e compare.' };
       return { t:'conta', pic, p:'Quantas crianças votaram?', s:'Quantas crianças participaram da pesquisa?', eq:'{?}', ans:lista.length, ok:`${lista.length} votos.`, dica:'Conte todos os votos, um por um.' }; } });
   const dpl4 = U({ ano, id:'dpl4', title:'Tabela de dupla entrada', bncc:'EF04MA27', color:'#00695c',
     intro:[ { p:'Meninas e meninos', s:'A tabela mostra o esporte preferido de meninas e meninos. Some a linha para saber o total de um grupo; some a coluna para o total de um esporte.', html:D.tabela(['','Futebol','Vôlei'],[['Meninas','6','9'],['Meninos','10','4']]) } ],
