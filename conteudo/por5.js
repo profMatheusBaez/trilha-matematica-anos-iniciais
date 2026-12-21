@@ -83,6 +83,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['A COBRA MACHO','COBRA é classificada como?','epiceno',['comum de dois','sobrecomum']],['A ONÇA FÊMEA','ONÇA é classificada como?','epiceno',['comum de dois','sobrecomum']],['O ESTUDANTE','ESTUDANTE pode ter artigo O ou A. É?','comum de dois',['epiceno','sobrecomum']],['A CRIANÇA','CRIANÇA tem um gênero gramatical. É?','sobrecomum',['epiceno','comum de dois']]]],
       ['num5p','Plural de substantivos','EF05LP01','No plural, substantivos simples e compostos variam conforme sua formação.',[
         ['CIDADÃO','Qual é o plural de CIDADÃO?','CIDADÃOS',['CIDADÃES','CIDADÕES']],['PAPEL','Qual é o plural de PAPEL?','PAPÉIS',['PAPELS','PAPELES']],['BEIJA-FLOR','Qual é o plural de BEIJA-FLOR?','BEIJA-FLORES',['BEIJAS-FLOR','BEIJAS-FLORES']],['GUARDA-CHUVA','Qual é o plural de GUARDA-CHUVA?','GUARDA-CHUVAS',['GUARDAS-CHUVA','GUARDAS-CHUVAS']]]],
+      ['gra5p','Grau do substantivo','EF05LP01','Aumentativo e diminutivo expressam tamanho ou afeto.',[
+        ['CASINHA','CASINHA está em qual grau?','diminutivo',['aumentativo','normal']],['CASARÃO','CASARÃO está em qual grau?','aumentativo',['diminutivo','normal']],['LIVRINHO','LIVRINHO está em qual grau?','diminutivo',['aumentativo','normal']],['LIVRÃO','LIVRÃO está em qual grau?','aumentativo',['diminutivo','normal']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
