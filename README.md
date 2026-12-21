@@ -1,6 +1,6 @@
 # Trilhas de aprendizagem · Matemática, Português e Ciências
 
-App de matemática no estilo Duolingo para o **1º ao 5º ano**, alinhado à BNCC. Ele roda no PC do laboratório (monitor 23", 1920×1080) e no celular, em casa. Funciona sem internet depois da primeira visita (PWA).
+App de trilhas no estilo Duolingo para o **1º ao 5º ano**, alinhado à BNCC. Ele roda no PC do laboratório (monitor 23", 1920×1080) e no celular, em casa. Funciona sem internet depois da primeira visita (PWA).
 
 **Língua Portuguesa, 1º ano:** 9 módulos, 36 unidades e 180 fases de alfabetização, conforme `docs/PLANO-PORTUGUES.md`. Na página inicial, escolha **Português → 1º ano**. Do 6º ao 9º ano de Português ainda não há trilha.
 **Língua Portuguesa, 2º ano:** mais 9 módulos, 36 unidades e 180 fases de ortografia, sílabas, pontuação e sentido das palavras. Escolha **Português → 2º ano**.
@@ -11,6 +11,8 @@ App de matemática no estilo Duolingo para o **1º ao 5º ano**, alinhado à BNC
 | --- | --- | --- | --- |
 | Língua Portuguesa · 1º | 9 (letras e vogais; sílabas; famílias; letras especiais; dígrafos; sons nasais; encontros e frases) | 36 | 180 |
 | Língua Portuguesa · 2º | 9 (alfabeto; sílabas; sons parecidos; ortografia; sons nasais; encontros; pontuação; substantivo; sentido e ação) | 36 | 180 |
+| Língua Portuguesa · 3º, 4º e 5º | 9 por ano, conforme o plano de Português | 36 por ano | 180 por ano |
+| Ciências · 1º e 2º | 9 por ano, conforme o plano de Ciências | 36 por ano | 180 por ano |
 
 O texto das novas atividades contém a mesma informação da narração. Figuras são usadas nas escolhas de objetos; letras, sílabas, palavras e números aparecem nas atividades que pedem leitura, escrita por escolha ou contagem. A figura de exame de raio X tem legenda para explicitar seu significado.
 

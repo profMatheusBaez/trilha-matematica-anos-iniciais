@@ -319,6 +319,7 @@ window.TRILHA_CONTEUDO.push(api => {
   B.amanhecer=['amanhecer',P('M10 90h100M25 90a35 35 0 0 1 70 0','#ffca28')+P('M60 22v15m-37 18 10 9m64-9-10 9')];
   B.sol_alto=['Sol alto',C(60,38,26,'#ffca28')+P('M60 4v7m0 54v7M15 38h7m76 0h7M28 10l6 6m52-6-6 6M12 99h96')];
   B.folha_seca=['folha seca',P('M12 98Q17 32 101 16q-2 75-89 82z','#a1887f')+P('M13 97q42-33 84-75')];
+  B.folhas_caindo=['folhas caindo',P('M60 110V31m0 22Q33 24 17 42m43 17q28-38 47-16','none')+P('M16 58q23-10 21 15-18 13-21-15m67 9q26-14 24 14-20 14-24-14M43 91q18-9 19 13-19 12-19-13z','#a1887f')];
   B.casaco=['casaco',P('M42 17h36l29 22-16 25-12-10v55H41V54L29 64 13 39z','#ef5350')+P('M60 18v91M48 52h25')];
   B.frio=['frio',C(60,60,33,'#e1f5fe')+P('M60 8v104M15 34l90 52M15 86l90-52M45 18l15 11 15-11M45 102l15-11 15 11')];
   B.praia=['praia',P('M8 93q47-17 104 0v19H8z','#ffdf58')+C(93,28,17,'#ffca28')+P('M60 95V29m0 0q-46-7-48 27h96q-2-34-48-27z','#ef5350')];
@@ -421,10 +422,10 @@ window.TRILHA_CONTEUDO.push(api => {
   const sobre=(svg,spots,rotulo,w,h)=>`<div style="position:relative;width:min(88vw,calc(${w}px*var(--z)));aspect-ratio:${w}/${h}">${svg}${spots.map(([k,x,y])=>`<button class="gopt" data-v="${k}" aria-label="${D.cieNome(k)}" style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);min-width:0;min-height:0;padding:2px 6px;font-size:clamp(12px,1.5vw,18px)">${rotulo?D.cieNome(k):'?'}</button>`).join('')}</div>`;
   D.planta=(rotulo=false)=>{
     const figura=`<svg viewBox="0 0 240 280" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M120 196V85" fill="none" stroke="#2e7d32" stroke-width="12"/><path d="M120 150Q54 144 50 96q49-5 70 42M120 128q64-2 69-52-44-3-69 39" fill="#66bb6a"/><circle cx="120" cy="58" r="20" fill="#ffca28"/><circle cx="96" cy="55" r="16" fill="#f48fb1"/><circle cx="144" cy="55" r="16" fill="#f48fb1"/><circle cx="120" cy="32" r="16" fill="#f48fb1"/><path d="M120 174q16-8 29 1 6 17-13 27-14-10-16-28z" fill="#ef5350"/><path d="M120 196v44m0-20-39 36m39-30 40 31m-40-18-16 33m16-32 19 32" fill="none" stroke="#8d6e63" stroke-width="6"/><path d="M20 197h200"/></g></svg>`;
-    return sobre(figura,[['raiz',49,89],['caule',48,65],['folha',24,39],['flor',50,16],['fruta',60,68]],rotulo,320,320);
+    return sobre(figura,[['raiz',49,89],['caule',48,54],['folha',24,39],['flor',50,16],['fruta',60,68]],rotulo,320,320);
   };
   D.corpoPartes=(rotulo=false)=>{
-    const figura=`<svg viewBox="0 0 200 270" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="39" r="30" fill="#ffccaa"/><rect x="72" y="73" width="56" height="91" rx="17" fill="#90caf9"/><path d="M72 91L29 150m99-59 43 59M84 163l-23 82m55-82 23 82" fill="none" stroke="#ffccaa" stroke-width="22"/></g></svg>`;
+    const figura=`<svg viewBox="0 0 200 270" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="39" r="30" fill="#ffccaa"/><circle cx="89" cy="35" r="2"/><circle cx="111" cy="35" r="2"/><path d="M91 53q9 7 18 0" fill="none" stroke-width="2"/><rect x="72" y="73" width="56" height="91" rx="17" fill="#90caf9"/><path d="M72 91L29 150m99-59 43 59M84 163l-23 82m55-82 23 82" fill="none" stroke="#ffccaa" stroke-width="22"/></g></svg>`;
     return sobre(figura,[['cabeca',51,15],['tronco',51,44],['braco',15,51],['perna',70,87]],rotulo,280,360);
   };
   D.sombra=(hora='manha',rotulo=false)=>{

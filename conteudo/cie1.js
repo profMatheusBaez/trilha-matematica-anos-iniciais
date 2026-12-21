@@ -6,30 +6,30 @@ window.TRILHA_CONTEUDO.push(api=>{
   const S=(m,id,t,b,et,por)=>CIE.sequencia(ano,m,id,t,b,et,por);
   const T=(m,id,t,b,fig,partes,por)=>CIE.toque(ano,m,id,t,b,fig,partes,por);
 
-  const viv1c=V(1,'viv1c','Vivo ou não vivo','EF01CI01','Toque no ser vivo.','Toque no que não é vivo.',
+  const viv1c=V(1,'viv1c','Vivo ou não vivo','EF02CI04','Toque no ser vivo.','Toque no que não é vivo.',
     ['árvore','flor','peixe','gato'],['pedra','nuvem','bola','lata'],'Ser vivo nasce, cresce e precisa de alimento.');
   const nat1c=V(1,'nat1c','Da natureza ou fabricado','EF01CI01','Toque no que vem da natureza.','Toque no que foi feito por pessoas.',
     ['árvore','pedra','sol','peixe'],['casa','carro','bola','lata'],'A natureza tem plantas, animais, água, solo e Sol.');
-  const pla1c=T(1,'pla1c','Partes da planta','EF01CI01','planta',
+  const pla1c=T(1,'pla1c','Partes da planta','EF02CI06','planta',
     {raiz:'absorve água do solo',caule:'sustenta a planta',folha:'ajuda a produzir alimento',flor:'pode formar fruto',fruta:'protege a semente'},
     'Observe a raiz, o caule, as folhas, a flor e o fruto.');
-  const ond1c=K(1,'ond1c','Como se deslocam','EF01CI01',
+  const ond1c=K(1,'ond1c','Como se deslocam','EF02CI04',
     {'anda na terra':'terra','nada na água':'agua','voa no ar':'ceu'},
     [['cavalo','anda na terra'],['gato','anda na terra'],['peixe','nada na água'],['foca','nada na água'],['pássaro','voa no ar'],['tucano','voa no ar']],
     'Observe como cada animal se desloca.');
   MOD(1,'Módulo 1 · Seres vivos',[viv1c,nat1c,pla1c,ond1c],'cie');
 
-  const cob1c=K(2,'cob1c','Pelos, penas e escamas','EF01CI01',
+  const cob1c=K(2,'cob1c','Pelos, penas e escamas','EF02CI04',
     {'pelos':'pelo','penas':'pena','escamas':'escama','carapaça':'casco'},
     [['gato','pelos'],['vaca','pelos'],['pato','penas'],['tucano','penas'],['peixe','escamas'],['jacaré','escamas'],['tatu','carapaça']],
     'Observe o revestimento do corpo do animal.');
-  const nas1c=K(2,'nas1c','Como nasce o filhote','EF01CI01',
+  const nas1c=K(2,'nas1c','Como nasce o filhote','EF02CI04',
     {'nasce de ovo':'ovo','nasce da barriga':'bebê'},
     [['pato','nasce de ovo'],['jacaré','nasce de ovo'],['tucano','nasce de ovo'],['gato','nasce da barriga'],['vaca','nasce da barriga'],['cachorro','nasce da barriga']],
     'Aves e répteis botam ovos; mamíferos nascem da barriga da mãe.');
-  const dom1c=V(2,'dom1c','Doméstico ou silvestre','EF01CI01','Toque no animal doméstico.','Toque no animal silvestre.',
+  const dom1c=V(2,'dom1c','Doméstico ou silvestre','EF02CI04','Toque no animal doméstico.','Toque no animal silvestre.',
     ['gato','cachorro','vaca'],['leão','tucano','jacaré'],'Animais domésticos convivem com pessoas; silvestres vivem na natureza.');
-  const uti1c=K(2,'uti1c','O que os animais fornecem','EF01CI01',
+  const uti1c=K(2,'uti1c','O que os animais fornecem','EF02CI04',
     {'leite':'leite','ovo':'ovo','lã':'la','mel':'mel'},
     [['vaca','leite'],['pato','ovo'],['ovelha','lã'],['abelha','mel']],
     'Os animais podem fornecer alimentos e materiais.');
@@ -58,13 +58,13 @@ window.TRILHA_CONTEUDO.push(api=>{
     ['lavar_maos','dormir','correr'],['comer_sujo','ficar_sem_dormir','nao_escovar'],'Higiene, descanso e movimento ajudam a cuidar da saúde.');
   MOD(1,'Módulo 4 · Higiene',[hig1c,mao1c,den1c,sau1c],'cie');
 
-  const fru1c=K(5,'fru1c','Fruta, verdura ou legume','EF01CI01',
+  const fru1c=K(5,'fru1c','Fruta, verdura ou legume','EF01CI03',
     {'fruta':'maçã','verdura':'alface','legume':'cenoura'},
     [['banana','fruta'],['maçã','fruta'],['pera','fruta'],['alface','verdura'],['brócolis','verdura'],['cenoura','legume'],['quiabo','legume']],
     'Nesta atividade, usamos os nomes dos alimentos como aparecem na feira.');
   const sad1c=V(5,'sad1c','Todos os dias ou às vezes','EF01CI03','Toque no alimento que pode fazer parte das refeições diárias.','Toque no doce para comer só às vezes.',
     ['maçã','banana','brócolis','alface'],['bombom','pudim','açúcar'],'Frutas e hortaliças ajudam a variar a alimentação; doces ficam para algumas ocasiões.');
-  const veg1c=K(5,'veg1c','Vem da planta ou do animal','EF01CI01',
+  const veg1c=K(5,'veg1c','Vem da planta ou do animal','EF01CI03',
     {'vem da planta':'árvore','vem do animal':'vaca'},
     [['maçã','vem da planta'],['banana','vem da planta'],['alface','vem da planta'],['leite','vem do animal'],['ovo','vem do animal'],['mel','vem do animal']],
     'Observe de onde cada alimento veio.');
@@ -110,15 +110,15 @@ window.TRILHA_CONTEUDO.push(api=>{
     ['sol','lua','nuvem','estrela'],['pedra','mesa','casa'],'Sol, Lua, nuvens e estrelas podem ser vistos no céu.');
   MOD(1,'Módulo 8 · Dia e noite',[dno1c,per1c,rot1c,ceu1c],'cie');
 
-  const sem1c=S(9,'sem1c','Dias da semana','EF01CI06',
+  const sem1c=S(9,'sem1c','Dias da semana','EF01CI05',
     ['dia_seg','dia_ter','dia_qua','dia_qui','dia_sex','dia_sab','dia_dom'],'Os sete dias formam uma semana e seguem uma ordem.');
-  const mes1c=S(9,'mes1c','Meses do ano','EF01CI06',
+  const mes1c=S(9,'mes1c','Meses do ano','EF01CI05',
     ['mes_jan','mes_fev','mes_mar','mes_abr','mes_mai','mes_jun','mes_jul','mes_ago','mes_set','mes_out','mes_nov','mes_dez'],'O ano tem doze meses em sequência.');
-  const est1c=K(9,'est1c','Estações do ano','EF01CI06',
+  const est1c=K(9,'est1c','Estações do ano','EF01CI05',
     {'verão':'sol','outono':'folha_seca','inverno':'casaco','primavera':'flor'},
-    [['praia','verão'],['sol_alto','verão'],['folha_seca','outono'],['vento','outono'],['casaco','inverno'],['frio','inverno'],['flor','primavera'],['jardim','primavera']],
+    [['praia','verão'],['sol_alto','verão'],['folha_seca','outono'],['folhas_caindo','outono'],['casaco','inverno'],['frio','inverno'],['flor','primavera'],['jardim','primavera']],
     'As estações mudam ao longo do ano; o tempo pode variar em cada região.');
-  const ont1c=S(9,'ont1c','Ontem, hoje e amanhã','EF01CI06',
+  const ont1c=S(9,'ont1c','Ontem, hoje e amanhã','EF01CI05',
     ['ontem','hoje','amanha'],'Ontem passou; hoje é o dia atual; amanhã será o próximo dia.');
   MOD(1,'Módulo 9 · O tempo passa',[sem1c,mes1c,est1c,ont1c],'cie');
 });

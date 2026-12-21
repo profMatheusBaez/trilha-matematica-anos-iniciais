@@ -66,40 +66,40 @@ window.TRILHA_CONTEUDO.push(api=>{
     'Horta tem hortaliças; pomar, árvores frutíferas; jardim, plantas ornamentais.');
   MOD(2,'Módulo 4 · Plantas',[par2c,nec2c,ger2c,hpj2c],'cie');
 
-  const cor2c=T(5,'cor2c','Partes do corpo','EF02CI04','corpoPartes',
+  const cor2c=T(5,'cor2c','Partes do corpo','EF01CI02','corpoPartes',
     {cabeca:'abriga os órgãos dos sentidos',tronco:'liga as partes do corpo',braco:'ajuda a pegar',perna:'ajuda a caminhar'},
     'Nosso corpo tem cabeça, tronco, braços e pernas.');
-  const sen2c=K(5,'sen2c','Sentidos e órgãos','EF02CI04',
+  const sen2c=K(5,'sen2c','Sentidos e órgãos','EF01CI02',
     {'visão':'olho','audição':'orelha','olfato':'nariz','paladar':'lingua','tato':'dedo'},
     [['sol','visão'],['sino','audição'],['flor','olfato'],['sopa','paladar'],['toalha','tato']],
     'Cada sentido usa partes do corpo para perceber o ambiente.');
-  const exe2c=V(5,'exe2c','Exercício e descanso','EF02CI04','Toque em um hábito que ajuda o corpo.','Toque em um hábito que prejudica o corpo.',
+  const exe2c=V(5,'exe2c','Exercício e descanso','EF01CI03','Toque em um hábito que ajuda o corpo.','Toque em um hábito que prejudica o corpo.',
     ['correr','brincar_tarde','dormir'],['ficar_sem_dormir','nao_escovar','comer_sujo'],'Movimento, descanso e higiene ajudam a cuidar do corpo.');
-  const den2c=V(5,'den2c','Dentes de leite e permanentes','EF02CI04','Toque no cuidado com os dentes.','Toque em uma atitude que prejudica os dentes.',
+  const den2c=V(5,'den2c','Dentes de leite e permanentes','EF01CI03','Toque no cuidado com os dentes.','Toque em uma atitude que prejudica os dentes.',
     ['escovar_dentes','fio_dental','guardar_escova'],['nao_escovar','muito_doce_sem_escovar','dormir_sem_escovar'],'Os dentes de leite são 20; depois chegam os permanentes. Escove os dentes todos os dias.');
   MOD(2,'Módulo 5 · Corpo',[cor2c,sen2c,exe2c,den2c],'cie');
 
-  const ori2c=K(6,'ori2c','Origem dos alimentos','EF02CI01',
+  const ori2c=K(6,'ori2c','Origem dos alimentos','EF01CI03',
     {'animal':'vaca','vegetal':'árvore','mineral':'pedra'},
     [['leite','animal'],['ovo','animal'],['mel','animal'],['maçã','vegetal'],['alface','vegetal'],['banana','vegetal'],['agua','mineral'],['sal','mineral']],
     'Alimentos podem ter origem animal, vegetal ou mineral.');
-  const ind2c=V(6,'ind2c','Natural ou industrializado','EF02CI01','Toque no alimento pouco processado.','Toque no alimento industrializado.',
+  const ind2c=V(6,'ind2c','Natural ou industrializado','EF01CI03','Toque no alimento pouco processado.','Toque no alimento industrializado.',
     ['maçã','banana','cenoura'],['refrigerante','salgadinho','biscoito'],'Alimentos industrializados passam por etapas de fabricação.');
-  const vir2c=K(6,'vir2c','Transformar alimentos','EF02CI01',
+  const vir2c=K(6,'vir2c','Transformar alimentos','EF01CI03',
     {'vira queijo':'queijo','vira pão':'pão','vira açúcar':'açúcar'},
     [['leite','vira queijo'],['trigo','vira pão'],['cana','vira açúcar']],
     'Leite pode virar queijo; trigo, pão; cana-de-açúcar, açúcar.');
-  const pra2c=V(6,'pra2c','Prato saudável','EF02CI01','Toque na refeição com alimentos variados.','Toque na refeição só de doces ou ultraprocessados.',
+  const pra2c=V(6,'pra2c','Prato saudável','EF01CI03','Toque na refeição com alimentos variados.','Toque na refeição só de doces ou ultraprocessados.',
     ['prato_saudavel','frutas_variadas','vegetais_variados'],['prato_doces','refrigerante','salgadinho'],'Uma refeição variada pode reunir vegetais, grãos e fontes de proteína.');
   MOD(2,'Módulo 6 · Alimentos',[ori2c,ind2c,vir2c,pra2c],'cie');
 
-  const hig2c=V(7,'hig2c','Higiene do corpo','EF02CI04','Toque em um cuidado de higiene.','Toque em uma atitude sem higiene.',
+  const hig2c=V(7,'hig2c','Higiene do corpo','EF01CI03','Toque em um cuidado de higiene.','Toque em uma atitude sem higiene.',
     ['banho','lavar_maos','escovar_dentes'],['comer_sujo','nao_escovar','mao_suja'],'Banho, mãos limpas e dentes escovados ajudam a prevenir doenças.');
-  const cas2c=V(7,'cas2c','Casa limpa e lixo','EF02CI04','Toque em um cuidado com a casa.','Toque no que deixa a casa suja ou favorece mosquitos.',
+  const cas2c=V(7,'cas2c','Casa limpa e lixo','EF01CI03','Toque em um cuidado com a casa.','Toque no que deixa a casa suja ou favorece mosquitos.',
     ['varrer','tirar_lixo','secar_poca'],['lixo_chao','agua_parada','comida_aberta'],'Limpar a casa, guardar alimentos e evitar água parada ajudam a prevenir doenças.');
-  const vac2c=V(7,'vac2c','Para que serve a vacina','EF02CI04','Toque no que ajuda a preparar as defesas do corpo contra uma doença.','Toque em um objeto que não é vacina.',
+  const vac2c=V(7,'vac2c','Para que serve a vacina','EF01CI03','Toque no que ajuda a preparar as defesas do corpo contra uma doença.','Toque em um objeto que não é vacina.',
     ['vacina'],['remedio','pente','toalha'],'Vacinas ajudam o corpo a se defender de doenças específicas.');
-  const doe2c=V(7,'doe2c','Evitar doenças','EF02CI04','Toque em uma atitude que ajuda a evitar doenças.','Toque em uma situação que pode favorecer doenças.',
+  const doe2c=V(7,'doe2c','Evitar doenças','EF01CI03','Toque em uma atitude que ajuda a evitar doenças.','Toque em uma situação que pode favorecer doenças.',
     ['lavar_maos','agua_tratada','secar_poca'],['comer_sujo','agua_suja','agua_parada'],'Lavar as mãos, usar água tratada e evitar água parada são cuidados de prevenção.');
   MOD(2,'Módulo 7 · Saúde',[hig2c,cas2c,vac2c,doe2c],'cie');
 

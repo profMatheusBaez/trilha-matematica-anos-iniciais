@@ -41,10 +41,8 @@ window.TRILHA_CONTEUDO.push(api => {
   }
   function classificaVisual(ano,m,id,title,bncc,groups,bank,why){
     const gs=Object.keys(groups),B=bank.map(([item,g])=>({item,g}));
-    return U({ano,id,title,bncc,color:cores[m-1],intro:[
-      txt(`${D.cieNome(B[0].item)}: ${B[0].g}. ${why}`,I(B[0].item,135)),
-      txt(`${D.cieNome(B[1].item)}: ${B[1].g}. ${why}`,I(B[1].item,135))
-    ],gen(l){
+    const exemplos=gs.slice(0,4).map(g=>B.find(x=>x.g===g)).filter(Boolean);
+    return U({ano,id,title,bncc,color:cores[m-1],intro:exemplos.map(x=>txt(`${D.cieNome(x.item)}: ${x.g}. ${why}`,I(x.item,135))),gen(l){
       const x=pick(B);let p,opts,ans,pic='';
       if(l<=2){p=`Qual grupo combina com ${D.cieNome(x.item)}? Toque no desenho.`;ans=x.g;pic=I(x.item,110);opts=sortear(ans,gs,l===1?2:3).map(g=>Iop(groups[g]));ans=groups[ans];}
       else {const alvo=pick(gs), candidatos=B.filter(y=>y.g===alvo), outros=B.filter(y=>y.g!==alvo);const certo=pick(candidatos);ans=certo.item;opts=shuffle([ans,...shuffle(outros.map(y=>y.item)).slice(0,2)]).map(Iop);p=`Toque no que pertence ao grupo: ${alvo}.`;pic=I(groups[alvo],95);}
@@ -54,12 +52,12 @@ window.TRILHA_CONTEUDO.push(api => {
   function toque(ano,m,id,title,bncc,figura,partes,why){
     const keys=Object.keys(partes);
     return U({ano,id,title,bncc,color:cores[m-1],intro:[
-      txt(`${partes[keys[0]]}. ${why}`,D[figura](true)),
-      txt(`${partes[keys[1]]}. ${why}`,D[figura](true))
+      txt(`${D.cieNome(keys[0])} ${partes[keys[0]]}. ${why}`,D[figura](true)),
+      txt(`${D.cieNome(keys[1])} ${partes[keys[1]]}. ${why}`,D[figura](true))
     ],gen(l){
       const c=pick(keys),p=l===4?`Qual parte ${partes[c]}?`:`Toque em ${D.cieNome(c)}.`;
       if(l===4)return {t:'opc',p,s:p,opts:sortear(c,keys,3).map(Iop),ans:c,cls:'cenas',ok:`${D.cieNome(c)} ${partes[c]}.`,dica:why};
-      const cue=ano<=2&&figura!=='sombra'?`<div style="position:absolute;left:2px;top:2px;background:#fff;border:2px solid #c5dce8;border-radius:14px;padding:2px">${I(c,48)}</div>`:'';
+      const cue=ano<=2&&figura!=='sombra'?`<div style="position:absolute;right:2px;top:2px;width:56px;height:56px;display:grid;place-items:center;background:#fff;border:2px solid #c5dce8;border-radius:14px;padding:2px">${I(c,48)}</div>`:'';
       return {t:'opc',p,s:p,pic:`<div style="position:relative">${D[figura](false)}${cue}</div>`,ans:c,ok:`${D.cieNome(c)} ${partes[c]}.`,dica:why,ajuda:l===1?partes[c]:''};
     }});
   }
