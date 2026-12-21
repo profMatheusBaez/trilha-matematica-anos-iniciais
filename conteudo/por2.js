@@ -202,4 +202,12 @@ window.TRILHA_CONTEUDO.push(api => {
     return Q(l===4?`Complete: ${l%2?'DUAS':'UMA'} ___.`:`Qual forma indica ${l%2?'mais de um':'um só'}?`,{pic:l===1?PIC(sing):LE(`${sing} · ${pl}`),opts:opts(ans,er),ans,cls:'txt',ok:`${sing.toUpperCase()} → ${pl.toUpperCase()}`,dica:`Um: ${sing}. Mais de um: ${pl}.`,ajuda:LE(`${sing} · ${pl}`)});
   });
   const GRAUS=[['gato','gatinho','gatão'],['bola','bolinha','bolona'],['casa','casinha','casarão'],['pato','patinho','patão']];
+  const gra2p=U2('gra2p','Aumentativo e diminutivo','EF02LP11',8,[S('BOLINHA é uma bola pequena.',PIC('bola')+LE('bola · bolinha')),S('BOLONA é uma bola grande.',LE('bola · bolona'))],l=>{
+    const [n,dim,aum]=pick(GRAUS),ans=l%2?dim:aum;
+    return Q(l===4?`Complete: A ${n.toUpperCase()} ficou ${l%2?'pequenina':'enorme'}.`:`Qual palavra sugere ${l%2?'tamanho pequeno':'tamanho grande'}?`,{pic:l===1?PIC(n):LE(n),opts:opts(ans,[n,dim,aum]),ans,cls:'txt',ok:ans.toUpperCase(),dica:`Compare ${dim.toUpperCase()} e ${aum.toUpperCase()}.`,ajuda:LE(`${dim} · ${aum}`)});
+  });
+  MOD(2,'Módulo 8 · Substantivo',[pc2p,gen2p,num2p,gra2p],'por');
+
+  // M9 · Adjetivo, sentido e ação (CFP2 B14 p.119–128)
+  const ADJETIVOS=[['bola','redonda','quadrada','listrada'],['gelo','frio','quente','macio'],['girafa','alta','baixa','pequena'],['sol','brilhante','escuro','molhado']];
 });
