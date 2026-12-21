@@ -113,6 +113,8 @@ window.TRILHA_CONTEUDO.push(api => {
         ['CANTAR','CANTAR está em qual forma?','infinitivo',['gerúndio','particípio']],['EU CANTO.','A ação é apresentada como fato. Qual modo?','indicativo',['subjuntivo','imperativo']],['TALVEZ EU CANTE.','A ação é possibilidade. Qual modo?','subjuntivo',['indicativo','imperativo']],['CANTE AGORA!','A frase dá uma ordem. Qual modo?','imperativo',['indicativo','subjuntivo']],['ONTEM EU CANTEI.','A ação ocorreu em qual tempo?','passado',['presente','futuro']],['AMANHÃ EU CANTAREI.','A ação ocorrerá em qual tempo?','futuro',['passado','presente']]]],
       ['reg5p','Verbos regulares','EF05LP05','Verbo regular mantém o radical nas formas conjugadas.',[
         ['EU CANTO.','CANTO está em qual modo?','indicativo',['subjuntivo','imperativo']],['QUE EU CANTE.','CANTE está em qual modo?','subjuntivo',['indicativo','imperativo']],['CANTE VOCÊ!','CANTE VOCÊ está em qual modo?','imperativo',['indicativo','subjuntivo']],['HOJE NÓS CANTAMOS.','CANTAMOS está em qual tempo?','presente',['futuro','pretérito perfeito']]]],
+      ['irr5p','Verbos irregulares','EF05LP05','Verbos como pôr, ter, haver, ser e estar têm formas próprias.',[
+        ['EU PONHO O LIVRO.','PONHO vem de qual verbo?','PÔR',['TER','HAVER']],['ELE TEM UM CÃO.','TEM vem de qual verbo?','TER',['SER','ESTAR']],['HÁ UM LIVRO AQUI.','HÁ vem de qual verbo?','HAVER',['TER','PÔR']],['NÓS SOMOS AMIGOS.','SOMOS vem de qual verbo?','SER',['ESTAR','HAVER']],['EU ESTOU AQUI.','ESTOU vem de qual verbo?','ESTAR',['SER','HAVER']]]],
     ]],
   ];
   dados.forEach(([nome,unidades],i)=>MOD(5,`Módulo ${i+1} · ${nome}`,unidades.map(([id,titulo,bncc,exp,linhas])=>escolha(id,titulo,i+1,bncc,exp,linhas)),'por'));
