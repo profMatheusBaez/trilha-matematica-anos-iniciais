@@ -145,8 +145,8 @@ window.TRILHA_CONTEUDO.push(api=>{
   const nat2h=G(9,'nat2h','Natal, Ano-Novo e o calendário','EF02HI07',[txt('Datas de fim de ano',D.faixa(['arvore_natal:25 de dezembro','fogos:1º de janeiro'],true,''),'O Natal é em 25 de dezembro. O Ano-Novo é em 1º de janeiro.'),txt('Outras datas do ano',D.faixa(['bandeira_brasil:7 de setembro','crianca:12 de outubro'],true,''),'A Independência é em 7 de setembro. O Dia das Crianças é em 12 de outubro.')],l=>{
     const x=pick(FEST), i=D.item(x[0]);
     if (l<=2) return q(l===1?{p:`Que dia é ${i.n}?`,pic:D.cie(i.f,150),opts:falso(x[3],FEST.map(y=>y[3]),2).map(Otxt),ans:x[3],cls:'txt cie-txt',ok:`${Cap(i.n)}: ${x[3]}.`,dica:`É em ${x[3]}.`,ajuda:`É no mês de ${MES[x[2]]}.`}:{p:`O que comemoramos em ${x[3]}?`,pic:D.cie(MK[x[2]],130),opts:falso(x[0],FEST.map(y=>y[0]),3).map(t=>Ofig(t)),ans:i.b,cls:'figs',ok:`${Cap(i.n)}: ${x[3]}.`,dica:`Em ${x[3]} é ${i.n}.`});
-    if (l===3) { const d=rnd(10,20); return conta(`Hoje é ${d} de dezembro. Quantos dias faltam para o Natal, dia 25?`,D.faixa(['arvore_natal'],false)+D.calendario(11,2026,[d,25]),`25 − ${d} = {?}`,25-d,`Faltam ${25-d} dias.`,`Conte do ${d} até o 25.`); }
-    const d=rnd(22,29); return conta(`Hoje é ${d} de dezembro, mês de 31 dias. Quantos dias faltam para o dia 31?`,D.faixa(['fogos'],false)+D.calendario(11,2026,[d,31]),`31 − ${d} = {?}`,31-d,`Faltam ${31-d} dias.`,`Conte do ${d} até o 31.`);
+    if (l===3) { const d=rnd(10,20); return conta(`Hoje é ${d} de dezembro. Quantos dias faltam para o Natal, dia 25?`,D.calendario(11,2026,[d,25]),`25 − ${d} = {?}`,25-d,`Faltam ${25-d} dias.`,`Conte do ${d} até o 25.`); }
+    const d=rnd(22,29); return conta(`Hoje é ${d} de dezembro, mês de 31 dias. Quantos dias faltam para o dia 31?`,D.faixa([`calendario:Dia ${d}`,'fogos:Dia 31']),`31 − ${d} = {?}`,31-d,`Faltam ${31-d} dias.`,`Conte do ${d} até o 31.`);
   });
   MOD(2,'Módulo 9 · Datas III',[arv2h,cri2h,idp2h,nat2h],'his');
 });
