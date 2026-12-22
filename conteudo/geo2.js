@@ -100,8 +100,8 @@ window.TRILHA_CONTEUDO.push(api=>{
   MOD(2,'Módulo 3 · Paisagem',[nat2g,mud2g,sol2g,cui2g],'geo');
 
   /* ---------- 4 · Campo e cidade ---------- */
-  const cam2g=K(4,'cam2g','É do campo ou da cidade?','EF02GE04',{'campo':['tem plantações, criações e poucas casas','rural'],'cidade':['tem muitas casas, ruas e lojas','urbana']},[
-    ['trator','campo'],['agricultura:a plantação','campo'],['gado','campo'],['galinha','campo'],['sitio','campo'],['colheitadeira','campo'],['predio','cidade'],['metro','cidade'],['semaforo','cidade'],['cinema','cidade'],['banco','cidade'],['faixa_pedestre','cidade']],{q:'Onde é mais comum ver {}?',g:'O que é mais comum neste lugar: {}?',n:'O que não é comum neste lugar: {}?'});
+  const cam2g=K(4,'cam2g','É do campo ou da cidade?','EF02GE04',{'no campo':['tem plantações, criações e poucas casas','rural'],'na cidade':['tem muitas casas, ruas e lojas','urbana']},[
+    ['trator','no campo'],['agricultura:a plantação','no campo'],['gado','no campo'],['galinha','no campo'],['sitio','no campo'],['colheitadeira','no campo'],['predio','na cidade'],['metro','na cidade'],['semaforo','na cidade'],['cinema','na cidade'],['banco','na cidade'],['faixa_pedestre','na cidade']],{q:'Onde é mais comum ver {}?',g:'O que é mais comum {}?',n:'O que não é comum {}?'});
   const prd2g=R(4,'prd2g','De onde vem?','EF02GE07',{ab:'De onde vem {}?',ba:'O que fazemos ou tiramos {de}?',par:'{a} vem {de_b}?'},[
     ['leite','vaca','A vaca dá o leite.'],['ovo','galinha','A galinha bota o ovo.'],['pão','trigo','Do trigo se faz a farinha, e da farinha, o pão.'],['suco:o suco de laranja','laranja','A laranja espremida vira suco.'],['chocolate','cacau','O chocolate é feito da semente do cacau.'],['la:a lã','ovelha','A lã é o pelo da ovelha.']]);
   const ext2g=K(4,'ext2g','Extrair, plantar ou fabricar','EF02GE07',{'extrair':['tirar da natureza algo que já estava lá','pescador'],'plantar e criar':['cuidar da terra e dos animais','agricultor'],'fabricar':['transformar uma coisa em outra','fabrica']},[

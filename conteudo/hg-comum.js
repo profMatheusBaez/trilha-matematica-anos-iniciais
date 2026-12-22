@@ -40,7 +40,7 @@ window.TRILHA_CONTEUDO.push(api => {
   }
   /* R: pares que combinam. o = {ab:'{} usa o quê?', ba:'Quem usa {}?', par:'{a} usa {b}?'}; pares = [[itemA,itemB,'porquê']] */
   function pares(ano,m,id,title,bncc,o,P) {
-    const S=(s,a,b)=>Cap(s.replaceAll('{a}',a).replaceAll('{b}',b).replaceAll('{de}',D.de(a)).replaceAll('{em}',D.em(a)).replaceAll('{de_b}',b?D.de(b):'').replaceAll('{em_b}',b?D.em(b):'').replaceAll('{}',a));
+    const S=(s,a,b)=>Cap(s.replaceAll('{a}',a).replaceAll('{b}',b).replaceAll('{de}',D.de(a)).replaceAll('{em}',D.em(a)).replaceAll('{por}',D.em(a).replace(/^n/,'pel')).replaceAll('{de_b}',b?D.de(b):'').replaceAll('{em_b}',b?D.em(b):'').replaceAll('{}',a));
     const pag=[P.slice(0,2),P.slice(2,4)].filter(x=>x.length);
     return U({ano,id,title,bncc,color:cor(m),intro:pag.map((l,i)=>txt(i?'E tem mais':title,`<div class="pares">${l.map(([a,b])=>D.faixa([a,b],true,o.sep||'→')).join('')}</div>`,l.map(x=>x[2]).join(' '))),gen(l){
       const x=pick(P), [a,b,por]=x;
