@@ -60,6 +60,7 @@ window.TRILHA_CONTEUDO.push(api => {
   const pingos = (l,c='#4fc3f7') => l.map(([x,y,r=1])=>p0(`M${x} ${y-6*r}q${5*r} ${7*r} 0 ${10*r}q${-5*r} ${-3*r} 0 ${-10*r}z`,c)).join('');
   const nao = (x=98,y=98,r=14) => c0(x,y,r+2,'#fff')+`<circle cx="${x}" cy="${y}" r="${r-1}" fill="none" stroke="#e53935" stroke-width="5"/>`+lin(`M${x-r*.62} ${y-r*.62}L${x+r*.62} ${y+r*.62}`,'#e53935',5);
   const nuv = (x,y,s=1,c='#ffffff') => em(x,y,s,path('M20 78q-18-2-16-18 4-14 18-12 4-22 24-22 18 0 24 16 24-4 26 18 0 16-16 18z',c));
+  api.FUNDO = {fundo,sala,banheiro,noite,solzinho,luazinha,nao,nuv};
   const mesinha = (y=78,c='#c99a6a') => rect(6,y,108,9,c,4)+r0(14,y+9,7,30,mix(c,'#3b1f3d',.25),2)+r0(99,y+9,7,30,mix(c,'#3b1f3d',.25),2);
   const torneira = (x,y) => tubo(`M${x} ${y+26}V${y+4}q0-8 12-8 10 0 10 10`,'#b0bec5',6)+tubo(`M${x-6} ${y-2}h12`,'#b0bec5',4);
   const maozinha = (x,y,c='#f2c29b',s=1,g=0) => `<g transform="translate(${x} ${y}) rotate(${g}) scale(${s})">${path('M-14 26V4q0-6 5-6t5 6V-12q0-5 5-5t5 5V0q1-13 5-13t5 5V4q5 0 5 8 0 10-7 14z',c)}</g>`;
