@@ -366,7 +366,7 @@ button.pc:hover{transform:translateY(-3px)}
 .gopts.lin{flex-direction:column;align-items:stretch;gap:12px}.gopts.lin .gopt{flex-direction:row;justify-content:flex-start;gap:16px;min-height:0;text-align:left;padding:8px 20px;flex:none}.gopts.lin .dsn{width:calc(56px*var(--z))!important;flex:none}.op-c{width:calc(50px*var(--z));flex:none;display:block}
 .gopts.palavras{gap:calc(8px*var(--z));max-width:1100px}.gopts.palavras .gopt{min-width:0;min-height:calc(56px*var(--z));padding:6px calc(14px*var(--z));font-size:calc(26px*var(--z));flex:none;border-radius:16px}
 .nq{white-space:nowrap}.gopts.sinais .gopt{min-width:clamp(100px,11vw,190px)}.sinal{font-size:calc(46px*var(--z));line-height:1;min-height:1em}.gopts.sinais small{font-size:calc(15px*var(--z))}
-@media (orientation:portrait),(max-width:820px){.por:not(.fala){flex-direction:column}.por .cx{font-size:21px;padding:10px 14px}.por .cara{width:76px}.pilha .por:not(.fala){flex-direction:row}.pilha .cx{font-size:18px}.gopts.txt .gopt{min-width:104px}.gopts.curto{flex-wrap:nowrap;width:100%}.gopts.curto .gopt{flex:0 1 108px;min-width:0;padding:8px 4px;font-size:24px}.gopts.cenas .gopt{flex-basis:40%;max-width:48%}.cheia .gopts.cenas .gopt{flex-basis:28%}.gopts.cenas .gopt .dsn{width:100%!important;max-width:130px}.perto .crianca{width:78px!important}.perto .gopt{padding:0;border-width:3px}.perto .gopt .dsn{width:50px!important}.cheia .track{height:58px;margin-bottom:2px}.cheia .gopts.figs .gopt{flex:1 1 28%;max-width:32%}.cheia .gopts.figs .gopt .dsn{width:min(100%,96px)!important}.pilha .por .dsn{width:76px!important}.gopts.lin .gopt{padding:7px 12px;gap:10px;flex:none!important}.gopts.palavras .gopt{font-size:22px;min-height:52px}.gopts.sinais .gopt{flex:1 1 28%;padding:8px 2px}}
+@media (orientation:portrait),(max-width:820px){.por:not(.fala){flex-direction:column}.por .cx{font-size:21px;padding:10px 14px}.por .cara{width:76px}.pilha .por:not(.fala){flex-direction:row}.pilha .cx{font-size:18px}.gopts.txt .gopt{min-width:104px}.gopts.curto{flex-wrap:nowrap;width:100%}.gopts.curto .gopt{flex:0 1 108px;min-width:0;padding:8px 4px;font-size:24px}.gopts.cenas .gopt{flex-basis:40%;max-width:48%}.cheia .gopts.cenas .gopt{flex-basis:28%}.gopts.cenas .gopt .dsn{width:100%!important;max-width:130px}.gopts .gopt .dsn{max-width:100%}.gopts:not(.txt) .gopt{min-width:0}.perto .crianca{width:78px!important}.perto .gopt{padding:0;border-width:3px}.perto .gopt .dsn{width:50px!important}.cheia .track{height:58px;margin-bottom:2px}.cheia .gopts.figs .gopt{flex:1 1 28%;max-width:32%}.cheia .gopts.figs .gopt .dsn{width:min(100%,96px)!important}.pilha .por .dsn{width:76px!important}.gopts.lin .gopt{padding:7px 12px;gap:10px;flex:none!important}.gopts.palavras .gopt{font-size:22px;min-height:52px}.gopts.sinais .gopt{flex:1 1 28%;padding:8px 2px}}
 /* desenhos do conteúdo (conteudo/desenhos.js) */
 .armada{border-collapse:collapse;font-size:clamp(36px,4.4vw,72px);font-weight:900;font-family:ui-monospace,monospace}
 .armada td{width:.8em;text-align:center;padding:0 .04em;line-height:1.15}.armada td.op{color:#e53935;width:.9em}
@@ -387,7 +387,7 @@ button.pc:hover{transform:translateY(-3px)}
 .fr i{display:block;width:100%;min-width:.9em;height:.09em;min-height:3px;background:currentColor;margin:.08em 0}
 .digital{font-family:ui-monospace,monospace;font-size:clamp(40px,5vw,72px);font-weight:900;background:#263238;color:#69f0ae;padding:4px 18px;border-radius:14px}
 .calend{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px;width:min(96%,420px)}
-.cal-t{text-align:center;font-weight:900;font-size:20px;text-transform:capitalize;margin-bottom:6px}
+.cal-t{text-align:center;font-weight:900;font-size:20px;margin-bottom:6px}.cal-t::first-letter{text-transform:uppercase}
 .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-weight:800}
 .cal-g span,.cal-g button{padding:5px 0;border-radius:8px;font-size:17px}.cal-g button{background:#f1f8e9}.cal-g b{color:#00838f}
 .cal-g .mk{background:#ffca28;outline:3px solid #f57f17}
@@ -1703,7 +1703,10 @@ function gres(ok, q, v){
   result(ok, ok ? pick(['Mandou bem!','Isso aí!','Acertou!','Muito bem!']) : 'Quase!', txt);
 }
 // não coube na tela: a corrida e as figuras encolhem (classe .cheia)
-function ajusta(){ const sc = $('scene'); sc.classList.remove('cheia'); if (sc.scrollHeight > sc.clientHeight + 2) sc.classList.add('cheia'); }
+function ajusta(){ const sc = $('scene'); sc.classList.remove('cheia'); const passa = () => sc.scrollHeight > sc.clientHeight + 2; if (!passa()) return;
+  sc.classList.add('cheia'); if (!passa()) return;
+  fitScene();
+}
 RENDER.G = (q) => {
   const ph = L.ph, first = L.done===0 && !q.retry;
   const help = q.ajuda && (ph.lvl===1 || q.retry) ? `<div class="ajuda">${q.ajuda}</div>` : '';

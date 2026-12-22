@@ -173,7 +173,9 @@ window.TRILHA_CONTEUDO.push(api => {
   MOD(ano, 'Módulo 6 · Regularidades e igualdades', [mult4, inv4]);
 
   /* 7 · Localização e figuras */
-  const ang = (g, cor='#42a5f5') => { const r = 80, a = g*Math.PI/180; return `<svg class="dsn" viewBox="0 0 200 120" style="width:calc(160px*var(--z))"><path d="M20 100h160" stroke="#163040" stroke-width="5"/><path d="M20 100L${20+r*1.9*Math.cos(a)} ${100-r*1.1*Math.sin(a)}" stroke="#163040" stroke-width="5"/>${g===90?'<path d="M20 78h22v22" fill="none" stroke="#e53935" stroke-width="4"/>':`<path d="M60 100A40 40 0 0 0 ${20+40*Math.cos(a)} ${100-40*Math.sin(a)}" fill="none" stroke="${cor}" stroke-width="4"/>`}</svg>`; };
+  // vértice à esquerda nos agudos e no meio nos obtusos, para o lado inclinado nunca sair do desenho
+  const ang = (g, cor='#42a5f5') => { const a = g*Math.PI/180, x = g>95 ? 105 : 22, r = 78, px = k => (x+k*Math.cos(a)).toFixed(1), py = k => (100-k*Math.sin(a)).toFixed(1);
+    return `<svg class="dsn" viewBox="0 0 200 120" style="width:calc(160px*var(--z))"><path d="M${px(r)} ${py(r)}L${x} 100H${Math.min(x+r+20,190)}" fill="none" stroke="#163040" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>${g===90?`<path d="M${x} 78h22v22" fill="none" stroke="#e53935" stroke-width="4"/>`:`<path d="M${x+36} 100A36 36 0 0 0 ${px(36)} ${py(36)}" fill="none" stroke="${cor}" stroke-width="5"/>`}</svg>`; };
   const ang4 = U({ ano, id:'ang4', title:'Ângulo reto e giros', bncc:'EF04MA16, EF04MA18', color:'#558b2f',
     intro:[
       { p:'Ângulo reto', s:'O canto de uma folha forma um ângulo reto: um quarto de volta. Marcamos com um quadradinho.', html:ang(90) },
