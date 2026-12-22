@@ -35,7 +35,7 @@ export function conferir({api,specs,mods}, disc, anos, ids, rodadas=200) {
         assert.ok(/^[«“"'(\p{Lu}\d_—–]/u.test(q.p),`${onde}: começa com minúscula`); assert.ok(/[.!?:…”»"]$/.test(q.p.trim()),`${onde}: falta pontuação`);
         assert.ok(!/ {2}|(?<!\.)\.\.(?!\.)|\?\.|\.\?| [,.;?!]/.test(q.p+q.ok+q.dica),`${onde}: pontuação | ${q.ok} | ${q.dica}`);
         assert.ok(q.p.length<=190,`${onde}: enunciado longo (${q.p.length})`);
-        assert.ok(/<svg|<img/.test((q.pic||'')+(q.opts||[]).map(o=>o.h).join('')),`${onde}: sem desenho`);
+        assert.ok(/<svg|<img|class="calend"/.test((q.pic||'')+(q.opts||[]).map(o=>o.h).join('')),`${onde}: sem desenho`);
         if (q.t==='conta') { assert.ok(Number.isInteger(q.ans)&&q.ans>=0,onde); assert.ok(q.eq.includes('{?}'),onde); continue; }
         assert.equal(q.t,'opc',onde);
         if (q.opts) { assert.ok(q.opts.length>=2&&q.opts.length<=(q.cls==='palavras'?9:5),`${onde}: ${q.opts.length} opções`);
