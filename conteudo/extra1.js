@@ -17,7 +17,7 @@ window.TRILHA_CONTEUDO.push(api => {
     intro:[ { p:'Conte tocando', s:'Toque em cada fruta e conte junto: um, dois, três... O último número que você falar é quantas frutas tem.', html:cesto(6,'maca') },
             { p:'Mais de dez', s:'Quando passa de dez, o primeiro cesto fica cheio com dez. Depois continue: onze, doze, treze.', html:cesto(13,'laranja') } ],
     gen(l){ const n = [rnd(3,6), rnd(5,10), rnd(10,15), rnd(11,20)][l-1], f = pick(FRUITS);
-      return { t:'conta', pic:cesto(n,f), p:`Quantas ${NOME[f][1]}?`, s:`Quantas ${NOME[f][1]} tem? Toque e conte.`, eq:'{?}', ans:n, ok:`São ${NUM[n]}.`, dica:'Toque em cada uma e conte devagar. O cesto cheio tem dez.', ajuda: n>10?'Um cesto cheio = 10':'' }; } });
+      return { t:'conta', pic:cesto(n,f), p:`${f==='morango'?'Quantos':'Quantas'} ${NOME[f][1]}?`, s:`${f==='morango'?'Quantos':'Quantas'} ${NOME[f][1]} tem? Toque e conte.`, eq:'{?}', ans:n, ok:`São ${NUM[n]}.`, dica:'Toque em cada uma e conte devagar. O cesto cheio tem dez.', ajuda: n>10?'Um cesto cheio = 10':'' }; } });
   const pontos = (n, cor) => { const r = Math.ceil(n/5); let b=''; for (let t=0;t<n;t++) b += `<circle cx="${16+(t%5)*28}" cy="${16+Math.floor(t/5)*28}" r="11" fill="${cor}"/>`; return `<svg class="dsn" viewBox="0 0 148 ${r*28+4}" style="width:calc(130px*var(--z))">${b}</svg>`; };
   const num1 = U({ ano, id:'num1', title:'Número e quantidade', bncc:'EF01MA01, EF01MA02', color:'#fb8c00',
     intro:[ { p:'O 4 e as quatro bolinhas', s:'O número quatro mostra quantas coisas tem. Aqui tem quatro bolinhas.', html:`<div class="eqbig">4</div>${D.bolinhas(4)}` } ],
@@ -70,7 +70,7 @@ window.TRILHA_CONTEUDO.push(api => {
     gen(l){ const f = pick(FRUITS), x = pick(NOMES), soma = Math.random()<.5, max = [5,10,10,20][l-1];
       let a = rnd(2,max-1), b = rnd(1,Math.min(max-a, 9)); if (!soma){ b = rnd(1,a-1); }
       const pic = l<=2 ? (soma ? `<div class="groups"><div class="basket">${objs(a,f)}</div><span class="plus">+</span><div class="basket b">${objs(b,f)}</div></div>` : `<div class="groups"><div class="basket">${objs(a-b,f)}${objs(b,f,'gone')}</div></div>`) : '';
-      const s = soma ? `${x} tinha ${a} ${NOME[f][a>1?1:0]} e ganhou mais ${b}. Com quantas ficou?` : `${x} tinha ${a} ${NOME[f][1]} e comeu ${b}. Quantas sobraram?`;
+      const s = soma ? `${x} tinha ${a} ${NOME[f][a>1?1:0]} e ganhou mais ${b}. Com ${f==='morango'?'quantos':'quantas'} ficou?` : `${x} tinha ${a} ${NOME[f][1]} e comeu ${b}. ${f==='morango'?'Quantos':'Quantas'} sobraram?`;
       return { t:'conta', pic, p:s, s, eq:soma?`${a} + ${b} = {?}`:`${a} − ${b} = {?}`, ans:soma?a+b:a-b, ok:soma?`Juntou: ${a+b}.`:`Tirou: sobraram ${a-b}.`, dica:soma?'Ganhou: junte as duas quantidades.':'Comeu: tire do total.' }; } });
   ADD(4, prb1);
 
@@ -126,7 +126,7 @@ window.TRILHA_CONTEUDO.push(api => {
     intro:[ { p:'A tabela organiza', s:'A tabela mostra quantas frutas tem de cada tipo. Ache a fruta na coluna da esquerda e leia o número ao lado.', html:D.tabela(['Fruta','Quantas'],[[fr('maca'),'4'],[fr('pera'),'2']]) } ],
     gen(l){ const fs = shuffle(FRUITS).slice(0, l===1?2:3), vs = shuffle([1,2,3,4,5,6,7,8,9]).slice(0, fs.length);
       const tb = D.tabela(['Fruta','Quantas'], fs.map((f,i)=>[fr(f), String(vs[i])]));
-      if (l<=2){ const i = rnd(0,fs.length-1); return { t:'conta', pic:tb, p:`Quantas ${NOME[fs[i]][1]}?`, s:`Leia a tabela. Quantas ${NOME[fs[i]][1]} tem?`, eq:'{?}', ans:vs[i], ok:`${vs[i]} ${NOME[fs[i]][1]}.`, dica:'Ache a fruta e olhe o número do lado.' }; }
+      if (l<=2){ const i = rnd(0,fs.length-1); return { t:'conta', pic:tb, p:`${fs[i]==='morango'?'Quantos':'Quantas'} ${NOME[fs[i]][1]}?`, s:`Leia a tabela. ${fs[i]==='morango'?'Quantos':'Quantas'} ${NOME[fs[i]][1]} tem?`, eq:'{?}', ans:vs[i], ok:`${vs[i]} ${NOME[fs[i]][1]}.`, dica:'Ache a fruta e olhe o número do lado.' }; }
       if (l===3){ const q = pick(['mais','menos']), i = vs.indexOf(q==='mais'?Math.max(...vs):Math.min(...vs));
         return { t:'opc', pic:tb, p:`De qual fruta tem <em>${q}</em>?`, s:`De qual fruta tem ${q}?`, opts:fs.map(f=>O(f, fr(f,70), NOME[f][0])), ans:fs[i], cls:'cenas', ok:`${NOME[fs[i]][1]}: ${vs[i]}.`, dica:`Compare os números: qual é o ${q==='mais'?'maior':'menor'}?` }; }
       return { t:'conta', pic:tb, p:'Quantas frutas ao todo?', s:'Some todos os números da tabela. Quantas frutas tem ao todo?', eq:`${vs.join(' + ')} = {?}`, ans:vs.reduce((a,b)=>a+b,0), ok:'Somou tudo!', dica:'Some dois números, depois junte o outro.' }; } });

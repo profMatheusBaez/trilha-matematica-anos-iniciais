@@ -1,325 +1,240 @@
-/* LÍNGUA PORTUGUESA · 1º ano · docs/PLANO-PORTUGUES.md, seção 3.
-   Conteúdo próprio; referências de páginas indicam o tipo de atividade.
-   U() cria Conheça → Faça igual → Varie → Sem ajuda → Desafio.
-   Exceções de letras/sílabas/contagens aprovadas pelo professor na conversa.
-   Não há mecânica nova nem dependência de áudio para responder. */
+/* Língua Portuguesa · 1º ano (alfabetização). Plano: docs/PLANO-PORTUGUES.md, seção 3. Quadros e padrões em letras.js.
+   Quem está aprendendo a ler lê pouco: palavras em maiúsculas, frases curtas e resposta quase sempre em figura.
+   Palavras: 'ga-li-nha' (sílabas). '1:pei-xe' = a sílaba estudada é a segunda. FIG liga o nome à figura quando o nome dela é outro. */
 window.TRILHA_CONTEUDO.push(api => {
-  const { U, MOD, pick, shuffle, D } = api;
-  const ano = 1;
-  const CORES = ['#1565c0','#2e7d32','#e65100','#6a1b9a','#c2185b','#00838f','#5d4037','#3949ab','#558b2f'];
-  const O = (v,h=v,a=v) => ({v,h,a});
-  const passo = (p,html) => ({p,s:p,html});
-  const ficha = sil => ({nome:sil.replaceAll('-',''),sil:sil.split('-')});
-  const BANCO = ['bo-la','bo-ne-ca','ba-na-na','bu-le','ca-sa','co-po','cu-bo','da-do','de-do','do-mi-nó','fa-ca','fo-ca','fi-ta','fo-go','ga-to','go-ta','ga-lo','ja-ne-la','ji-pe','ja-ca-ré','la-ta','le-ão','lu-pa','lu-a','ma-la','me-sa','mi-lho','mo-la','mu-ro','na-vi-o','nu-vem','na-riz','pa-to','pi-pa','pe-ra','po-te','ra-to','re-de','ro-da','rá-di-o','sa-po','si-no','so-pa','se-lo','ta-tu','to-ma-te','va-ca','ve-la','tu-ca-no','xa-drez','xí-ca-ra','xa-ro-pe','ze-bra','zí-per','a-be-lha','e-le-fan-te','i-lha','o-vo','u-va','ur-so','he-li-cóp-te-ro','hi-po-pó-ta-mo','ce-nou-ra','ci-da-de','la-ço','po-ço','a-çú-car','qua-dro','quei-jo','qui-a-bo','a-quá-rio','ge-lo','gi-ra-fa','fo-gue-te','gui-tar-ra','car-ro','a-ra-ra','por-ta','ár-vo-re','pás-sa-ro','os-so','vas-sou-ra','ro-sa','cha-ve','chi-ne-lo','ni-nho','fo-lha','con-cha','lâm-pa-da','tam-pa','pen-te','tin-ta','pão','ma-çã','li-mão','a-vi-ão','co-ra-ção','mãe','a-nel','sol','fu-nil','pul-ga','tá-xi','e-xa-me','blu-sa','cli-pe','flor','glo-bo','plan-ta','pra-to','bró-co-lis','cra-vo','dra-gão','gri-lo','trem','li-vro','pa-lha-ço','ca-chor-ro','pei-xe','te-le-fo-ne'].map(ficha);
-  const txt3 = (certa,erradas) => shuffle([certa,...shuffle([...new Set(erradas)].filter(x=>x!==certa)).slice(0,2)]).map(v=>O(v,v.toUpperCase()));
-  const desenho = nome => O(nome,D.fig(nome,110),nome);
-  const figuras = (nome,filtro=()=>true,preferidas=[]) => {
-    const candidatas = [...new Set([...preferidas,...shuffle(BANCO.map(w=>w.nome))])].filter(n=>n!==nome&&filtro(n));
-    return shuffle([nome,...candidatas.slice(0,2)]).map(desenho);
-  };
-  const questao = (p,resto) => ({t:'opc',p,s:p,...resto});
-  const unidade = (id,title,bncc,mod,intro,gen) => U({ano,id,title,bncc,color:CORES[mod-1],intro,gen});
-  const TODAS = ['ba','be','bi','bo','bu','ca','co','cu','da','de','di','do','du','fa','fe','fi','fo','fu','ga','go','gu','ja','je','ji','jo','ju','la','le','li','lo','lu','ma','me','mi','mo','mu','na','ne','ni','no','nu','pa','pe','pi','po','pu','ra','re','ri','ro','ru','sa','se','si','so','su','ta','te','ti','to','tu','va','ve','vi','vo','vu','xa','xe','xi','xo','xu','za','ze','zi','zo','zu'];
-  function familia(id,titulo,mod,silabas,palavras,paginas){
-    const banco = palavras.map(ficha), exemplo=banco[0], outro=banco[1];
-    return unidade(id,titulo,'EF01LP05, EF01LP08, EF01LP09, EF12LP01',mod,[
-      passo(`${exemplo.nome.toUpperCase()} começa com a letra ${exemplo.nome[0].toUpperCase()}.`,D.fig(exemplo.nome)+D.palavra(exemplo.sil,0)),
-      passo('A consoante se junta às vogais e forma sílabas.',D.palavra(silabas)),
-      passo('Observe a primeira sílaba de cada palavra.',`<div style="display:flex;gap:12px;align-items:center"><div>${D.fig(exemplo.nome,90)}${D.palavra(exemplo.sil,0)}</div><div>${D.fig(outro.nome,90)}${D.palavra(outro.sil,0)}</div></div>`)
-    ],l=>{
-      const w=pick(banco), inicial=w.sil[0];
-      if(l===1) return questao('Qual nome começa com a sílaba destacada?',{pic:D.palavra([inicial],0),opts:figuras(w.nome,n=>!n.startsWith(inicial)),ans:w.nome,cls:'cenas',ajuda:D.palavra(w.sil,0),ok:`${w.nome.toUpperCase()}: ${w.sil.join(' · ').toUpperCase()}.`,dica:`A primeira sílaba de ${w.nome.toUpperCase()} é ${inicial.toUpperCase()}.`});
-      if(l===2) return questao('Qual é a primeira sílaba do nome do desenho?',{pic:D.fig(w.nome,125),opts:txt3(inicial,silabas),ans:inicial,cls:'txt',ok:w.sil.join(' · ').toUpperCase(),dica:`Leia devagar: ${w.sil.join(' · ').toUpperCase()}.`,ajuda:D.palavra(w.sil,0)});
-      if(l===3) return questao('Complete o nome do desenho.',{pic:D.fig(w.nome,110)+D.palavra(w.sil,-1,0),opts:txt3(inicial,TODAS),ans:inicial,cls:'txt',ok:w.nome.toUpperCase(),dica:`Falta ${inicial.toUpperCase()} em ${w.nome.toUpperCase()}.`,ajuda:D.palavra(w.sil,0)});
-      return questao(`Toque no desenho de ${w.nome.toUpperCase()}.`,{opts:figuras(w.nome,()=>true,banco.filter(x=>x.nome!==w.nome).map(x=>x.nome)),ans:w.nome,cls:'cenas',ok:w.nome.toUpperCase(),dica:`Leia por partes: ${w.sil.join(' · ').toUpperCase()}.`,ajuda:D.palavra(w.sil,0)});
-    });
-  }
-  // Linhas: palavra separada em sílabas, trecho estudado, dois distratores.
-  // O desenho fixa o significado: não se pressupõe que todo distrator seja uma palavra inexistente.
-  function ortografia(id,titulo,mod,linhas,explicacao){
-    const banco=linhas.map(([sil,alvo,erradas])=>({...ficha(sil),alvo,erradas})), e=banco[0], f=banco[1];
-    return unidade(id,titulo,'EF01LP05, EF01LP08, EF01LP13, EF12LP01',mod,[
-      passo(explicacao,D.fig(e.nome)+D.palavra(e.sil)),
-      passo(`Observe a escrita de ${e.nome.toUpperCase()} e ${f.nome.toUpperCase()}.`,D.leitura(`${e.nome.toUpperCase()} · ${f.nome.toUpperCase()}`))
-    ],l=>{
-      const w=pick(banco), i=w.nome.indexOf(w.alvo), a=w.nome.slice(0,i), b=w.nome.slice(i+w.alvo.length);
-      if(l===1) return questao('Qual nome tem a parte destacada?',{pic:D.palavra([w.alvo],0),opts:figuras(w.nome,n=>!n.includes(w.alvo)),ans:w.nome,cls:'cenas',ajuda:w.nome.toUpperCase(),ok:w.nome.toUpperCase(),dica:`Procure ${w.alvo.toUpperCase()} em ${w.nome.toUpperCase()}.`});
-      if(l===2) return questao('Complete o nome do desenho.',{pic:D.fig(w.nome,110)+D.leitura(`${a.toUpperCase()}__${b.toUpperCase()}`),opts:txt3(w.alvo,w.erradas),ans:w.alvo,cls:'txt',ok:w.nome.toUpperCase(),dica:`A escrita é ${w.nome.toUpperCase()}.`,ajuda:D.palavra(w.sil)});
-      if(l===3) return questao('Qual é a escrita correta do nome do desenho?',{pic:D.fig(w.nome,120),opts:txt3(w.nome,w.erradas.map(x=>a+x+b)),ans:w.nome,cls:'txt',ok:w.nome.toUpperCase(),dica:`Compare as partes de ${w.sil.join(' · ').toUpperCase()}.`,ajuda:D.palavra(w.sil)});
-      return questao(`Toque no desenho de ${w.nome.toUpperCase()}.`,{opts:figuras(w.nome,()=>true,banco.filter(x=>x.nome!==w.nome).map(x=>x.nome)),ans:w.nome,cls:'cenas',ok:w.nome.toUpperCase(),dica:`Leia por partes: ${w.sil.join(' · ').toUpperCase()}.`,ajuda:D.palavra(w.sil)});
-    });
-  }
+  const {U,MOD,D,pick,shuffle,rnd} = api, R = api.POR, a = 1;
+  const {q,OT,sil,tres,texto,intro,lacuna} = R, M = s => s.toUpperCase();
+  const FIG = {'balão':'balao','fogão':'fogao','vaso':'vaso_barro'};
+  const palavra = t => { const [i,s] = t.includes(':') ? t.split(':') : ['0',t]; const p=s.split('-'), n=p.join(''); return {n,N:M(n),s:p,S:p.map(M),i:+i,alvo:M(p[+i]),f:FIG[n]||n}; };
+  const pal = t => t.split(' ').map(palavra);
+  const fig = (w,nome) => ({v:w.n,h:D.cie(w.f,150)+(nome?`<small>${w.N}</small>`:''),a:w.n});
+  const figuras = (w,outros,nome) => shuffle([w,...shuffle(outros).slice(0,2)]).map(y=>fig(y,nome));
+  const placa = (w,...s) => D.cie(w.f,140)+sil(...s);
+  const unidade = (m,id,title,bncc,regras,gen) => U({ano:a,id,title,bncc,color:R.cores[m-1],intro:intro(regras),gen});
+  const letras = w => [...w.N], VOGAIS=['A','E','I','O','U'], ABC=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  const BANCO = pal('bo-la ba-na-na bo-ne-ca bu-le ca-sa co-po cu-bo da-do de-do fa-ca fo-ca fo-go ga-to ga-lo ja-ne-la ji-pe la-ta lu-a lu-pa ma-la me-sa mi-lho na-vi-o nu-vem pa-to pe-ra pi-pa ra-to ro-da sa-po si-no ta-tu to-ma-te va-ca ve-la ze-bra');
 
-  // UNIDADES: inseridas na ordem exata da seção 3 do plano.
-
-  /* M1 · CFP1 B1 p.4–5: letras iniciais, maiúsculas e minúsculas. */
-  const alf1p = unidade('alf1p','Alfabeto','EF01LP04, EF01LP07, EF01LP11',1,[
-    passo('BOLA começa com B. B e b são a mesma letra.',D.fig('bola')+D.letras('BOLA',0)),
-    passo('A letra pode ser maiúscula ou minúscula.',D.leitura('B b · D d · P p'))
+  /* ---------- Módulo 1 · Letras e vogais ---------- */
+  const INI = pal('bo-la da-do pa-to ga-to ma-la sa-po la-ta fo-ca ra-to ta-tu va-ca ca-sa ja-ne-la na-vi-o ze-bra');
+  const alf1p = unidade(1,'alf1p','Alfabeto','EF01LP04, EF01LP07, EF01LP11',[
+    ['Toda palavra tem letras','BOLA começa com a letra B.',D.cie('bola',140)+sil([...'BOLA'],0)],
+    ['Grande e pequena','Cada letra tem uma forma maiúscula e uma minúscula.',sil(['B b','D d','P p'])]
   ],l=>{
-    const w=pick(BANCO.filter(w=>['bola','dado','pato','gato','mala','sapo','lata','foca'].includes(w.nome))), c=w.nome[0];
-    if(l===4) return questao('Qual nome começa com a letra destacada?',{pic:D.letras(c.toUpperCase(),0),opts:figuras(w.nome,n=>n[0]!==c),ans:w.nome,cls:'cenas',ok:w.nome.toUpperCase(),dica:`${w.nome.toUpperCase()} começa com ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
-    const p=l===2?'Qual é a maiúscula da letra destacada?':'Qual é a primeira letra do nome do desenho?';
-    return questao(p,{pic:l===2?D.leitura(c):D.fig(w.nome)+(l===1?D.letras(w.nome,0):''),opts:txt3(c.toUpperCase(),['B','D','P','G','M','S','L','F']),ans:c.toUpperCase(),cls:'txt',ok:`${c.toUpperCase()} e ${c}: a mesma letra.`,dica:`${w.nome.toUpperCase()} começa com ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
+    const w=pick(INI), c=w.N[0], outras=INI.map(x=>x.N[0]), ok=`${w.N} começa com ${c}.`;
+    if (l===1) return q(`Qual é a primeira letra de ${w.N}?`,{pic:placa(w,letras(w)),opts:tres(c,letras(w),2).map(OT),ans:c,cls:'txt curto',ok,dica:ok,ajuda:'A primeira letra é a que vem antes de todas.'});
+    if (l===2) { const m=c.toLowerCase(); return q('Qual é a minúscula desta letra?',{pic:placa(w,[c],0),opts:tres(m,outras.map(x=>x.toLowerCase()),3).map(OT),ans:m,cls:'txt curto',ok:`${c} e ${m} são a mesma letra.`,dica:`${c} de ${w.N}: ${m} de ${w.n}.`}); }
+    if (l===3) return q('Que letra falta no nome da figura?',{pic:placa(w,letras(w),-1,0),opts:tres(c,outras,3).map(OT),ans:c,cls:'txt curto',ok,dica:ok});
+    return q(`Qual figura tem o nome começado por ${c}?`,{opts:figuras(w,INI.filter(x=>x.N[0]!==c)),ans:w.n,cls:'figs',ok,dica:ok});
   });
 
-
-  /* M1 · CFP1 B2 p.6–8. */
-  const vog1p = unidade('vog1p','Vogais','EF01LP07, EF01LP08',1,[
-    passo('UVA começa com U.',D.fig('uva')+D.letras('UVA',0)),
-    passo('A, E, I, O e U são vogais.',D.palavra(['A','E','I','O','U']))
+  const VOG = pal('a-be-lha a-ra-ra a-vi-ão e-le-fan-te es-ca-da es-tre-la i-lha i-gre-ja o-vo os-so u-va ur-so um-bi-go');
+  const vog1p = unidade(1,'vog1p','Vogais','EF01LP07, EF01LP08',[
+    ['As cinco vogais','A, E, I, O, U.',sil(VOGAIS)],
+    ['Elas começam palavras','ABELHA começa com A. UVA começa com U.',D.cie('uva',140)+sil([...'UVA'],0)]
   ],l=>{
-    const w=pick(BANCO.filter(w=>['abelha','elefante','ilha','ovo','uva','urso','anel'].includes(w.nome))), c=w.nome[0];
-    if(l===4) return questao('Qual nome começa com a vogal destacada?',{pic:D.letras(c,0),opts:figuras(w.nome,n=>'aeiou'.includes(n[0])&&n[0]!==c),ans:w.nome,cls:'cenas',ok:w.nome.toUpperCase(),dica:`${w.nome.toUpperCase()} começa com ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
-    return questao(l===3?'Complete o nome com a primeira vogal.':'Qual é a primeira vogal do nome do desenho?',{pic:D.fig(w.nome)+(l===3?D.leitura('_'+w.nome.slice(1).toUpperCase()):''),opts:txt3(c,['a','e','i','o','u']),ans:c,cls:'txt',ok:w.nome.toUpperCase(),dica:`A primeira letra de ${w.nome.toUpperCase()} é ${c.toUpperCase()}.`,ajuda:D.letras(w.nome,0)});
+    const w=pick(VOG), c=w.N[0], ok=`${w.N} começa com ${c}.`, dica='As vogais são A, E, I, O e U.';
+    if (l===1) return q(`Com que vogal começa ${w.N}?`,{pic:placa(w,letras(w)),opts:tres(c,VOGAIS,2).map(OT),ans:c,cls:'txt curto',ok,dica:ok,ajuda:dica});
+    if (l===2) return q('Que vogal falta no nome da figura?',{pic:placa(w,letras(w),-1,0),opts:tres(c,VOGAIS,3).map(OT),ans:c,cls:'txt curto',ok,dica:ok});
+    if (l===3) return q('Qual destas letras é uma vogal?',{pic:placa(w,letras(w)),opts:tres(c,['B','C','D','F','L','M','P','R','S','T'],3).map(OT),ans:c,cls:'txt curto',ok:`${c} é uma vogal.`,dica});
+    return q(`Qual figura tem o nome começado por ${c}?`,{opts:figuras(w,VOG.filter(x=>x.N[0]!==c)),ans:w.n,cls:'figs',ok,dica:ok});
   });
 
-
-  /* M1 · CFP1 B2 p.7–8. Falas originais, nenhuma depende de ouvir. */
-  const JUNCOES=[
-    {v:'ai',frase:'AI! PISEI NO ESPINHO!',lacuna:'__! PISEI NO ESPINHO!'},
-    {v:'ei',frase:'EI, TUCA! OLHE AQUI!',lacuna:'__, TUCA! OLHE AQUI!'},
-    {v:'oi',frase:'OI, BIA! TUDO BEM?',lacuna:'__, BIA! TUDO BEM?'},
-    {v:'au',frase:'AU! O CACHORRO LATIU.',lacuna:'__! O CACHORRO LATIU.'},
-    {v:'eu',frase:'EU SOU TUCA.',lacuna:'__ SOU TUCA.'}
-  ];
-  const vjn1p = unidade('vjn1p','Junções de vogais','EF01LP05, EF01LP08',1,[
-    passo('O e I juntos formam OI.',D.palavra(['O','I'])+D.balao('OI, BIA!')),
-    passo('Observe estas vogais juntas.',D.palavra(['ai','ei','oi','au','eu']))
+  // fala com espaço, junção certa e duas que não cabem na fala
+  const FALAS = [['Bia','___, LÉO! TUDO BEM?','OI',['AU','EU']],['Léo','___! BATI O DEDO!','AI',['OI','EU']],['Ana','___ GOSTO DE BOLO.','EU',['AI','OI']],['Davi','O CÃO FAZ ___, ___!','AU',['EU','OI']],['Nina','___! QUE GELO FRIO!','UI',['AU','EU']],['Caio','___ SOU O CAIO.','EU',['UI','AU']]];
+  const JUN = [['pei-xe','EI'],['quei-jo','EI'],['ca-dei-ra','EI'],['cai-xa','AI'],['te-sou-ra','OU'],['vas-sou-ra','OU'],['de-grau','AU'],['cha-péu','ÉU']].map(([t,j])=>({...palavra(t),j}));
+  const vjn1p = unidade(1,'vjn1p','Junções de vogais','EF01LP05, EF01LP08',[
+    ['Duas vogais juntas','O com I forma OI.',['Bia','OI, LÉO!']],
+    ['Dentro das palavras','Em PEIXE, as vogais E e I estão juntas.',D.cie('peixe',140)+sil(['P','EI','XE'],1)]
   ],l=>{
-    const w=pick(JUNCOES), todas=JUNCOES.map(x=>x.v);
-    if(l===3){
-      const ans=w.v[1];
-      return questao('Qual vogal completa a fala?',{pic:D.balao(w.frase.replace(w.v.toUpperCase(),w.v[0].toUpperCase()+'_')),opts:txt3(ans,['a','e','i','o','u']),ans,cls:'txt',ok:w.frase,dica:`As duas vogais são ${w.v[0].toUpperCase()} e ${w.v[1].toUpperCase()}.`,ajuda:D.palavra([...w.v])});
-    }
-    if(l===4){
-      const outras=shuffle(JUNCOES.filter(x=>x.v!==w.v)).slice(0,2);
-      return questao('Qual fala começa com a junção destacada?',{pic:D.palavra([w.v],0),opts:shuffle([w,...outras]).map(x=>O(x.v,x.frase)),ans:w.v,cls:'txt',ok:w.frase,dica:'Leia as duas primeiras letras de cada fala.',ajuda:D.palavra([...w.v])});
-    }
-    const p=l===1?'Qual junção estas duas vogais formam?':'Qual junção aparece no começo da fala?';
-    const pic=l===1?D.palavra([...w.v]):D.balao(w.frase);
-    return questao(p,{pic,opts:txt3(w.v,todas),ans:w.v,cls:'txt',ok:w.frase,dica:`Junte ${w.v[0].toUpperCase()} com ${w.v[1].toUpperCase()}: ${w.v.toUpperCase()}.`,ajuda:D.palavra([...w.v])});
+    const CENA={AI:'caixa',EI:'peixe',OI:'amigos',AU:'cachorro',EU:'crianca',OU:'tesoura',UI:'gelo'}, js=Object.keys(CENA);
+    if (l===1) { const j=pick(js), ok=`${j[0]} com ${j[1]} forma ${j}.`; return q(`Junte ${j[0]} e ${j[1]}. O que forma?`,{pic:D.cie(CENA[j],140)+sil([j[0],'+',j[1]]),opts:shuffle([j,j[1]+j[0]]).map(OT),ans:j,cls:'txt curto',ok,dica:ok,ajuda:`Comece pela letra ${j[0]}.`}); }
+    if (l===2) { const [f,t,j,e]=pick(FALAS), cheia=t.replaceAll('___',j); return q('O que completa a fala?',{pic:texto(f,t),opts:tres(j,e,3).map(OT),ans:j,cls:'txt curto',ok:cheia,dica:`Leia assim: ${cheia}`},t); }
+    const w=pick(JUN), k=w.N.indexOf(w.j), ok=`${w.N} tem ${w.j}.`;
+    if (l===3) return q('Que vogais faltam no nome da figura?',{pic:placa(w,[w.N.slice(0,k),'?',w.N.slice(k+2)].filter(Boolean),-1,1),opts:tres(w.j,js.filter(x=>x!=='EU'),3).map(OT),ans:w.j,cls:'txt curto',ok,dica:ok});
+    return q(`Qual figura tem ${w.j} no nome?`,{opts:figuras(w,JUN.filter(x=>x.j!==w.j),true),ans:w.n,cls:'figs',ok,dica:ok});
   });
 
-
-  /* M1 · CFP1 B1 p.4. Inclui K, W e Y. */
-  const ALFABETO='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const ord1p = unidade('ord1p','Ordem do alfabeto','EF01LP10',1,[
-    passo('As letras têm uma ordem: A, B, C, D.',D.palavra(['A','B','C','D'])),
-    passo('Depois de B vem C. Antes de C vem B.',D.palavra(['A','B','C','D'],2))
+  const ord1p = unidade(1,'ord1p','Ordem do alfabeto','EF01LP10',[
+    ['As letras têm uma ordem','A, B, C, D, E… sempre nessa ordem.',sil(['A','B','C','D','E'])],
+    ['Antes e depois','Depois de B vem C. Antes de B vem A.',sil(['A','B','C'],1)]
   ],l=>{
-    const i=pick(l===1?[0,1,2,3,4]:Array.from({length:l===4?23:24},(_,j)=>j+1));
-    const ans=ALFABETO[l===3?i-1:i+1];
-    const p=l===3?`Qual letra vem antes de ${ALFABETO[i]}?`:l===4?`Qual letra fica entre ${ALFABETO[i]} e ${ALFABETO[i+2]}?`:`Qual letra vem depois de ${ALFABETO[i]}?`;
-    return questao(p,{pic:l===1?D.palavra([...ALFABETO.slice(i,i+3)],-1,1):l===4?D.palavra([ALFABETO[i],'?',ALFABETO[i+2]]):D.letras(ALFABETO[i]),opts:txt3(ans,[...ALFABETO.slice(Math.max(0,i-2),i+4)]),ans,cls:'txt',ok:`A ordem é ${[...ALFABETO.slice(Math.max(0,i-1),i+3)].join(' · ')}.`,dica:'Siga as letras na ordem do alfabeto.',ajuda:D.palavra([...ALFABETO.slice(Math.max(0,i-1),i+3)])});
+    const i=rnd(0,l===1?6:23), t=ABC.slice(i,i+3), vaga=l===3?1:l===4?0:2, c=t[vaga], perto=ABC.slice(Math.max(0,i-2),i+5).filter(x=>!t.includes(x)), ok=`A ordem é ${t.join(', ')}.`;
+    const p=l===3?`Que letra fica entre ${t[0]} e ${t[2]}?`:l===4?`Que letra vem logo antes de ${t[1]}?`:`Que letra vem logo depois de ${t[1]}?`;
+    return q(p,{pic:D.cie('trem',130)+sil(t,-1,vaga),opts:tres(c,perto,l===1?2:3).map(OT),ans:c,cls:'txt curto',ok,dica:`Diga o alfabeto: ${ABC.slice(Math.max(0,i-2),i+3).join(', ')}.`,ajuda:l===1?'A, B, C, D, E, F, G, H, I.':''});
   });
   MOD(1,'Módulo 1 · Letras e vogais',[alf1p,vog1p,vjn1p,ord1p],'por');
 
+  /* ---------- Módulos 2 a 5 · Famílias de sílabas ---------- */
+  const semAcento = s => s.normalize('NFD').replace(/[\u0300\u0301\u0302]/g,'').normalize('NFC');
+  function familia(m,id,title,L,t,o={}) {
+    const P=pal(t), v=o.vogais||VOGAIS, mostra=L.map(x=>v.map(y=>x+y)), [e,e2]=P;
+    const daFamilia = w => mostra.find(x=>x[0][0]===w.alvo[0]).filter(x=>x!==semAcento(w.alvo));
+    const trocas = w => ['B','D','F','L','M','P','R','S','T','V'].filter(x=>x!==w.alvo[0]).map(x=>x+w.alvo.slice(1));
+    return unidade(m,id,title,'EF01LP05, EF01LP08, EF01LP09, EF12LP01',[
+      [`A família do ${L.join(' e do ')}`,L.length>1?'Cada letra se junta às vogais.':`${L[0]} se junta às vogais e forma sílabas.`,mostra.map(x=>sil(x)).join('')],
+      [`${e.N} e ${e2.N}`,`${e.N} tem ${e.alvo}. ${e2.N} tem ${e2.alvo}.`,`<div class="trio"><div>${placa(e,e.S,e.i)}</div><div>${placa(e2,e2.S,e2.i)}</div></div>`]
+    ],l=>{
+      const w=pick(P), ok=`${w.S.join('-')}. ${w.N} tem ${w.alvo}.`, sem=l=>l.filter(x=>x.n!==w.n&&!x.S.map(semAcento).includes(semAcento(w.alvo)));
+      if (l===1) return q(`Qual nome tem a sílaba ${w.alvo}?`,{pic:sil([w.alvo],0),opts:figuras(w,sem(BANCO),true),ans:w.n,cls:'figs',ok,dica:ok,ajuda:`Procure as letras ${[...w.alvo].join(' e ')} juntas.`});
+      if (l===2) return q(w.i?`Que sílaba aparece em ${w.N}?`:`Qual é a primeira sílaba de ${w.N}?`,{pic:placa(w,[w.N]),opts:tres(w.alvo,daFamilia(w),3).map(OT),ans:w.alvo,cls:'txt curto',ok,dica:ok});
+      if (l===3) return q('Que sílaba falta no nome da figura?',{pic:placa(w,w.S,-1,w.i),opts:shuffle([w.alvo,pick(daFamilia(w)),pick(trocas(w))]).map(OT),ans:w.alvo,cls:'txt curto',ok,dica:ok});
+      const perto=P.filter(x=>x!==w);
+      return q('Leia e toque na figura certa.',{pic:sil([w.N]),opts:figuras(w,perto),ans:w.n,cls:'figs',ok,dica:`Leia por partes: ${w.S.join('-')}.`},w.N);
+    });
+  }
 
-  /* M2 · CFP1 B3 p.9. Palmas no Conheça; contagem com teclado numérico. */
-  const sil1p = unidade('sil1p','Palavra tem sílabas','EF01LP06',2,[
-    passo('Fale BOLA devagar: BO · LA. Bata uma palma por parte.',D.fig('bola')+D.palavra(['bo','la'])),
-    passo('BO · LA tem duas partes: duas sílabas.',D.palavra(['bo','la'])+D.bolinhas(2))
+  const CONTA = pal('sol pão flor trem bo-la da-do pa-to ma-la ca-sa sa-po ta-tu pei-xe ba-na-na bo-ne-ca ja-ne-la gi-ra-fa ja-ca-ré ca-va-lo te-le-fo-ne e-le-fan-te bor-bo-le-ta tar-ta-ru-ga');
+  const sil1p = unidade(2,'sil1p','Palavra tem sílabas','EF01LP06',[
+    ['Fale em partes','Fale BO-LA e bata uma palma em cada parte.',D.cie('bola',140)+sil(['BO','LA'])],
+    ['Cada parte é uma sílaba','BO-LA tem 2 sílabas. BA-NA-NA tem 3.',D.cie('banana',140)+sil(['BA','NA','NA'])]
   ],l=>{
-    const nomes=l===1?['bola','dado','pato','mala']:l===2?['casa','banana','janela','sapo','tatu']:l===3?['boneca','telefone','elefante','jacaré','girafa']:['sol','pão','coração','avião','helicóptero','hipopótamo'];
-    const w=pick(BANCO.filter(w=>nomes.includes(w.nome)));
-    const p=`Quantas sílabas tem ${w.nome.toUpperCase()}?`;
-    return {t:'conta',p,s:p,pic:D.fig(w.nome,105)+(l===1?D.palavra(w.sil):''),eq:'{?}',ans:w.sil.length,ok:`${w.sil.join(' · ').toUpperCase()}: ${w.sil.length} sílabas.`,dica:'Fale devagar e conte uma palma por sílaba.',ajuda:D.palavra(w.sil)};
+    const com=k=>CONTA.filter(w=>w.s.length===k), w=pick(l===1?com(2):l===2?[...com(2),...com(3)]:CONTA), k=w.s.length;
+    const ok=`${w.S.join('-')}: ${k} ${k===1?'sílaba':'sílabas'}.`, dica='Fale devagar e bata uma palma em cada parte.';
+    if (l===4) return q(`Qual figura tem o nome com ${k} ${k===1?'sílaba':'sílabas'}?`,{opts:figuras(w,CONTA.filter(x=>x.s.length!==k),true),ans:w.n,cls:'figs',ok,dica});
+    return {...q(`Quantas sílabas tem ${w.N}?`,{pic:placa(w,l<=2?w.S:[w.N]),eq:'{?}',ans:k,ok,dica,ajuda:l===1?dica:''}),t:'conta'};
   });
-
-
-  /* M2 · CFP1 B3 p.9–12. */
-  const fb1p=familia('fb1p', 'Família B', 2, ["ba","be","bi","bo","bu"], ["bo-la","ba-na-na","be-bê","bi-co","bu-le","bo-ne-ca"], 'B3 p.9–12');
-  
-
-
-  /* M2 · CFP1 B3 p.12–14. */
-  const fc1p=familia('fc1p', 'Família C', 2, ["ca","co","cu"], ["ca-sa","co-po","cu-bo","ca-va-lo"], 'B3 p.12–14');
-  
-
-
-  /* M2 · CFP1 B3 p.15. */
-  const fd1p=familia('fd1p', 'Família D', 2, ["da","de","di","do","du"], ["da-do","de-do","di-nhei-ro","do-mi-nó","du-en-de"], 'B3 p.15');
+  const fb1p = familia(2,'fb1p','Família B',['B'],'bo-la ba-na-na be-bê bo-ne-ca bu-le bo-lo ba-ta-ta ba-lei-a bu-zi-na bi-co');
+  const fc1p = familia(2,'fc1p','Família C',['C'],'ca-sa co-po cu-bo ca-va-lo co-bra co-e-lho ca-mi-sa ca-ma co-ru-ja ca-dei-ra',{vogais:['A','O','U']});
+  const fd1p = familia(2,'fd1p','Família D',['D'],'da-do de-do di-nhei-ro do-mi-nó du-en-de 2:to-ma-da 2:es-ca-da');
   MOD(1,'Módulo 2 · Sílabas e as primeiras famílias',[sil1p,fb1p,fc1p,fd1p],'por');
 
-
-  /* M3 · CFP1 B4 p.16–17. */
-  const ff1p=familia('ff1p', 'Família F', 3, ["fa","fe","fi","fo","fu"], ["fa-ca","fo-ca","fi-ta","fo-go"], 'B4 p.16–17');
-  
-
-
-  /* M3 · CFP1 B4 p.18–20. */
-  const fg1p=familia('fg1p', 'Família G', 3, ["ga","go","gu"], ["ga-to","go-ta","ga-lo"], 'B4 p.18–20');
-  
-
-
-  /* M3 · CFP1 B4 p.20–22. */
-  const fj1p=familia('fj1p', 'Família J', 3, ["ja","je","ji","jo","ju"], ["ja-ne-la","je-gue","ji-pe","jo-a-ni-nha","ju-ba","ja-ca-ré"], 'B4 p.20–22');
-  
-
-
-  /* M3 · CFP1 B5 p.23–24. */
-  const fl1p=familia('fl1p', 'Família L', 3, ["la","le","li","lo","lu"], ["la-ta","le-ão","lu-pa","lu-a","li-vro"], 'B5 p.23–24');
+  const ff1p = familia(3,'ff1p','Família F',['F'],'fa-ca fo-ca fi-ta fo-go fo-gue-te fo-lha fu-nil fo-gão 2:gi-ra-fa');
+  const fg1p = familia(3,'fg1p','Família G',['G'],'ga-to go-ta ga-lo ga-li-nha ga-ra-gem 1:fo-go 1:pul-ga 1:pre-go 2:for-mi-ga',{vogais:['A','O','U']});
+  const fj1p = familia(3,'fj1p','Família J',['J'],'ja-ne-la ji-pe je-gue jo-a-ni-nha ja-ca-ré ju-ba 1:quei-jo 2:co-ru-ja 2:be-rin-je-la');
+  const fl1p = familia(3,'fl1p','Família L',['L'],'la-ta lu-pa lu-a li-vro li-mão lo-bo le-ão la-ran-ja 1:ga-lo 1:bo-la');
   MOD(1,'Módulo 3 · Famílias F, G, J, L',[ff1p,fg1p,fj1p,fl1p],'por');
 
-
-  /* M4 · CFP1 B5 p.25–27. */
-  const fm1p=familia('fm1p', 'Família M', 4, ["ma","me","mi","mo","mu"], ["ma-la","me-sa","mi-lho","mo-la","mu-ro"], 'B5 p.25–27');
-  
-
-
-  /* M4 · CFP1 B5 p.28–30. */
-  const fn1p=familia('fn1p', 'Família N', 4, ["na","ne","ni","no","nu"], ["na-vi-o","nu-vem","na-riz","ni-nho"], 'B5 p.28–30');
-  
-
-
-  /* M4 · CFP1 B6 p.31–32. */
-  const fp1p=familia('fp1p', 'Família P', 4, ["pa","pe","pi","po","pu"], ["pa-to","pe-ra","pi-pa","po-te","pu-dim"], 'B6 p.31–32');
-  
-
-
-  /* M4 · CFP1 B6 p.33–34. */
-  const fr1p=familia('fr1p', 'R no começo', 4, ["ra","re","ri","ro","ru"], ["ra-to","re-de","ro-da","rá-di-o"], 'B6 p.33–34');
+  const fm1p = familia(4,'fm1p','Família M',['M'],'ma-la me-sa mi-lho mo-la mu-ro ma-ca-co mi-nho-ca 1:ca-ma 1:to-ma-te');
+  const fn1p = familia(4,'fn1p','Família N',['N'],'na-vi-o nu-vem na-riz ni-nho ne-ve 1:si-no 1:bo-ne-ca 1:ja-ne-la 2:tu-ca-no');
+  const fp1p = familia(4,'fp1p','Família P',['P'],'pa-to pe-ra pi-pa po-te po-ço pa-ne-la pu-dim pe-na 1:so-pa 1:sa-po');
+  const fr1p = familia(4,'fr1p','R no começo',['R'],'ra-to re-de ro-da ro-sa rá-dio re-ló-gio ré-gua');
   MOD(1,'Módulo 4 · Famílias M, N, P, R',[fm1p,fn1p,fp1p,fr1p],'por');
 
-
-  /* M5 · CFP1 B6 p.35–36. */
-  const fs1p=familia('fs1p', 'Família S', 5, ["sa","se","si","so","su"], ["sa-po","se-lo","si-no","so-pa"], 'B6 p.35–36');
-  
-
-
-  /* M5 · CFP1 B7 p.37–41. */
-  const ft1p=familia('ft1p', 'Famílias T e V', 5, ["ta","te","ti","to","tu","va","ve","vi","vo","vu"], ["ta-tu","te-le-fo-ne","ti-jo-lo","to-ma-te","tu-ca-no","va-ca","ve-la","vi-o-li-no","vul-cão"], 'B7 p.37–41');
-  
-
-
-  /* M5 · CFP1 B7. */
-  const fx1p=familia('fx1p', 'Família X', 5, ["xa","xe","xi","xo","xu"], ["xa-drez","xí-ca-ra","xa-ro-pe"], 'B7');
-  
-
-
-  /* M5 · CFP1 B7. */
-  const fz1p=familia('fz1p', 'Família Z', 5, ["za","ze","zi","zo","zu"], ["ze-bra","zí-per"], 'B7');
+  const fs1p = familia(5,'fs1p','Família S',['S'],'sa-po se-lo si-no so-pa sa-pa-to sa-bo-ne-te se-men-te');
+  const ft1p = familia(5,'ft1p','Famílias T e V',['T','V'],'ta-tu va-ca te-le-fo-ne ti-jo-lo to-ma-te tu-ca-no ti-ge-la ve-la vi-o-li-no va-ci-na va-so 1:o-vo 1:u-va');
+  const fx1p = familia(5,'fx1p','Família X',['X'],'xa-drez xí-ca-ra xa-ro-pe 1:cai-xa 1:pei-xe');
+  const fz1p = familia(5,'fz1p','Família Z',['Z'],'ze-bra zí-per 1:bu-zi-na 1:co-zi-nhar');
   MOD(1,'Módulo 5 · Famílias S, T, V, X, Z',[fs1p,ft1p,fx1p,fz1p],'por');
 
+  /* ---------- Módulos 6 a 9 · Escrita dos sons ----------
+     linhas = [palavra, trecho, [trechos errados], 'Frase curta com a palavra.'] */
+  function escrita(m,id,title,bncc,regras,linhas,o={}) {
+    const P=linhas.map(([t,alvo,err,frase])=>({...palavra(t),alvo:M(alvo),err:err.map(M),frase:M(frase)}));
+    for (const w of P) if (!w.N.includes(w.alvo)||!w.frase.includes(w.N)) throw new Error(`${id}: confira ${w.N}`);
+    return unidade(m,id,title,bncc,regras,l=>{
+      const w=pick(P), k=o.fim?w.N.lastIndexOf(w.alvo):w.N.indexOf(w.alvo), ok=`${w.N} tem ${w.alvo}.`;
+      if (l===1) return q(`Qual nome tem ${w.alvo}?`,{pic:sil([w.alvo],0),opts:figuras(w,BANCO.filter(x=>!x.N.includes(w.alvo)),true),ans:w.n,cls:'figs',ok,dica:ok,ajuda:/^(.)\1$/.test(w.alvo)?`Procure duas letras ${w.alvo[0]} juntas.`:`Procure as letras ${[...w.alvo].join(', ').replace(/, (?=[^,]*$)/,' e ')} juntas.`});
+      if (l===2) return q(w.alvo.length>1?'O que falta no nome da figura?':'Que letra falta no nome da figura?',{pic:placa(w,[w.N.slice(0,k),'?',w.N.slice(k+w.alvo.length)].filter(Boolean),-1,k?1:0),opts:tres(w.alvo,w.err,3).map(OT),ans:w.alvo,cls:'txt curto',ok,dica:ok});
+      if (l===3) return q('Leia. Qual é o nome da figura?',{pic:D.cie(w.f,150),opts:tres(w.N,P.map(x=>x.N),3).map(OT),ans:w.N,cls:'txt',ok,dica:`Leia por partes: ${w.S.join('-')}.`});
+      return q('Leia a frase. De que figura ela fala?',{pic:texto('',w.frase),opts:figuras(w,P.filter(x=>x!==w&&!w.frase.includes(x.N))),ans:w.n,cls:'figs',ok:`${w.frase} ${ok}`,dica:`Procure na frase a palavra ${w.S.join('-')}.`},w.frase);
+    });
+  }
 
-  /* M6 · CFP1 B9 p.47–49. Nomes fictícios para estudar K, W, Y. */
-  const NOMES_KWY=['Kauê','Karina','Wesley','William','Yara','Yasmin'];
-  const kwy1p=unidade('kwy1p','K, W e Y em nomes','EF01LP10, EF01LP11',6,[
-    passo('K, W e Y também fazem parte do alfabeto.',D.palavra(['K','W','Y'])),
-    passo('Veja nomes que começam com essas letras.',D.leitura('Kauê · Wesley · Yara'))
+  const NOMES = [['KAUÊ','crianca'],['KARINA','ler'],['KELI','plantar_arvore'],['WESLEY','correr'],['WILLIAN','regar'],['YARA','lavar_maos'],['YASMIN','beber_agua'],['YURI','brincar_tarde']];
+  const kwy1p = unidade(6,'kwy1p','K, W e Y em nomes','EF01LP10, EF01LP11',[
+    ['Três letras especiais','K, W e Y aparecem em nomes de pessoas.',sil(['K k','W w','Y y'])],
+    ['Nomes com essas letras','KAUÊ, WESLEY e YARA.',sil(['KAUÊ','WESLEY','YARA'])]
   ],l=>{
-    const nome=pick(NOMES_KWY), c=nome[0];
-    if(l===4){const letras=['K','W','Y'], alvo=pick(letras), ops=letras.map(x=>pick(NOMES_KWY.filter(n=>n[0]===x)));const ans=ops.find(x=>x[0]===alvo);return questao(`Qual nome começa com ${alvo}?`,{opts:shuffle(ops).map(x=>O(x,x)),ans,cls:'txt',ok:ans,dica:`Observe a primeira letra: ${alvo}.`,ajuda:D.letras(alvo)});}
-    const p=l===1?`Qual é a primeira letra de ${nome}?`:l===2?'Qual maiúscula combina com a minúscula?':`Complete o nome ${nome}.`;
-    return questao(p,{pic:l===2?D.leitura(c.toLowerCase()):l===3?D.leitura('_'+nome.slice(1)):D.letras(nome,0),opts:txt3(c,['K','W','Y']),ans:c,cls:'txt',ok:`${nome} começa com ${c}.`,dica:`Maiúscula e minúscula: ${c} e ${c.toLowerCase()}.`,ajuda:D.letras(nome,0)});
+    const [n,f]=pick(NOMES), c=n[0], ok=`${n} começa com ${c}.`, kwy=['K','W','Y'];
+    if (l===1) return q(`Com que letra começa ${n}?`,{pic:D.cie(f,140)+sil([...n]),opts:tres(c,kwy,2).map(OT),ans:c,cls:'txt curto',ok,dica:ok,ajuda:'Olhe a primeira letra do nome.'});
+    if (l===2) { const m=c.toLowerCase(); return q('Qual é a minúscula desta letra?',{pic:D.cie(f,140)+sil([c],0),opts:tres(m,['k','w','y','h','v','x'],3).map(OT),ans:m,cls:'txt curto',ok:`${c} e ${m} são a mesma letra.`,dica:'As duas têm quase o mesmo desenho.'}); }
+    if (l===3) return q(`Que letra falta no nome ${n}?`,{pic:D.cie(f,140)+sil([...n],-1,0),opts:tres(c,kwy,3).map(OT),ans:c,cls:'txt curto',ok,dica:ok});
+    const nomes=kwy.map(x=>x===c?n:pick(NOMES.filter(y=>y[0][0]===x))[0]);
+    return q(`Qual nome começa com ${c}?`,{pic:D.cie(f,140)+sil([c],0),opts:shuffle(nomes).map(OT),ans:n,cls:'txt',ok,dica:'Compare a primeira letra dos nomes.'});
   });
-
-
-  /* M6 · CFP1 B10 p.50–51. */
-  const fh1p=ortografia('fh1p', 'H no começo', 6, [["he-li-cóp-te-ro","he",["e","re"]],["hi-po-pó-ta-mo","hi",["i","ri"]]], "Em HELICÓPTERO, o H inicial não tem som.");
-  
-
-
-  /* M6 · CFP1 B11 p.52–56. */
-  const cc1p=ortografia('cc1p', 'CE, CI e cedilha', 6, [["ce-nou-ra","ce",["se","çe"]],["ci-da-de","ci",["si","çi"]],["la-ço","ço",["so","co"]],["po-ço","ço",["so","co"]],["a-çú-car","çú",["sú","tú"]],["ta-ça","ça",["sa","ca"]],["a-çu-ca-rei-ro","çu",["su","tu"]]], "CENOURA começa com CE. LAÇO tem Ç.");
-  
-
-
-  /* M6 · CFP1 B12 p.57–60. */
-  const qu1p=ortografia('qu1p', 'QUA, QUE e QUI', 6, [["qua-dro","qua",["ca","cua"]],["quei-jo","que",["ce","qe"]],["qui-a-bo","qui",["ci","qi"]],["a-quá-rio","quá",["cá","cuá"]]], "QUADRO tem QUA. QUEIJO começa com QUE.");
+  const fh1p = escrita(6,'fh1p','H no começo','EF01LP05, EF01LP08',[
+    ['O H no começo não tem som','Lemos HORTA como se começasse com O.',D.cie('horta',140)+sil([...'HORTA'],0)],
+    ['Mas ele é escrito','HIPOPÓTAMO e HELICÓPTERO também têm H.',['hipopótamo','helicóptero']]
+  ],[['hor-ta','ho',['o','ro'],'A horta tem alface.'],['hi-po-pó-ta-mo','hi',['i','ri'],'O hipopótamo nada.'],['he-li-cóp-te-ro','he',['e','re'],'O helicóptero voa.'],['ho-je','ho',['o','ro'],'Hoje eu brinco.']]);
+  const cc1p = escrita(6,'cc1p','CE, CI e cedilha','EF01LP05, EF01LP08',[
+    ['CE e CI','Aqui o C tem som de S: CEBOLA, CIDADE.',['cebola','cidade']],
+    ['O Ç','A cedilha dá som de S ao C: LAÇO, MAÇÃ.',['laço','maçã']]
+  ],[['ce-nou-ra','ce',['se','te'],'A cenoura é boa.'],['ce-bo-la','ce',['se','te'],'A cebola tem cheiro.'],['ci-da-de','ci',['si','ti'],'A cidade é grande.'],['la-ço','ço',['so','co'],'O laço é bonito.'],['po-ço','ço',['so','co'],'O poço tem água.'],['ta-ça','ça',['sa','ca'],'A taça caiu.'],['ma-çã','çã',['sã','cã'],'A maçã é doce.'],['pa-lha-ço','ço',['so','co'],'O palhaço ri.']]);
+  const qu1p = escrita(6,'qu1p','QUA, QUE e QUI','EF01LP05, EF01LP08',[
+    ['Q anda com U','Depois do Q vem sempre o U.',sil(['QUA','QUE','QUI'])],
+    ['QUE e QUI','Em QUEIJO e QUIABO, o U não tem som.',['queijo','quiabo']]
+  ],[['qua-dro','qua',['ca','gua'],'O quadro é novo.'],['quei-jo','que',['ce','gue'],'O queijo é gostoso.'],['qui-a-bo','qui',['ci','gui'],'O quiabo é verde.'],['es-que-le-to','que',['ce','gue'],'O esqueleto tem ossos.'],['a-quá-rio','quá',['cá','guá'],'O aquário tem peixes.']]);
   MOD(1,'Módulo 6 · Letras especiais',[kwy1p,fh1p,cc1p,qu1p],'por');
 
-
-  /* M7 · CFP1 B13 p.61–64. */
-  const gg1p=ortografia('gg1p', 'GE, GI, GUE e GUI', 7, [["ge-lo","ge",["je","gue"]],["gi-ra-fa","gi",["ji","gui"]],["fo-gue-te","gue",["ge","güe"]],["gui-tar-ra","gui",["gi","güi"]]], "Compare GELO e FOGUETE: GE e GUE.");
-  
-
-
-  /* M7 · CFP1 B14 p.65–69. */
-  const rr1p=ortografia('rr1p', 'R, RR e R no fim da sílaba', 7, [["car-ro","rr",["r","l"]],["a-ra-ra","r",["rr","l"]],["por-ta","or",["ro","o"]],["ár-vo-re","ár",["rá","á"]],["li-vro","r",["rr","l"]]], "CARRO tem RR. ARARA tem R entre vogais.");
-  
-
-
-  /* M7 · CFP1 B16 p.70–72. */
-  const ss1p=ortografia('ss1p', 'S e SS', 7, [["pás-sa-ro","ss",["s","ç"]],["os-so","ss",["s","ç"]],["vas-sou-ra","ss",["s","ç"]],["ro-sa","s",["ss","z"]],["ca-sa","s",["ss","z"]]], "ROSA tem um S. OSSO tem dois: SS.");
-  
-
-
-  /* M7 · CFP1 B17 p.73–80. */
-  const dg1p=ortografia('dg1p', 'CH, NH e LH', 7, [["cha-ve","ch",["x","c"]],["chi-ne-lo","ch",["x","c"]],["ni-nho","nh",["n","lh"]],["fo-lha","lh",["l","nh"]],["co-e-lho","lh",["l","nh"]]], "CHAVE, NINHO e FOLHA têm CH, NH e LH.");
+  /* ---------- Módulo 7 ---------- */
+  const gg1p = escrita(7,'gg1p','GE, GI, GUE e GUI','EF01LP05, EF01LP08',[
+    ['GE e GI','GELO e GIRAFA têm o mesmo som de JANELA.',['gelo','girafa']],
+    ['GUE e GUI','FOGUETE e GUITARRA têm o mesmo som de GATO.',['foguete','guitarra']]
+  ],[['ge-lo','ge',['je','gue'],'O gelo é frio.'],['gi-ra-fa','gi',['ji','gui'],'A girafa é alta.'],['ti-ge-la','ge',['je','gue'],'A tigela tem sopa.'],['gi-ras-sol','gi',['ji','gui'],'O girassol é amarelo.'],['fo-gue-te','gue',['ge','je'],'O foguete sobe.'],['gui-tar-ra','gui',['gi','ji'],'A guitarra toca.'],['je-gue','gue',['ge','que'],'O jegue anda.']]);
+  const rr1p = escrita(7,'rr1p','R e RR','EF01LP05, EF01LP08',[
+    ['RR tem som forte','CARRO e CACHORRO têm RR.',['carro','cachorro']],
+    ['Um R só, no meio, é fraco','ARARA e GIRAFA têm um R só.',['arara','girafa']]
+  ],[['car-ro','rr',['r','l'],'O carro é azul.'],['ca-chor-ro','rr',['r','l'],'O cachorro late.'],['gui-tar-ra','rr',['r','l'],'A guitarra toca.'],['bor-ra-cha','rr',['r','l'],'A borracha apaga.'],['co-ru-ja','ru',['rru','lu'],'A coruja voa.'],['gi-ra-fa','ra',['rra','la'],'A girafa come folhas.'],['pe-ra','ra',['rra','la'],'A pera é verde.']]);
+  const ss1p = escrita(7,'ss1p','S e SS','EF01LP05, EF01LP08',[
+    ['SS','OSSO e PÁSSARO têm o som de SAPO.',['osso','pássaro']],
+    ['Um S só entre vogais','CASA e MESA têm o som de ZEBRA.',['casa','mesa']]
+  ],[['pás-sa-ro','ss',['s','z'],'O pássaro canta.'],['os-so','ss',['s','z'],'O osso é duro.'],['vas-sou-ra','ss',['s','z'],'A vassoura varre.'],['gi-ras-sol','ss',['s','z'],'O girassol é alto.'],['ro-sa','sa',['ssa','za'],'A rosa é bonita.'],['ca-sa','sa',['ssa','za'],'A casa é nova.'],['me-sa','sa',['ssa','za'],'A mesa é baixa.']]);
+  const dg1p = escrita(7,'dg1p','CH, NH e LH','EF01LP05, EF01LP08',[
+    ['Duas letras, um som','CHAVE tem CH. NINHO tem NH. FOLHA tem LH.',['chave','ninho','folha']],
+    ['O H muda o som','Sem o H, FOLHA vira FOLA.',sil(['FO','LHA'],1)]
+  ],[['cha-ve','ch',['x','c'],'A chave abre a porta.'],['chi-ne-lo','ch',['x','c'],'O chinelo sumiu.'],['chu-va','ch',['x','c'],'A chuva cai.'],['ni-nho','nh',['n','lh'],'O ninho tem ovos.'],['ga-li-nha','nh',['n','lh'],'A galinha bota ovo.'],['fo-lha','lh',['l','nh'],'A folha é verde.'],['co-e-lho','lh',['l','nh'],'O coelho pula.'],['a-be-lha','lh',['l','nh'],'A abelha faz mel.']]);
   MOD(1,'Módulo 7 · Dois sons, duas letras',[gg1p,rr1p,ss1p,dg1p],'por');
 
+  /* ---------- Módulo 8 ---------- */
+  const nas1p = escrita(8,'nas1p','Sons nasais','EF01LP05, EF01LP08',[
+    ['O som sai pelo nariz','PENTE e CONCHA têm N antes da outra letra.',['pente','concha']],
+    ['M antes de P e B','TAMPA e BOMBOM têm M.',['tampa','bombom']]
+  ],[['tam-pa','am',['an','ã'],'A tampa é redonda.'],['lâm-pa-da','âm',['ân','ã'],'A lâmpada acende.'],['bom-bom','omb',['onb','ob'],'O bombom é doce.'],['tam-bor','am',['an','ã'],'O tambor faz barulho.'],['pen-te','en',['em','e'],'O pente é meu.'],['den-te','en',['em','e'],'O dente caiu.'],['con-cha','on',['om','o'],'A concha é do mar.'],['tin-ta','in',['im','i'],'A tinta é rosa.']]);
+  const til1p = escrita(8,'til1p','O til','EF01LP05, EF01LP08',[
+    ['O til','O til (~) faz o som sair também pelo nariz.',sil(['Ã','ÃO','ÕES'])],
+    ['Palavras com til','PÃO, MAÇÃ e LEÃO.',['pão','maçã','leão']]
+  ],[['pão','ão',['ao','am'],'O pão é macio.'],['ma-çã','çã',['ça','çam'],'A maçã é vermelha.'],['li-mão','ão',['ao','am'],'O limão é azedo.'],['mãe','ãe',['ae','ai'],'A mãe abraça.'],['a-vi-ão','ão',['ao','am'],'O avião voa.'],['le-ão','ão',['ao','am'],'O leão ruge.'],['ba-lão','ão',['ao','am'],'O balão subiu.'],['le-ões','ões',['oes','ois'],'Os leões dormem.']]);
+  const al1p = escrita(8,'al1p','AL, EL, IL, OL e UL','EF01LP05, EF01LP08',[
+    ['L no fim da sílaba','Ele soa como U: SOL, ANEL.',['sol','anel']],
+    ['No meio também','ALFACE tem AL. PULGA tem UL.',['alface','pulga']]
+  ],[['al-fa-ce','al',['au','ar'],'A alface é verde.'],['a-nel','el',['eu','er'],'O anel brilha.'],['fu-nil','il',['iu','ir'],'O funil é laranja.'],['sol','ol',['ou','or'],'O sol é quente.'],['pul-ga','ul',['uu','ur'],'A pulga pula.'],['gol-fi-nho','ol',['ou','or'],'O golfinho nada.']]);
 
-  /* M8 · CFP1 B19 p.83–87. */
-  const nas1p=ortografia('nas1p', 'Sons nasais', 8, [["lâm-pa-da","âm",["ân","ã"]],["tam-pa","am",["an","ã"]],["pen-te","en",["em","e"]],["tin-ta","in",["im","i"]],["con-cha","on",["om","o"]],["an-ta","an",["am","a"]],["em-pa-da","em",["en","e"]],["ca-rim-bo","im",["in","i"]],["bom-bom","om",["on","o"]],["um-bi-go","um",["un","u"]],["mun-do","un",["um","u"]]], "Antes de P e B, usamos M: TAMPA.");
-  
-
-
-  /* M8 · CFP1 B20 p.88–89. */
-  const til1p=ortografia('til1p', 'O til', 8, [["pão","ão",["ao","am"]],["ma-çã","ã",["a","an"]],["li-mão","ão",["ao","am"]],["mãe","ãe",["ae","ai"]],["a-vi-ão","ão",["ao","am"]],["a-vi-ões","ões",["oes","ãos"]],["le-ões","ões",["oes","ãos"]]], "O til marca o som nasal: PÃO, MAÇÃ, MÃE.");
-  
-
-
-  /* M8 · CFP1 B20 p.90–91. */
-  const al1p=ortografia('al1p', 'AL, EL, IL, OL e UL', 8, [["al-fa-ce","al",["au","a"]],["a-nel","el",["eu","e"]],["fu-nil","il",["iu","i"]],["sol","ol",["ou","o"]],["pul-ga","ul",["u","lu"]]], "ANEL termina com L. Veja também SOL e FUNIL.");
-  
-
-
-  /* M8 · CFP1 B18 p.81–82. Som relacionado a referências escritas e figuras.
-     Nenhuma classificação depende exclusivamente de escutar. */
-  const XSONS=[
-    {nome:'xícara',ref:'chave',som:'CH',pal:'XÍCARA'},
-    {nome:'táxi',ref:'táxi',som:'KS',pal:'TÁXI'},
-    {nome:'exame',ref:'zebra',som:'Z',pal:'EXAME'}
-  ];
-  const sx1p=unidade('sx1p','Sons do X','EF01LP08, EF01LP13',8,[
-    passo('Em XÍCARA, X tem o som de CH em CHAVE.',D.fig('xícara')+D.leitura('XÍCARA · CHAVE')),
-    passo('Em TÁXI, X soa como KS. Em EXAME, soa como Z.',D.leitura('TÁXI → KS · EXAME → Z')),
-    passo('Esta imagem mostra um exame de raio X.',D.fig('exame')+D.leitura('EXAME'))
+  const XS = [['pei-xe','CH'],['cai-xa','CH'],['xí-ca-ra','CH'],['xa-drez','CH'],['tá-xi','CS'],['e-xa-me','Z']].map(([t,som])=>({...palavra(t),som}));
+  const COMO = {CH:'CHAVE',Z:'ZEBRA',CS:'TÁXI'};
+  const sx1p = unidade(8,'sx1p','Sons do X','EF01LP08, EF01LP13',[
+    ['X com som de CH','PEIXE tem o som de CHAVE.',['peixe','chave']],
+    ['X com som de Z','EXAME tem o som de ZEBRA.',['exame','zebra']],
+    ['X com som de CS','Em TÁXI, falamos TÁCSI.',D.cie('táxi',140)+sil(['TÁ','XI'],1)]
   ],l=>{
-    const w=pick(XSONS), p=l===1?`Toque em ${w.pal}. O X tem som de ${w.som}.`:l===2?`Qual nome tem X com som de ${w.som}?`:l===3?(w.som==='KS'?'Qual nome tem X com dois sons: K e S?':`Qual nome tem X com o som de ${w.som} em ${w.ref.toUpperCase()}?`):`Leia e toque no desenho de ${w.pal}.`;
-    return questao(p,{opts:shuffle(XSONS.map(x=>x.nome==='exame'?O(x.nome,D.fig(x.nome,110)+'<small>exame de raio X</small>',x.nome):desenho(x.nome))),ans:w.nome,cls:'cenas',ok:`${w.pal}: X com som de ${w.som}.`,dica:`${w.pal} tem X com som de ${w.som}.`,ajuda:D.leitura('XÍCARA → CH · TÁXI → KS · EXAME → Z')});
+    const w=l===1?pick(XS.filter(x=>x.som!=='CS')):pick(XS), ok=w.som==='CS'?'Em TÁXI, o X tem som de CS.':`Em ${w.N}, o X tem som de ${w.som}, como em ${COMO[w.som]}.`;
+    if (l<=2) return q(`Em ${w.N}, que som o X tem?`,{pic:placa(w,w.S,w.S.findIndex(s=>s.includes('X'))),opts:(l===1?['CH','Z']:['CH','Z','CS']).map(OT),ans:w.som,cls:'txt curto',ok,dica:ok,ajuda:l===1?'CH de CHAVE. Z de ZEBRA.':''});
+    if (l===3) return q(w.som==='CS'?'Em qual nome o X tem som de CS?':`Em qual nome o X tem som de ${w.som}, como em ${COMO[w.som]}?`,{opts:figuras(w,XS.filter(x=>x.som!==w.som),true),ans:w.n,cls:'figs',ok,dica:ok});
+    if (w.som==='CH'&&rnd(0,1)) { const z=pick(XS.filter(y=>y.som==='CH'&&y!==w)); return q(`Em qual nome o X tem o mesmo som que em ${z.N}?`,{pic:placa(z,[z.N]),opts:figuras(w,XS.filter(y=>y.som!=='CH'),true),ans:w.n,cls:'figs',ok:`Em ${w.N} e em ${z.N}, o X tem som de CH.`,dica:`Em ${z.N}, o X tem som de CH.`}); }
+    const x=pick(XS.filter(y=>y.som!=='CH'));
+    return q('Em qual nome o X não tem som de CH?',{opts:figuras(x,XS.filter(y=>y.som==='CH'),true),ans:x.n,cls:'figs',ok:x.som==='CS'?'Em TÁXI, o X tem som de CS.':'Em EXAME, o X tem som de Z.',dica:'Fale cada nome devagar.'});
   });
   MOD(1,'Módulo 8 · Sons nasais e do X',[nas1p,til1p,al1p,sx1p],'por');
 
+  /* ---------- Módulo 9 ---------- */
+  const bl1p = escrita(9,'bl1p','BL, CL, FL, GL e PL','EF01LP05, EF01LP08',[
+    ['O L entra no meio','BLUSA tem BL. FLOR tem FL.',['blusa','flor']],
+    ['Leia sem separar','GLOBO tem GL. PLANTA tem PL.',['globo','planta']]
+  ],[['blu-sa','bl',['b','br'],'A blusa é azul.'],['cli-pe','cl',['c','cr'],'O clipe prende o papel.'],['flor','fl',['f','fr'],'A flor é cheirosa.'],['glo-bo','gl',['g','gr'],'O globo gira.'],['plan-ta','pl',['p','pr'],'A planta cresce.'],['bi-ci-cle-ta','cl',['c','cr'],'A bicicleta é minha.']]);
+  const br1p = escrita(9,'br1p','BR, CR, DR, FR, GR, PR e TR','EF01LP05, EF01LP08',[
+    ['O R entra no meio','PRATO tem PR. TREM tem TR.',['prato','trem']],
+    ['Leia sem separar','ZEBRA tem BR. DRAGÃO tem DR.',['zebra','dragão']]
+  ],[['ze-bra','br',['b','bl'],'A zebra tem listras.'],['co-bra','br',['b','bl'],'A cobra rasteja.'],['cra-vo','cr',['c','cl'],'O cravo é uma flor.'],['dra-gão','dr',['d','tr'],'O dragão solta fogo.'],['gri-lo','gr',['g','gl'],'O grilo canta.'],['pra-to','pr',['p','pl'],'O prato é branco.'],['trem','tr',['t','tl'],'O trem apita.'],['es-tre-la','tr',['t','tl'],'A estrela brilha.'],['fral-da','fr',['f','fl'],'A fralda está limpa.']]);
 
-  /* M9 · CFP1 B21 p.92–94. */
-  const bl1p=ortografia('bl1p', 'BL, CL, FL, GL e PL', 9, [["blu-sa","bl",["b","br"]],["cli-pe","cl",["c","cr"]],["flor","fl",["f","fr"]],["glo-bo","gl",["g","gr"]],["plan-ta","pl",["p","pr"]]], "Em BLUSA, B e L ficam juntos na mesma sílaba.");
-
-
-  /* M9 · CFP1 B21 p.94–96. */
-  const br1p=ortografia('br1p', 'BR, CR, DR, FR, GR, PR e TR', 9, [["bró-co-lis","br",["b","bl"]],["cra-vo","cr",["c","cl"]],["dra-gão","dr",["d","dl"]],["fral-da","fr",["f","fl"]],["gri-lo","gr",["g","gl"]],["pra-to","pr",["p","pl"]],["trem","tr",["t","tl"]]], "Em PRATO, P e R ficam juntos na mesma sílaba.");
-
-
-  /* M9 · EF01LP12. Frases próprias; espaços, não sílabas, separam palavras. */
-  const FRASES=[['BIA PULA.','LÉO RI.'],['O GATO DORME.','A BOLA ROLA.','O SAPO PULA.'],['A BONECA É DA BIA.','O PATO NADA NA ÁGUA.'],['A BOLA DE BIA É AZUL.','LÉO VIU UM GATO NA JANELA.']];
-  const fra1p=unidade('fra1p','Palavras na frase','EF01LP12',9,[
-    passo('Na frase, um espaço separa cada palavra.',D.leitura('O GATO DORME.')),
-    passo('O GATO DORME tem três palavras. O ponto não é uma palavra.',D.palavra(['O','GATO','DORME.']))
+  // [figura, frase, frase com os espaços no lugar errado]
+  const FRASES = [['dormir','DAVI DORME.','DA VIDORME.'],['ler','ANA LÊ UM LIVRO.','ANALÊ UMLIVRO.'],['regar','DAVI REGA AS PLANTAS.','DAVIREGA ASPLANTAS.'],['correr','LÉO CORRE.','LÉ OCORRE.'],['ouvir_musica','CAIO OUVE MÚSICA.','CAI OOUVE MÚSICA.'],['beber_agua','NINA BEBE ÁGUA.','NINABEBE ÁGUA.'],['lavar_maos','BIA LAVA AS MÃOS.','BIALA VA ASMÃOS.'],['varrer','LÉO VARRE A SALA.','LÉOVARRE ASALA.'],['cozinhar','O VOVÔ FAZ A COMIDA.','OVOVÔ FAZACOMIDA.'],['plantar_arvore','ANA PLANTA UMA ÁRVORE.','ANAPLANTA UMAÁRVORE.']];
+  const fra1p = unidade(9,'fra1p','Palavras na frase','EF01LP12',[
+    ['O espaço separa as palavras','Conte: DAVI, DORME. São 2 palavras.',D.cie('dormir',140)+sil(['DAVI','DORME'])],
+    ['Palavra pequena também conta','NINA BEBE ÁGUA tem 3 palavras. ANA LÊ UM LIVRO tem 4.',D.cie('ler',140)+sil(['ANA','LÊ','UM','LIVRO'])]
   ],l=>{
-    const frase=pick(FRASES[l-1]), palavras=frase.split(' '), p='Quantas palavras tem esta frase?';
-    return {t:'conta',p,s:p,pic:l===1?D.palavra(palavras):D.leitura(frase),eq:'{?}',ans:palavras.length,ok:`São ${palavras.length} palavras, separadas por espaços.`,dica:'Conte os grupos separados por espaços. Não conte o ponto.',ajuda:D.palavra(palavras)};
+    const [f,t,e]=pick(FRASES), ps=t.replace('.','').split(' '), ok=`${ps.join(', ')}: ${ps.length} palavras.`;
+    if (l<=2) return {...q('Quantas palavras tem a frase?',{pic:l===1?D.cie(f,130)+sil(ps):texto(f,t),eq:'{?}',ans:ps.length,ok,dica:'O espaço separa uma palavra da outra.',ajuda:l===1?'Cada quadro tem uma palavra.':''},t),t:'conta'};
+    if (l===3) return q('Em qual frase os espaços estão certos?',{pic:D.cie(f,140),opts:shuffle([t,e]).map(OT),ans:t,cls:'txt cie-txt frases',ok:t,dica:`As palavras são: ${ps.join(', ')}.`});
+    const nome=t.split(' ')[0], outras=FRASES.filter(x=>x[0]!==f);
+    return q('Qual frase combina com a figura?',{pic:D.cie(f,150),opts:tres(t,outras.map(x=>x[1]),3).map(OT),ans:t,cls:'txt cie-txt frases',ok:t,dica:`Olhe o que ${nome==='O'?'o vovô':D.Cap(nome.toLowerCase())} está fazendo.`});
   });
-
-
-  /* M9 · EF01LP14. Intenção explícita na tela evita respostas ambíguas. */
-  const FALAS=[
-    {f:'O GATO DORMIU',s:'.',tipo:'contar algo',nome:'ponto final'},
-    {f:'BIA TEM UMA BOLA',s:'.',tipo:'contar algo',nome:'ponto final'},
-    {f:'ONDE ESTÁ A PIPA',s:'?',tipo:'fazer uma pergunta',nome:'ponto de interrogação'},
-    {f:'VOCÊ VIU O GATO',s:'?',tipo:'fazer uma pergunta',nome:'ponto de interrogação'},
-    {f:'QUE FLOR LINDA',s:'!',tipo:'mostrar admiração',nome:'ponto de exclamação'},
-    {f:'VIVA, GANHAMOS',s:'!',tipo:'mostrar alegria',nome:'ponto de exclamação'}
-  ];
-  const pon1p=unidade('pon1p','Pontuação','EF01LP14',9,[
-    passo('O ponto final termina uma frase que conta algo.',D.balao('A BOLA ROLOU.')),
-    passo('O ponto de interrogação marca uma pergunta.',D.balao('ONDE ESTÁ A BOLA?')),
-    passo('O ponto de exclamação pode mostrar alegria ou admiração.',D.balao('QUE BOLA LINDA!'))
-  ],l=>{
-    const f=pick(FALAS), p=l===1?`Para ${f.tipo}, use ${f.nome}. Toque no sinal.`:l===2?`Qual é o ${f.nome}?`:`Tuca quer ${f.tipo}. Qual sinal completa a fala?`;
-    return questao(p,{pic:D.balao(f.f+(l===1?f.s:' __')),opts:shuffle(['.','?','!']).map(x=>O(x,`<span style="font-size:calc(40px*var(--z))">${x}</span>`)),ans:f.s,cls:'mini',ok:`${f.f}${f.s} — ${f.nome}.`,dica:`Para ${f.tipo}, usamos ${f.nome}.`,ajuda:'. conta · ? pergunta · ! exclama'});
-  });
+  const pon1p = lacuna(a,9,'pon1p','Pontuação','EF01LP14',[
+    ['Ponto final','Termina uma frase que conta algo.',['Ana','A BOLA ROLOU.']],
+    ['Ponto de interrogação','Termina uma pergunta.',['Léo','VOCÊ VIU A BOLA?']],
+    ['Ponto de exclamação','Mostra alegria, susto ou admiração.',['Bia','QUE BOLA LINDA!']]
+  ],[
+    ['Ana','O GATO DORMIU___','.',['?',','],'Ana conta algo.'],['Bia','EU TENHO UMA BOLA___','.',['?',','],'Bia conta algo.'],['Caio','O SAPO PULOU___','.',['?',','],'Caio conta algo.'],
+    ['Léo','ONDE ESTÁ A PIPA___','?',['.','!'],'É uma pergunta.'],['Davi','QUER UM PEDAÇO DE BOLO___','?',['.','!'],'É uma pergunta.'],['Nina','QUEM É VOCÊ___','?',['.','!'],'É uma pergunta.'],
+    ['Bia','QUE FLOR LINDA___','!',['?',','],'Bia mostra admiração.'],['Nina','OBA, GANHAMOS___','!',['?',','],'Nina mostra alegria.'],['Davi','AI, QUE SUSTO___','!',['?',','],'Davi mostra susto.']
+  ],{q:'Que sinal termina a fala?',q4:'O sinal destacado está errado. Qual é o certo?'});
   MOD(1,'Módulo 9 · Encontros e frases',[bl1p,br1p,fra1p,pon1p],'por');
-
 });
