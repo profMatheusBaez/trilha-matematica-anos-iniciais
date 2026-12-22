@@ -17,6 +17,7 @@ const errs = [];
 const launch = process.env.CHROME ? { executablePath:process.env.CHROME, args:['--no-sandbox'] } : { args:['--no-sandbox'] };
 const LAYOUT = process.env.LAYOUT !== '0';
 const DISC = process.env.DISC || 'mat';   // disciplina: mat, por, ...
+const PASSO = +(process.env.PASSO || 900);   // espera em cada tela do Conheça (ms); use 150 para uma passada rápida
 const cortes = [];
 // algo da lição fica fora da tela? (parte da cena cortada, ou a página maior que a janela)
 const CORTE = () => {
@@ -49,7 +50,7 @@ for (const [name, opt] of Object.entries(devs)) {
       for (let pi=0; pi<nph; pi++) {
         await page.evaluate(([u,i]) => __trilha.startPhase(u,i), [uid, pi]); await page.waitForTimeout(250);
         let s=0;
-        while (await page.locator('[data-act="nextstep"]').count()) { if (LAYOUT) { const c = await page.evaluate(CORTE); if (c) cortes.push(`${name} ${uid}${pi} intro${s}: ${c}`); } if (s<4) await shot(`a${ano}-${uid}${pi}-intro${s}`); await page.waitForTimeout(uid==='cmp'?2600:900); await clickSel('[data-act="nextstep"]'); s++; }
+        while (await page.locator('[data-act="nextstep"]').count()) { if (LAYOUT) { const c = await page.evaluate(CORTE); if (c) cortes.push(`${name} ${uid}${pi} intro${s}: ${c}`); } if (s<4) await shot(`a${ano}-${uid}${pi}-intro${s}`); await page.waitForTimeout(uid==='cmp'?2600:PASSO); await clickSel('[data-act="nextstep"]'); s++; }
         let n=0, wrongDone=false;
         while (!(await page.locator('.end').count()) && n<80) {
           n++;

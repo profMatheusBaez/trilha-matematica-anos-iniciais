@@ -42,14 +42,9 @@ Cada módulo tem **4 unidades × 5 fases = 20 fases** (45 módulos, 180 unidades
 
 - `index.html`: motor (trilha, fila, ciclo de resposta, recompensa, progresso) e os módulos 1 a 5 do 1º ano, que têm mecânicas próprias (ligar frutas, separar em caixas, colar de contas...).
 - `conteudo/desenhos.js`: todos os desenhos em SVG (relógio, cédulas e moedas, frações, material dourado, malha, plano cartesiano, gráficos, sólidos, balança, dado...).
-- `conteudo/figuras.js`: 149 figuras próprias/reutilizadas para alfabetização (`D.fig`), cartões de sílabas e letras, leitura e balões. Carregado depois dos arquivos antigos e antes de Português; os nomes das funções ficam estáveis para a futura identidade visual.
-- `conteudo/por3.js`, `conteudo/por4.js` e `conteudo/por5.js`: trilhas de Português do 3º ao 5º ano, com 36 unidades por ano.
-- `conteudo/por1.js`: as 36 unidades de Português, na ordem e com os IDs do plano. Usa `familia()` e o padrão de ortografia do modelo testado, com os tipos existentes `opc` e `conta`.
-- `conteudo/por2.js`: as 36 unidades do 2º ano, na ordem e com os IDs do plano.
-- `conteudo/comum.js`: geradores reutilizáveis para conceitos, classificação, sequência e escolhas visuais de Ciências.
-- `conteudo/cie1.js` e `conteudo/cie2.js`: 36 unidades por ano, com desenhos reutilizáveis em `conteudo/desenhos.js`.
-- `conteudo/cie3.js` e `conteudo/cie4.js`: Ciências do 3º e 4º ano, com 36 unidades por ano.
-- `conteudo/cie5.js`: Ciências do 5º ano, com 36 unidades e diagramas de órgãos, água e circuito elétrico.
+- Figuras (mais de 600, todas em SVG próprio, no mesmo traço): `tracos.js` (pincéis), `figuras.js` (objetos, bichos e plantas), `materiais.js`, `cenas.js` (personagens e cenas) e `ciencias.js` (esquemas do corpo, da água, da luz, da eletricidade). Use `D.cie('nome',tamanho)`; nome que não existe dá erro no teste.
+- `conteudo/comum.js` (`api.CIE`): padrões de questão de Ciências. `conteudo/cie1.js` a `cie5.js`: 36 unidades por ano.
+- `conteudo/letras.js` (`api.POR`): padrões de questão de Português (`lacuna`, `grafia`, `forma`, `classes`, `toca`, `ordem`, `mista`); cada um explica no comentário o formato das linhas. `conteudo/por1.js` a `por5.js`: 36 unidades por ano, na ordem e com os IDs do plano.
 - `conteudo/extra1.js` a `extra5.js`: unidades que completam cada módulo até 4 unidades.
 - `conteudo/ano1.js` a `ano5.js`: cada unidade é um registro `U({ ano, id, title, bncc, intro, gen })`. O gerador `gen(nível)` devolve uma questão de teclado (`t:'conta'`) ou de escolha (`t:'opc'`) para os níveis 1 a 4.
 
@@ -82,5 +77,7 @@ DISC=cie ANO=1,2 node testes/jogador.mjs # Ciências no PC e no celular
 No PowerShell, defina as variáveis antes do comando: `$env:N='200'; node testes/fuzz.mjs` e `$env:DISC='por'; $env:ANO='1'; node testes/jogador.mjs`.
 
 Não foi criada a mecânica `monta`: as atividades usam os botões HTML do motor existente. Escrita à mão e produção livre de texto permanecem atividades mediadas pelo professor. A nova identidade visual será feita em outra etapa.
+
+Para uma passada rápida, use `PASSO=100` (tempo em cada tela do Conheça). `PRINTS=/tmp/prints` muda a pasta das imagens.
 
 O jogador automático erra de propósito em algumas fases e salva prints em `testes/prints/`.

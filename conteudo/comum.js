@@ -1,110 +1,129 @@
-/* Padrões curriculares compartilhados. Cada questão tem uma ação e uma resposta. */
+/* Padrões de questão de Ciências (e de alguns módulos de Português). Toda questão tem desenho, uma ação e uma resposta.
+   Item: 'gato' (usa D.comArt) ou 'figura:o nome que aparece'. {} nos modelos de frase recebe o nome; {em} e {de} contraem (na, do...).
+   Os quatro níveis pedem coisas diferentes: reconhecer com ajuda, reconhecer, aplicar ao contrário e decidir entre mais opções. */
 window.TRILHA_CONTEUDO.push(api => {
-  const {U,MOD,pick,shuffle,rnd,D}=api;
-  const O=(v,h,a)=>({v,h,a});
-  const txt=(p,html)=>({p,s:p,html});
-  const sortear=(c,outras,n)=>shuffle([c,...shuffle([...new Set(outras)].filter(x=>x!==c)).slice(0,n-1)]);
-  const cores=['#1565c0','#2e7d32','#e65100','#6a1b9a','#c2185b','#00838f','#5d4037','#3949ab','#558b2f'];
-  const card=s=>`<div class="eqbig" style="font-size:clamp(22px,3vw,42px)">${s}</div>`;
-  const I=(k,tam=105)=>D.cie(k,tam);
-  const Iop=k=>O(k,`<span class="cie-op">${I(k,95)}</span>`,D.cieNome(k));
-  function visual(ano,m,id,title,bncc,question,inverse,good,bad,why){
-    const a=good[0],b=bad[0];
+  const {U,MOD,pick,shuffle,rnd,D} = api;
+  const cores = ['#1565c0','#2e7d32','#e65100','#6a1b9a','#c2185b','#00838f','#5d4037','#3949ab','#558b2f'];
+  const it = D.item, Cap = D.Cap;
+  const txt = (p,html,s=p) => ({p,s,html});
+  const card = s => `<div class="eqbig" style="font-size:clamp(22px,3vw,42px)">${s}</div>`;
+  const fig = (t,tam=150) => D.cie(it(t).f,tam);
+  const Ofig = (t,nome=true) => { const x=it(t); return {v:x.b,h:`${D.cie(x.f,150)}${nome?`<small>${Cap(x.b)}</small>`:''}`,a:x.b}; };
+  const Otxt = v => ({v,h:Cap(v),a:v});
+  const clsF = n => 'figs'+(n>3?' q4':'');
+  const ponto = s => /[.!?]$/.test(s) ? s : s+'.';
+  const frase = (m,x) => Cap(m.replaceAll('{em}',D.em(x)).replaceAll('{de}',D.de(x)).replaceAll('{}',x));
+  const eh = n => /^(os|as) /.test(n) ? 'são' : 'é';
+  const nomeFrase = t => { const x=it(t); return x.n===x.b ? ponto(Cap(x.n)) : `${Cap(eh(x.n))} ${x.n}!`; };
+  const falso = (certo,todos,n) => shuffle([certo,...shuffle([...new Set(todos)].filter(x=>x!==certo)).slice(0,n-1)]);
+  const q = o => ({t:'opc',...o,s:o.p});
+
+  /* V: toque no que é / no que não é. nomes:false esconde o nome quando ele entrega a resposta. */
+  function visual(ano,m,id,title,bncc,perg,inv,good,bad,why,o={}) {
+    const lista = l => l.slice(0,3).map(t=>Cap(it(t).b)).join(', ')+'.';
     return U({ano,id,title,bncc,color:cores[m-1],intro:[
-      txt(`${D.cieNome(a)}: ${why}`,I(a,135)),
-      txt(`${D.cieNome(b)} não é exemplo. ${why}`,I(b,135))
+      txt(o.sim||title,D.faixa(good.slice(0,3),true,''),`${why}`),
+      txt(o.nao||'E estes são diferentes',D.faixa(bad.slice(0,3),true,''),o.porque||lista(bad))
     ],gen(l){
-      const invert=l===2||(l===4&&rnd(0,1)===1),yes=invert?bad:good,no=invert?good:bad;
-      const c=pick(yes),dist=shuffle(no).slice(0,l<=2?1:2),p=invert?inverse:question;
-      return {t:'opc',p,s:p,opts:shuffle([c,...dist]).map(Iop),ans:c,cls:'cenas',
-        ok:`${D.cieNome(c)}. ${why}`,dica:why,ajuda:l===1?why:''};
+      const invert = l===1 ? false : l===2 ? rnd(0,2)===0 : rnd(0,1)===1;
+      const sim=invert?bad:good, nao=invert?good:bad, c=pick(sim), n=[2,3,4,4][l-1];
+      const ops=shuffle([c,...shuffle(nao).slice(0,n-1)]);
+      return q({p:invert?inv:perg,opts:ops.map(t=>Ofig(t,o.nomes!==false)),ans:it(c).b,cls:clsF(ops.length),ok:`${nomeFrase(c)} ${invert&&o.porque?o.porque:why}`,dica:invert&&o.porque?o.porque:why,ajuda:l===1?why:''});
     }});
   }
-  function visualDuplo(ano,m,id,title,bncc,configs){
-    return U({ano,id,title,bncc,color:cores[m-1],intro:configs.map(([q,,good,,why])=>txt(`${D.cieNome(good[0])}. ${why}`,I(good[0],135))),gen(l){
-      const [q,inv,good,bad,why]=pick(configs),invert=l===2||(l===4&&rnd(0,1)===1),yes=invert?bad:good,no=invert?good:bad;
-      const c=pick(yes),dist=shuffle(no).slice(0,l<=2?1:2),p=invert?inv:q;
-      return {t:'opc',p,s:p,opts:shuffle([c,...dist]).map(Iop),ans:c,cls:'cenas',ok:`${D.cieNome(c)}. ${why}`,dica:why,ajuda:l===1?why:''};
+  /* Duas ou mais perguntas do tipo V na mesma unidade */
+  function visualDuplo(ano,m,id,title,bncc,configs) {
+    return U({ano,id,title,bncc,color:cores[m-1],intro:configs.map(([,,good,,why,t])=>txt(t||title,D.faixa(good.slice(0,3),true,''),why)),gen(l){
+      const [perg,inv,good,bad,why]=pick(configs), invert=l>1&&rnd(0,1)===1, sim=invert?bad:good, nao=invert?good:bad;
+      const c=pick(sim), ops=shuffle([c,...shuffle(nao).slice(0,[1,2,3,3][l-1])]);
+      return q({p:invert?inv:perg,opts:ops.map(t=>Ofig(t)),ans:it(c).b,cls:clsF(ops.length),ok:`${nomeFrase(c)} ${why}`,dica:why,ajuda:l===1?why:''});
     }});
   }
-  function sequencia(ano,m,id,title,bncc,steps,why){
-    const nome=k=>D.cieNome(k);
+  /* S: o que vem depois / antes / o que falta / o que vem primeiro. seqs = uma lista de passos ou várias. */
+  function sequencia(ano,m,id,title,bncc,seqs,why,o={}) {
+    const S = Array.isArray(seqs[0]) ? seqs : [seqs], ciclo=!!o.ciclo;
+    const introS = S.length>1 ? S.slice(0,3) : S[0].length>4 ? [S[0].slice(0,4),S[0].slice(4,8),S[0].slice(8)].filter(x=>x.length) : [S[0]];
+    const intro = introS.map((x,i)=>txt(i&&S.length===1?'E continua assim':title,D.faixa(x),i===0||S.length>1?why:x.map(t=>Cap(it(t).b)).join(', ')+'.'));
+    if (intro.length<2) intro.push(txt(o.t2||'Uma coisa de cada vez',D.faixa(S[0].slice(0,2)),`Depois ${D.de(it(S[0][0]).n)} vem ${it(S[0][1]).n}.`));
+    return U({ano,id,title,bncc,color:cores[m-1],intro,gen(l){
+      const s=pick(S), L=s.length, no=i=>s[(i+L)%L];
+      const outros=(c,n)=>shuffle([c,...shuffle(s.filter(x=>x!==c)).slice(0,n-1)]);
+      if (l<=2) {
+        const antes=l===2, i=ciclo?rnd(0,L-1):antes?rnd(1,L-1):rnd(0,L-2), c=no(i+(antes?-1:1));
+        const ref=it(no(i)), ops=shuffle([c,...shuffle(s.filter(x=>x!==c&&x!==no(i))).slice(0,l)]);
+        return q({p:o.dep?frase(antes?o.ant:o.dep,ref.n):`O que vem ${antes?'antes':'depois'} ${D.de(ref.n)}?`,pic:D.faixa(antes?['?',no(i)]:[no(i),'?']),opts:ops.map(t=>Ofig(t)),ans:it(c).b,cls:clsF(ops.length),
+          ok:o.elo?o.elo(antes?it(c).n:ref.n,antes?ref.n:it(c).n):`${Cap(it(c).n)} vem ${antes?'antes':'depois'} ${D.de(ref.n)}.`,dica:why,ajuda:l===1?why:''});
+      }
+      if (l===3||ciclo) {
+        const w=Math.min(L,l===3?3:4), i0=ciclo?rnd(0,L-1):rnd(0,L-w), g=rnd(0,w-1), jan=Array.from({length:w},(_,k)=>no(i0+k)), c=jan[g];
+        const cand=s.filter(x=>x!==c&&!jan.includes(x)), ops=shuffle([c,...shuffle(cand.length>=2?cand:s.filter(x=>x!==c)).slice(0,2)]);
+        return q({p:'Qual figura falta na sequência?',pic:D.faixa(jan.map((x,k)=>k===g?'?':x)),opts:ops.map(t=>Ofig(t)),ans:it(c).b,cls:clsF(ops.length),ok:`A sequência é: ${jan.map(t=>it(t).b).join(', ')}.`,dica:why});
+      }
+      const ult=rnd(0,1)===1, idx=shuffle([...s.keys()]).slice(0,3).sort((a,b)=>a-b), c=s[ult?idx[idx.length-1]:idx[0]];
+      return q({p:`Qual destas figuras vem ${ult?'por último':'primeiro'}?`,opts:shuffle(idx).map(i=>Ofig(s[i])),ans:it(c).b,cls:'figs',ok:`A ordem é: ${idx.map(i=>it(s[i]).b).join(', ')}.`,dica:why});
+    }});
+  }
+  /* K: qual é o grupo / quem é deste grupo / quem não é. groups = {nome:'explicação'} ou {nome:['explicação','figura']}. */
+  function classifica(ano,m,id,title,bncc,groups,bank,o={}) {
+    const gs=Object.keys(groups), def=g=>Array.isArray(groups[g])?groups[g][0]:groups[g], gfig=g=>Array.isArray(groups[g])?groups[g][1]:null;
+    const B=bank.map(([t,g])=>({t,g,...it(t)})), dG=g=>B.filter(x=>x.g===g);
+    const Q=o.q||'Em qual grupo fica {}?', G=o.g||'Toque no que é {}.', N=o.n||'Só um não combina com "{}". Qual?';
+    const figs=ano<=2&&gs.every(gfig);
+    const Og=g=>figs?{v:g,h:`${D.cie(gfig(g),150)}<small>${Cap(g)}</small>`,a:g}:Otxt(g);
+    const expl=x=>`${Cap(x.n)}: ${x.g}. ${ponto(Cap(def(x.g)))}`;
+    return U({ano,id,title,bncc,color:cores[m-1],intro:gs.slice(0,4).map(g=>txt(Cap(g),D.faixa(dG(g).slice(0,3).map(x=>x.t),true,''),ponto(Cap(def(g))))).concat(gs.length<2?[txt(title,card(title))]:[]),gen(l){
+      const x=pick(B);
+      if (l<=2) { const ops=falso(x.g,gs,l===1?2:Math.min(4,gs.length));
+        return q({p:frase(Q,x.n),pic:D.cie(x.f,figs?130:160),opts:ops.map(Og),ans:x.g,cls:figs?clsF(ops.length):'txt cie-txt',ok:expl(x),dica:ponto(Cap(def(x.g))),ajuda:l===1?`${Cap(x.g)}: ${def(x.g)}.`:''}); }
+      const g=pick(gs), meus=shuffle(dG(g)), fora=shuffle(B.filter(y=>y.g!==g));
+      if (l===4&&meus.length>=2) { const c=fora[0], ops=shuffle([c,...meus.slice(0,3)]);
+        return q({p:frase(N,g),opts:ops.map(y=>Ofig(y.t)),ans:c.b,cls:clsF(ops.length),ok:expl(c),dica:`${Cap(g)}: ${def(g)}.`}); }
+      const c=meus[0], ops=shuffle([c,...fora.slice(0,l===3?2:3)]);
+      return q({p:frase(G,g),opts:ops.map(y=>Ofig(y.t)),ans:c.b,cls:clsF(ops.length),ok:expl(c),dica:`${Cap(g)}: ${def(g)}.`});
+    }});
+  }
+  const classificaVisual = classifica;
+  /* T: tocar na parte certa do desenho */
+  function toque(ano,m,id,title,bncc,figura,partes,why,o={}) {
+    const sing=s=>s.replace(/^(\p{L}+?)(zem|em|am) /u,(_,a,b)=>a+{zem:'z',em:'e',am:'a'}[b]+' ');   // recebem -> recebe
+    const parte=o.parte||'parte', ks=Object.keys(partes), D2=(r)=>D[figura](...(o.arg?[o.arg]:[]),r);
     return U({ano,id,title,bncc,color:cores[m-1],intro:[
-      txt(`${nome(steps[0])}. Depois, ${nome(steps[1])}.`,I(steps[0],135)),
-      txt(why,card(steps.map(nome).join(' → ')))
+      txt(title,D2(true),why),
+      ...[ks.slice(0,3),ks.slice(3,6)].filter(x=>x.length>1).map((l,i)=>txt(i?'E mais estas':'Para que serve',D.faixa(l,true,''),l.map(k=>`${Cap(D.cieNome(k))}: ${partes[k]}.`).join(' ')))
     ],gen(l){
-      const before=l===2||(l===4&&rnd(0,1)===1),i=rnd(before?1:0,before?steps.length-1:steps.length-2);
-      const c=steps[i+(before?-1:1)],p=`Olhe ${nome(steps[i])}. O que vem ${before?'antes':'depois'}?`;
-      const op=sortear(c,steps,l<=2?2:3);
-      return {t:'opc',p,s:p,pic:I(steps[i],110),opts:op.map(Iop),ans:c,cls:'cenas',ok:`${nome(c)} vem ${before?'antes':'depois'} de ${nome(steps[i])}.`,dica:why,ajuda:l===1?why:''};
+      const c=pick(ks), n=D.comArt(c), ok=`${Cap(n)} ${partes[c]}.`;
+      if (l===4) { const ops=falso(c,ks,Math.min(4,ks.length)); return q({p:`Qual destas ${parte}s ${sing(partes[c])}?`,opts:ops.map(t=>Ofig(t)),ans:D.cieNome(c),cls:clsF(ops.length),ok,dica:ok}); }
+      const dicaFig=ano<=2&&l<=2?`<div class="esq-cue">${D.cie(c,56)}</div>`:'';
+      return q({p:l<=2?`Toque ${D.em(n)}.`:`Toque na ${parte} que ${sing(partes[c])}.`,pic:`<div class="esq-w">${D2(false)}${dicaFig}</div>`,ans:c,ok,dica:ok,ajuda:l===1?ok:''});
     }});
   }
-  function classificaVisual(ano,m,id,title,bncc,groups,bank,why){
-    const gs=Object.keys(groups),B=bank.map(([item,g])=>({item,g}));
-    const exemplos=gs.slice(0,4).map(g=>B.find(x=>x.g===g)).filter(Boolean);
-    return U({ano,id,title,bncc,color:cores[m-1],intro:exemplos.map(x=>txt(`${D.cieNome(x.item)}: ${x.g}. ${why}`,I(x.item,135))),gen(l){
-      const x=pick(B);let p,opts,ans,pic='';
-      if(l<=2){p=`Qual grupo combina com ${D.cieNome(x.item)}? Toque no desenho.`;ans=x.g;pic=I(x.item,110);opts=sortear(ans,gs,l===1?2:3).map(g=>Iop(groups[g]));ans=groups[ans];}
-      else {const alvo=pick(gs), candidatos=B.filter(y=>y.g===alvo), outros=B.filter(y=>y.g!==alvo);const certo=pick(candidatos);ans=certo.item;opts=shuffle([ans,...shuffle(outros.map(y=>y.item)).slice(0,2)]).map(Iop);p=`Toque no que pertence ao grupo: ${alvo}.`;pic=I(groups[alvo],95);}
-      return {t:'opc',p,s:p,pic,opts,ans,cls:'cenas',ok:`${D.cieNome(x.item)}: ${x.g}.`,dica:why,ajuda:l===1?why:''};
+  /* C: conceito. linhas = [item, definição com artigo, pista que não diz o nome] */
+  function conceitos(ano,m,id,title,bncc,bank,o={}) {
+    const B=bank.map(([t,d,e])=>({t,d,e,...it(t)})), nomes=B.map(x=>x.b);
+    const def=x=>`${Cap(x.n)} ${eh(x.n)} ${x.d}.`;
+    const pag=[B.slice(0,2),B.slice(2,4),B.slice(4,6)].filter(x=>x.length);
+    return U({ano,id,title,bncc,color:cores[m-1],intro:pag.map((p,i)=>txt(i?'E tem mais':title,D.faixa(p.map(x=>x.t),true,''),p.map(def).join(' '))),gen(l){
+      const x=pick(B);
+      if (l===1) return q({p:`Que nome tem ${x.d}?`,pic:fig(x.t),opts:falso(x.b,nomes,2).map(Otxt),ans:x.b,cls:'txt cie-txt',ok:def(x),dica:def(x),ajuda:x.e});
+      if (l===2) { const ops=falso(x.t,B.map(y=>y.t),3); return q({p:`Qual figura mostra ${x.n}?`,opts:ops.map(t=>Ofig(t,false)),ans:x.b,cls:'figs',ok:def(x),dica:def(x)}); }
+      if (l===3) { const v=rnd(0,1)===1, y=v?x:pick(B.filter(z=>z!==x&&eh(z.n)===eh(x.n)).concat(B.filter(z=>z!==x)).slice(0,3)); return q({p:`${Cap(x.n)} ${eh(x.n)} ${y.d}. Verdadeiro ou falso?`,pic:fig(x.t),opts:[Otxt('Verdadeiro'),Otxt('Falso')],ans:v?'Verdadeiro':'Falso',cls:'txt cie-txt',ok:def(x),dica:def(x)}); }
+      return q({p:`${x.e} De que estamos falando?`,pic:fig(x.t),opts:falso(x.b,nomes,3).map(Otxt),ans:x.b,cls:'txt cie-txt',ok:def(x),dica:def(x)});
     }});
   }
-  function toque(ano,m,id,title,bncc,figura,partes,why){
-    const keys=Object.keys(partes);
-    return U({ano,id,title,bncc,color:cores[m-1],intro:[
-      txt(`${D.cieNome(keys[0])} ${partes[keys[0]]}. ${why}`,D[figura](true)),
-      txt(`${D.cieNome(keys[1])} ${partes[keys[1]]}. ${why}`,D[figura](true))
-    ],gen(l){
-      const c=pick(keys),p=l===4?`Qual parte ${partes[c]}?`:`Toque em ${D.cieNome(c)}.`;
-      if(l===4)return {t:'opc',p,s:p,opts:sortear(c,keys,3).map(Iop),ans:c,cls:'cenas',ok:`${D.cieNome(c)} ${partes[c]}.`,dica:why};
-      const cue=ano<=2&&figura!=='sombra'?`<div style="position:absolute;right:2px;top:2px;width:56px;height:56px;display:grid;place-items:center;background:#fff;border:2px solid #c5dce8;border-radius:14px;padding:2px">${I(c,48)}</div>`:'';
-      return {t:'opc',p,s:p,pic:`<div style="position:relative">${D[figura](false)}${cue}</div>`,ans:c,ok:`${D.cieNome(c)} ${partes[c]}.`,dica:why,ajuda:l===1?partes[c]:''};
+  /* P: previsão. casos = [item, situação, resultado, [errados], porquê, pergunta?] */
+  function preve(ano,m,id,title,bncc,casos) {
+    return U({ano,id,title,bncc,color:cores[m-1],intro:casos.slice(0,3).map(([t,sit,res,,por])=>txt(res,fig(t,190),`${sit} ${por}`)),gen(l){
+      const [t,sit,res,err,por,perg='O que acontece?']=pick(casos);
+      if (l>=3&&perg==='O que acontece?'&&rnd(0,l===3?1:2)>0) return q({p:`${sit} ${ponto(res)} Por quê?`,pic:fig(t),opts:falso(por,casos.map(c=>c[4]),l===3?2:3).map(Otxt),ans:por,cls:'txt cie-txt',ok:por,dica:por});
+      return q({p:`${sit} ${perg}`,pic:fig(t),opts:shuffle([res,...shuffle(err).slice(0,l===1?1:2)]).map(Otxt),ans:res,cls:'txt cie-txt',ok:`${ponto(res)} ${por}`,dica:por,ajuda:l===1?por:''});
     }});
   }
-  function conceitos(ano,m,id,title,bncc,bank,extra=null){
-    const B=bank.map(([k,d,e])=>({k,d,e}));
-    return U({ano,id,title,bncc,color:cores[m-1],intro:[
-      txt(`${B[0].e} ${B[0].k}: ${B[0].d}.`,card(B[0].k)),
-      txt(`${B[1].e} ${B[1].k}: ${B[1].d}.`,card(B[1].k)),
-      ...(extra?[txt(extra[0],extra[1])]:[])
-    ],gen(l){
-      const x=pick(B);let p,ans,opts;
-      if(l===1){p=`${x.d}: que nome tem?`;ans=x.k;opts=sortear(ans,B.map(y=>y.k),2);}
-      else if(l===2){const ver=rnd(0,1)===1,d=ver?x.d:pick(B.filter(y=>y.k!==x.k)).d;p=`Verdadeiro ou falso? ${x.k}: ${d}.`;ans=ver?'V':'F';opts=['V','F'];}
-      else if(l===3){p=`${x.k}: o que é?`;ans=x.d;opts=sortear(ans,B.map(y=>y.d),3);}
-      else {p=`${x.e} Que conceito explica isso?`;ans=x.k;opts=sortear(ans,B.map(y=>y.k),3);}
-      return {t:'opc',p,s:p,opts:opts.map(v=>O(v,v==='V'?'Verdadeiro':v==='F'?'Falso':v)),ans,cls:'txt cie-txt',ok:`${x.k}: ${x.d}.`,dica:`${x.e} ${x.k}: ${x.d}.`,ajuda:l===1?x.e:''};
+  /* Banco escrito à mão, por nível: niveis = [[ [item|html, pergunta, certa, [erradas], explicação], ... ] x4] */
+  function banco(ano,m,id,title,bncc,intro,niveis,o={}) {
+    return U({ano,id,title,bncc,color:o.cor||cores[m-1],intro,gen(l){
+      const [t,p,c,err,por]=pick(niveis[l-1]);
+      return q({p,pic:t.startsWith('<')?t:fig(t),opts:shuffle([c,...shuffle(err).slice(0,l===1?1:3)]).map(Otxt),ans:c,cls:'txt'+(Math.max(c.length,...err.map(x=>x.length))>11?' cie-txt':''),ok:por,dica:por,ajuda:l===1?por:''});
     }});
   }
-  function classifica(ano,m,id,title,bncc,groups,bank,extra=''){
-    const gs=Object.keys(groups),B=bank.map(([item,g,ex])=>({item,g,ex}));
-    const exemplos=gs.slice(0,extra?3:4).map(g=>B.find(x=>x.g===g)).filter(Boolean);
-    return U({ano,id,title,bncc,color:cores[m-1],intro:[
-      ...exemplos.map(x=>txt(`${x.item}: ${x.g} (${groups[x.g]}).`,card(x.item))),
-      ...(extra?[txt(`Observe: ${title.toLowerCase()}.`,extra)]:[])
-    ],gen(l){
-      const x=pick(B);let p,ans,opts;
-      if(l<=2){p=`${x.item}: em que grupo fica?`;ans=x.g;opts=sortear(ans,gs,l===1?2:3);}
-      else if(l===3){p=`Qual exemplo pertence ao grupo ${x.g}?`;ans=x.item;opts=sortear(ans,B.filter(y=>y.g!==x.g).map(y=>y.item),3);}
-      else {const ver=rnd(0,1)===1,g=ver?x.g:pick(gs.filter(y=>y!==x.g));p=`Verdadeiro ou falso? ${x.item} pertence ao grupo ${g}.`;ans=ver?'V':'F';opts=['V','F'];}
-      return {t:'opc',p,s:p,opts:opts.map(v=>O(v,v==='V'?'Verdadeiro':v==='F'?'Falso':v)),ans,cls:'txt cie-txt',ok:`${x.item}: ${x.g}. ${groups[x.g]}.`,dica:`${groups[x.g]}.`,ajuda:l===1?groups[x.g]:''};
-    }});
-  }
-  function ordem(ano,m,id,title,bncc,steps,why,pic=''){
-    return U({ano,id,title,bncc,color:cores[m-1],intro:[
-      txt(steps.slice(0,2).join(' → '),pic||card(steps.slice(0,2).join(' → '))),
-      txt(`${steps.join(' → ')}. ${why}`,card(steps.join(' → ')))
-    ],gen(l){
-      const antes=l===2||(l===4&&rnd(0,1)===1),i=rnd(antes?1:0,antes?steps.length-1:steps.length-2);
-      const ans=steps[i+(antes?-1:1)],p=`Na sequência ${title.toLowerCase()}, o que vem ${antes?'antes':'depois'} de ${steps[i]}?`;
-      return {t:'opc',p,s:p,pic:l===1?pic:'',opts:sortear(ans,steps,l<=2?2:3).map(v=>O(v,v)),ans,cls:'txt cie-txt',ok:`${steps[i]} → ${ans}.`,dica:why,ajuda:l===1?steps.join(' → '):''};
-    }});
-  }
-  function preve(ano,m,id,title,bncc,cases){
-    return U({ano,id,title,bncc,color:cores[m-1],intro:cases.slice(0,2).map(([sit,resultado,,por])=>txt(`${sit} ${resultado}. ${por}`,card(resultado))),gen(l){
-      const [sit,resultado,erros,por]=pick(cases),p=`${sit} O que acontece?`;
-      return {t:'opc',p,s:p,opts:shuffle([resultado,...shuffle(erros).slice(0,l<=2?1:2)]).map(v=>O(v,v)),ans:resultado,cls:'txt cie-txt',ok:`${resultado}. ${por}`,dica:por,ajuda:l===1?por:''};
-    }});
-  }
-  api.CIE={visual,visualDuplo,sequencia,classificaVisual,toque,conceitos,classifica,ordem,preve,cores};
+  api.CIE = {visual,visualDuplo,sequencia,classifica,classificaVisual,toque,conceitos,preve,banco,cores,txt,card,fig,Ofig,Otxt,clsF,falso,frase,q};
 });

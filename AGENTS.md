@@ -23,6 +23,9 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Responda ao professo
 - `index.html`: motor inteiro (CSS + JS) + 1º ano módulos 1–5 com mecânicas próprias (cmp, dz, rt, mm, som, sub, dez, grp, seq).
 - `conteudo/desenhos.js`: desenhos SVG reutilizáveis em `api.D` (relógio, dinheiro, frações, malha, gráficos, sólidos, balança...).
 - `conteudo/ano1.js` … `ano5.js`: unidades de cada ano usando o **motor genérico**.
+- Português e Ciências: escreva **linhas de dados** nos padrões de `letras.js` (`api.POR`) e `comum.js` (`api.CIE`), não geradores soltos. Exemplo: `['gelo','O gelo é ___.','frio',['quente','seco'],'Frio diz como é o gelo.']`.
+- Figura: só de `api.F` (`D.cie`). Nunca use emoji, figura repetida como enfeite nem figura que não mostre o que o texto diz. Se faltar uma, desenhe em `cenas.js` com os pincéis de `tracos.js` e **olhe o resultado** antes de usar.
+- Leia em voz alta uma amostra das frases de cada unidade antes de publicar: concordância, artigo (o/a) e duas respostas possíveis são os erros mais comuns.
 - `sw.js`: PWA (offline). Ao adicionar arquivo novo, inclua em `FILES` e suba o número do `CACHE`.
 - Progresso no `localStorage` (chave `trilha-mat-1ano-v1`, objeto `P`: done, xp, prof, ano, disc, ultima, semVidas).
 
