@@ -168,6 +168,7 @@ depois do banheiro:apos_banheiro|secar a água parada:secar_poca|planta no escur
   /* ---------- Esquemas de tocar: desenho + botões HTML ---------- */
   const esquema = (figura,spots,rotulo,w,h) => `<div class="esq" style="width:min(92%,calc(${w}px*var(--z)));aspect-ratio:${w}/${h}">${figura}${spots.map(([k,x,y])=>rotulo?`<span class="esq-n" style="left:${x}%;top:${y}%">${D.Cap(D.cieNome(k))}</span>`:`<button class="gopt esq-b" data-v="${k}" aria-label="${T_esc(D.cieNome(k))}" style="left:${x}%;top:${y}%">?</button>`).join('')}</div>`;
   const tela = (vb,corpo) => T.pronto(`<svg viewBox="0 0 ${vb}" aria-hidden="true">${T.g(corpo)}</svg>`);
+  api.esquema = esquema; api.tela = tela;
   D.planta = (rot=false) => esquema(tela('300 300',r0(0,0,300,300,'#e3f4ff',22)+p0('M0 214q150-14 300 0v64q0 22-22 22H22Q0 300 0 278z','#a9764d')+p0('M0 214q150-14 300 0v12q-150-14-300 0z','#8bc34a')
     +tubo('M150 218v54M150 222l-44 40M150 222l44 40M150 240l-24 42M150 240l24 42M118 250l-22 6M182 250l22 6','#d8ab7c',6)+tubo('M150 216V78','#66bb6a',12)
     +path('M150 176Q78 176 54 118q76-10 96 58z','#81c784')+lin('M68 126q50 14 76 44','#4a9950',3)+path('M150 146q8-50 74-58 0 58-74 66z','#81c784')+lin('M216 96q-40 14-60 48','#4a9950',3)
@@ -203,5 +204,5 @@ depois do banheiro:apos_banheiro|secar a água parada:secar_poca|planta no escur
   D.cadeia = () => D.faixa(['capim','gafanhoto','sapo','cobra']);
   N.fecundacao='a fecundação'; N.gestacao='a gestação'; N.ovulo='o óvulo'; N.espermatozoide='o espermatozoide';
   D.reproducao = () => D.faixa(['ovulo','espermatozoide','fecundacao','gestacao'],true,'');
-  D.nomear = (k,n) => { N[k]=n; };
+  D.nomear = (k,n) => { N[k]=n; }; D.temNome = k => !!N[k];
 });

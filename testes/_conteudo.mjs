@@ -10,7 +10,7 @@ export function carregar(arquivos, semente=20261220) {
   const api={U:s=>{specs.push(s);return s;},MOD:(ano,n,units,disc)=>mods.push({ano,n,units,disc}),
     pick:a=>a[Math.floor(random()*a.length)],rnd:(a,b)=>a+Math.floor(random()*(b-a+1)),
     shuffle:a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;},mascot:()=>'<svg></svg>'};
-  for (const nome of ['desenhos','tracos','figuras','materiais','cenas','ciencias','epocas','comum','letras',...arquivos]) vm.runInContext(fs.readFileSync(new URL(`conteudo/${nome}.js`,root),'utf8'),ctx,{filename:nome+'.js'});
+  for (const nome of ['desenhos','tracos','figuras','materiais','cenas','ciencias','epocas','mapas','lugares','comum','letras','hg-comum',...arquivos]) vm.runInContext(fs.readFileSync(new URL(`conteudo/${nome}.js`,root),'utf8'),ctx,{filename:nome+'.js'});
   for (const fn of ctx.window.TRILHA_CONTEUDO) fn(api);
   return {api,specs,mods};
 }
