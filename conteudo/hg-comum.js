@@ -40,7 +40,7 @@ window.TRILHA_CONTEUDO.push(api => {
   }
   /* R: pares que combinam. o = {ab:'{} usa o quê?', ba:'Quem usa {}?', par:'{a} usa {b}?'}; pares = [[itemA,itemB,'porquê']] */
   function pares(ano,m,id,title,bncc,o,P) {
-    const S=(s,a,b)=>Cap(s.replaceAll('{a}',a).replaceAll('{b}',b).replaceAll('{de}',D.de(a)).replaceAll('{em}',D.em(a)).replaceAll('{}',a));
+    const S=(s,a,b)=>Cap(s.replaceAll('{a}',a).replaceAll('{b}',b).replaceAll('{de}',D.de(a)).replaceAll('{em}',D.em(a)).replaceAll('{de_b}',b?D.de(b):'').replaceAll('{em_b}',b?D.em(b):'').replaceAll('{}',a));
     const pag=[P.slice(0,2),P.slice(2,4)].filter(x=>x.length);
     return U({ano,id,title,bncc,color:cor(m),intro:pag.map((l,i)=>txt(i?'E tem mais':title,`<div class="pares">${l.map(([a,b])=>D.faixa([a,b],true,o.sep||'→')).join('')}</div>`,l.map(x=>x[2]).join(' '))),gen(l){
       const x=pick(P), [a,b,por]=x;
@@ -54,7 +54,7 @@ window.TRILHA_CONTEUDO.push(api => {
   }
   /* Certo ou errado: casos = [[figura,'Frase da ação.',true|false,'porquê']] */
   function certo(ano,m,id,title,bncc,casos,o={}) {
-    const sim=casos.filter(c=>c[2]), nao=casos.filter(c=>!c[2]), [A,B]=o.nomes||['Certo','Errado'];
+    casos=casos.map(c=>[it(c[0]).f,...c.slice(1)]); const sim=casos.filter(c=>c[2]), nao=casos.filter(c=>!c[2]), [A,B]=o.nomes||['Certo','Errado'];
     const intro=[[A,sim],[B,nao]].map(([t,l])=>txt(o['t'+t]||(t==='Certo'?'Estas atitudes são certas':t==='Errado'?'Estas atitudes são erradas':t),D.faixa(l.slice(0,2).map(c=>c[0]+':'+c[1].replace(/\.$/,'')),true,''),l.slice(0,2).map(c=>`${c[1]} ${c[3]}`).join(' ')));
     return U({ano,id,title,bncc,color:cor(m),intro,gen(l){
       if (l===3||l===4) { const bom=l===3?true:rnd(0,1)===1, s=bom?sim:nao, r=bom?nao:sim, c=pick(s), ops=shuffle([c,...shuffle(r).slice(0,l===3?1:2)]);

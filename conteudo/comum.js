@@ -15,7 +15,7 @@ window.TRILHA_CONTEUDO.push(api => {
   const Otxt = v => ({v,h:Cap(v),a:v});
   const clsF = n => 'figs'+(n>3?' q4':'');
   const ponto = s => /[.!?]$/.test(s) ? s : s+'.';
-  const frase = (m,x) => Cap(m.replaceAll('{em}',D.em(x)).replaceAll('{de}',D.de(x)).replaceAll('{}',x));
+  const frase = (m,x) => Cap(m.replaceAll('{em}',D.em(x)).replaceAll('{de}',D.de(x)).replaceAll('{por}',D.em(x).replace(/^n/,'pel')).replaceAll('{}',x));
   const eh = n => /^(os|as) /.test(n) ? 'são' : 'é';
   const nomeFrase = t => { const x=it(t); return x.n===x.b ? ponto(Cap(x.n)) : `${Cap(eh(x.n))} ${x.n}!`; };
   const falso = (certo,todos,n) => shuffle([certo,...shuffle([...new Set(todos)].filter(x=>x!==certo)).slice(0,n-1)]);
