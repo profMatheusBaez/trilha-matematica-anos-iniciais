@@ -5,8 +5,8 @@ window.TRILHA_CONTEUDO.push(api=>{
   /* ---------- 1 · Eu ---------- */
   const vid1h=S(1,'vid1h','Eu cresço: antes e depois','EF01HI01',[
     ['nenem:bebê','crianca:criança','adolescente:adolescente','mamae:adulta','avo_f:idosa'],
-    ['nenem:bebê','crianca:criança','adolescente:adolescente','papai:adulto','avo_m:idoso']],
-    'Primeiro somos bebês. Depois crianças, adolescentes, adultos e idosos.',{dep:'Depois da fase {}, qual vem?',ant:'Antes da fase {}, qual vem?',elo:(a,b)=>`Primeiro ${a}, depois ${b}.`});
+    ['nenem:o bebê','crianca:a criança','adolescente:o adolescente','papai:o adulto','avo_m:o idoso']],
+    'Primeiro somos bebês. Depois crianças, adolescentes, adultos e idosos.',{dep:'Que fase vem depois {de}?',ant:'Que fase vem antes {de}?',elo:(a,b)=>`Primeiro ${a}, depois ${b}.`});
   const eu1h=W2(1,'eu1h','Eu sou assim','EF01HI01',[
     ['Quem usa óculos?','Quem não usa óculos?',['Davi','Vovô'],['Bia','Léo','Ana','Nina','Caio'],'Cada pessoa tem um jeito, e usar óculos é um deles.','Quem usa óculos'],
     ['Quem está de camiseta amarela?','Quem não está de camiseta amarela?',['Ana'],['Bia','Léo','Davi','Nina','Caio'],'A Ana está de amarelo. Cada um tem suas cores preferidas.','A roupa que eu escolho'],
@@ -30,7 +30,7 @@ window.TRILHA_CONTEUDO.push(api=>{
   const fam1h=A(2,'fam1h','Quem é quem na família','EF01HI02',[
     ['avo_f:a avó','É a mãe da minha mãe ou do meu pai.'],['avo_m:o avô','É o pai da minha mãe ou do meu pai.'],['nenem:o bebê','É o mais novo da casa.'],['tia:a tia','É a irmã da minha mãe ou do meu pai.'],['tio:o tio','É o irmão da minha mãe ou do meu pai.'],['irma:a irmã','É a menina que tem os mesmos pais que eu.']]);
   const tip1h=A(2,'tip1h','Famílias são diferentes','EF01HI07',[
-    ['familia_avos:avós e neta','A menina mora com os avós.'],['familia_mae:mãe e filha','A menina mora com a mãe.'],['familia_pai:pai e filho','O menino mora com o pai.'],['familia_grande:família grande','Moram juntos muitos parentes.'],['familia_dois:pai, mãe e filho','O menino mora com o pai e a mãe.'],['familia_tia:tia e sobrinho','O menino mora com a tia.']],{p:'Qual é a figura: {}?',quem:'Que família é?'});
+    ['familia_avos:avós e neta','A menina mora com os avós.'],['familia_mae:mãe e filha','A menina mora com a mãe.'],['familia_pai:pai e filho','O menino mora com o pai.'],['familia_grande:família grande','Moram juntos muitos parentes.'],['familia_dois:pai, mãe e filho','O menino mora com o pai e a mãe.'],['familia_tia:tia e sobrinho','O menino mora com a tia.']],{p:'Que figura mostra: {}?',quem:'Que família é?'});
   const fan1h=R(2,'fan1h','A casa de antigamente e a de hoje','EF01HI07',{ab:'Hoje, o que usamos no lugar {de}?',ba:'Antigamente, o que usavam no lugar {de}?',par:'{a} e {b} servem para a mesma coisa?'},[
     ['lampiao','lâmpada','O lampião e a lâmpada iluminam a casa.'],['fogao_lenha','fogao_novo:o fogão a gás','Os dois fogões cozinham a comida.'],['ferro_brasa','ferro_eletrico','Os dois ferros passam a roupa.'],['lavadeira','maquina_lavar','A tábua e a máquina lavam a roupa.'],['tv_antiga','tv_nova','As duas mostram programas.'],['telefone_disco','celular','Os dois servem para falar com quem está longe.']]);
   const tar1h=E(2,'tar1h','Tarefas em casa','EF01HI03',[
@@ -66,8 +66,8 @@ window.TRILHA_CONTEUDO.push(api=>{
   MOD(1,'Módulo 3 · O tempo passa',[dia1h,ado1h,sem1h,ani1h],'his');
 
   /* ---------- 4 · Meus lugares ---------- */
-  const amb1h=K(4,'amb1h','Casa, escola e rua','EF01HI04',{'casa':['o lugar onde moramos','casa'],'escola':['o lugar onde estudamos','escola'],'rua':['o lugar por onde todos passam','rua']},[
-    ['dormir:dormir na cama','casa'],['arrumar_cama:arrumar a cama','casa'],['banho:tomar banho','casa'],['sala_aula:ouvir a professora','escola'],['levantar_mao:levantar a mão para falar','escola'],['merenda:comer a merenda','escola'],['atravessar_faixa:atravessar na faixa','rua'],['andar_calcada:andar na calçada','rua'],['ônibus:esperar o ônibus','rua']],{q:'Onde isso acontece: {}?',g:'O que acontece aqui: {}?',n:'O que não acontece aqui: {}?'});
+  const amb1h=K(4,'amb1h','Casa, escola e rua','EF01HI04',{'em casa':['o lugar onde moramos','casa'],'na escola':['o lugar onde estudamos','escola'],'na rua':['o lugar por onde todos passam','rua']},[
+    ['dormir:dormir na cama','em casa'],['arrumar_cama:arrumar a cama','em casa'],['banho:tomar banho','em casa'],['sala_aula:ouvir a professora','na escola'],['levantar_mao:levantar a mão para falar','na escola'],['merenda:comer a merenda','na escola'],['atravessar_faixa:atravessar na faixa','na rua'],['andar_calcada:andar na calçada','na rua'],['ônibus:esperar o ônibus','na rua']],{q:'Onde isso acontece: {}?',g:'O que acontece {}?',n:'O que não acontece {}?'});
   const reg1h=E(4,'reg1h','Regras em casa e na escola','EF01HI03',[
     ['levantar_mao','Levantar a mão para falar.',true,'Assim todos são ouvidos.'],['na_fila','Esperar na fila.',true,'Cada um tem a sua vez.'],['compartilhar','Dividir o lanche.',true,'Dividir é um jeito de cuidar.'],['guardar_brinquedos','Guardar o que usou.',true,'O lugar fica pronto para todos.'],
     ['gritar_sala','Gritar na sala.',false,'O barulho atrapalha a turma.'],['furar_fila','Furar a fila.',false,'Quem chegou antes vai antes.'],['empurrar','Empurrar o colega.',false,'Empurrar machuca.'],['subir_mesa','Subir na mesa.',false,'É fácil cair e se machucar.']]);

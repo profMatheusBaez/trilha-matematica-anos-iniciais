@@ -148,7 +148,7 @@ depois do banheiro:apos_banheiro|secar a água parada:secar_poca|planta no escur
   const contrai = (n,m,prep) => /^(os|as|o|a) /.test(n) ? n.replace(/^(os|as|o|a) /,(_,a)=>m[a]+' ') : prep+' '+n;
   D.em = n => contrai(n,{o:'no',a:'na',os:'nos',as:'nas'},'em');   // D.em('a raiz') = 'na raiz'
   D.de = n => contrai(n,{o:'do',a:'da',os:'dos',as:'das'},'de');   // D.de('a raiz') = 'da raiz'
-  D.Cap = s => s.replace(/[\p{L}]/u,c=>c.toUpperCase());
+  D.Cap = s => /^\d/.test(s) ? s : s.replace(/[\p{L}]/u,c=>c.toUpperCase());
 
   /* ---------- Cartões do calendário ---------- */
   const cartao = (topo,meio,cor) => rect(10,14,100,98,'#ffffff',10)+path('M10 44V24q0-10 10-10h80q10 0 10 10v20z',cor)+tubo('M34 6v16M86 6v16','#90a4ae',5)+`<text x="60" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" stroke="none">${topo}</text>`+meio;

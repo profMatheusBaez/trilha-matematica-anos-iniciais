@@ -75,7 +75,7 @@ window.TRILHA_CONTEUDO.push(api => {
     const Og=g=>figs?{v:g,h:`${D.cie(gfig(g),150)}<small>${Cap(g)}</small>`,a:g}:Otxt(g);
     const expl=x=>`${Cap(x.n)}: ${x.g}. ${ponto(Cap(def(x.g)))}`;
     return U({ano,id,title,bncc,color:cores[m-1],intro:gs.slice(0,4).map(g=>txt(Cap(g),D.faixa(dG(g).slice(0,3).map(x=>x.t),true,''),ponto(Cap(def(g))))).concat(gs.length<2?[txt(title,card(title))]:[]),gen(l){
-      const x=pick(B);
+      const livres=figs?B.filter(y=>!gs.some(g=>it(gfig(g)).f===y.f)):B, x=pick(l<=2&&livres.length>=4?livres:B);   // a figura da pergunta não repete a do grupo
       if (l<=2) { const ops=falso(x.g,gs,l===1?2:Math.min(4,gs.length));
         return q({p:frase(Q,x.n),pic:D.cie(x.f,figs?130:160),opts:ops.map(Og),ans:x.g,cls:figs?clsF(ops.length):'txt cie-txt',ok:expl(x),dica:ponto(Cap(def(x.g))),ajuda:l===1?`${Cap(x.g)}: ${def(x.g)}.`:''}); }
       const g=pick(gs), meus=shuffle(dG(g)), fora=shuffle(B.filter(y=>y.g!==g));

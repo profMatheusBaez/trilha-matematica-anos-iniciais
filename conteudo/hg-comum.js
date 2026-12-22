@@ -84,7 +84,7 @@ window.TRILHA_CONTEUDO.push(api => {
     toca.map(k=>`<button class="gopt esq-b" data-v="${k}" aria-label="${PONTOS[k]}" style="left:${POS[k][0]}%;top:${POS[k][1]}%">${nomes.includes(k)?k:'?'}</button>`).join('')}${nomes.filter(k=>!toca.includes(k)).map(k=>`<span class="esq-n" style="left:${POS[k][0]}%;top:${POS[k][1]}%">${k}</span>`).join('')}</div>`;
   const CEL = { NO:[0,0], N:[0,1], NE:[0,2], O:[1,0], L:[1,2], SO:[2,0], S:[2,1], SE:[2,2] };
   // grade: linhas de itens ('figura:o nome'), null = vazio, '*item' = centro
-  D.grade = (linhas,toca,semNome) => `<div class="grade" style="grid-template-columns:repeat(${linhas[0].length},auto)">${linhas.flat().map(t=>{ if (!t) return '<div class="cel-v"></div>'; if (/^[→←↑↓]$/.test(t)) return `<div class="cel-v seta">${t}</div>`; const centro=t[0]==='*', x=it(centro?t.slice(1):t), h=D.cie(x.f,80)+(semNome?'':`<span>${Cap(x.b)}</span>`); return toca&&!centro?`<button class="gopt" data-v="${x.b}" aria-label="${x.b}">${h}</button>`:`<div class="${centro?'centro':''}">${h}</div>`; }).join('')}</div>`;
+  D.grade = (linhas,toca,semNome) => `<div class="grade${linhas.length>3?"":" g"+Math.min(5,Math.max(3,linhas[0].length))}" style="grid-template-columns:repeat(${linhas[0].length},auto)">${linhas.flat().map(t=>{ if (!t) return '<div class="cel-v"></div>'; if (/^[→←↑↓]$/.test(t)) return `<div class="cel-v seta">${t}</div>`; const centro=t[0]==='*', x=it(centro?t.slice(1):t), h=D.cie(x.f,80)+(semNome?'':`<span>${Cap(x.b)}</span>`); return toca&&!centro?`<button class="gopt" data-v="${x.b}" aria-label="${x.b}">${h}</button>`:`<div class="${centro?'centro':''}">${h}</div>`; }).join('')}</div>`;
   const LUG = ['escola','hospital','mercado','padaria','igreja','farmacia','praca','biblioteca','posto','loja'];
   const quadra = (onde,centro='casa',toca) => { const L=[[null,null,null],[null,'*'+centro,null],[null,null,null]]; for (const d in onde) L[CEL[d][0]][CEL[d][1]]=onde[d]; return `<div class="rosa-box">${D.grade(L,toca)}<div class="norte">N<br>▲</div></div>`; };
   const OPOSTO = { N:'S', S:'N', L:'O', O:'L', NE:'SO', SO:'NE', NO:'SE', SE:'NO' };
@@ -92,7 +92,7 @@ window.TRILHA_CONTEUDO.push(api => {
   function rosaU(ano,m,id,title,bncc,o={}) {
     const dirs=o.dirs||['N','S','L','O'], c=o.centro||'casa', nc=it(c).n, car=['N','S','L','O'], dNome=d=>PONTOS[d].toLowerCase();
     const dica=d=>d.length===1?'Norte em cima, sul embaixo, leste à direita, oeste à esquerda.':`${PONTOS[d]} fica entre ${{NE:'o norte e o leste',NO:'o norte e o oeste',SE:'o sul e o leste',SO:'o sul e o oeste'}[d]}.`;
-    const monta=()=>{ const l=shuffle(LUG).slice(0,dirs.length), on={}; dirs.forEach((d,i)=>on[d]=l[i]); return on; };
+    const monta=()=>{ const l=shuffle(LUG.filter(x=>x!==c)).slice(0,dirs.length), on={}; dirs.forEach((d,i)=>on[d]=l[i]); return on; };
     return U({ano,id,title,bncc,color:cor(m),intro:o.intro||[txt('Os pontos cardeais',D.rosa([],car),'N é norte, S é sul, L é leste e O é oeste. O Sol aparece do lado leste.')].concat(dirs.length>4?[txt('Os pontos colaterais',D.rosa([],Object.keys(PONTOS)),'Entre norte e leste fica o nordeste. Entre norte e oeste, o noroeste. Entre sul e leste, o sudeste. Entre sul e oeste, o sudoeste.')]:[txt('No mapa, o norte fica em cima',quadra({N:'escola',S:'praca',L:'padaria',O:'mercado'}),'A escola fica ao norte da casa. A praça fica ao sul. A padaria fica a leste. O mercado fica a oeste.')]),gen(l){
       if (!o.soQuadra&&l<=2) { const usa=l===1?car:dirs, k=pick(l===1?car:dirs.length>4?dirs.filter(d=>d.length===2):car);
         return q({p:`Toque no ponto ${dNome(k)}.`,pic:D.rosa(usa,l===1?usa:usa.filter(d=>d!==k&&d.length===1&&rnd(0,1))),ans:k,ok:`${k}: ${PONTOS[k]}. ${dica(k)}`,dica:dica(k),ajuda:l===1?'N norte · S sul · L leste · O oeste':''}); }
@@ -114,8 +114,8 @@ window.TRILHA_CONTEUDO.push(api => {
   const arv=(x,y)=>rect(x-5,y,10,24,'#8d6e63',2)+circle(x,y-12,20,'#66bb6a');
   D.rio = (rot=false) => esquema(tela('360 260',r0(0,0,360,260,'#e3f4ff',22)+p0('M0 90l60-60 46 44 34-26 60 54H0z','#94a89a')+p0('M60 30l16 16-14 6-14-8z','#fff')+p0('M0 88q180-20 360 10v140q0 22-22 22H22Q0 260 0 238z','#aedb8c')
     +path('M70 82q30 24 70 26 70 6 90 44 14 40 60 60l70 6v24h-90q-60-20-74-62-10-34-60-40-60-8-76-54z','#4fc3f7')+path('M252 92q-14 34-34 48l10 14q26-22 36-58z','#4fc3f7')+p0('M286 206q40 6 74-6v38q0 22-22 22h-90q30-20 38-54z','#29a3dd')+arv(60,170)+arv(120,200)+arv(310,130)+lin('M150 122q20 2 34 12M230 196q10 14 26 22','#e1f5fe',4)),
-    [['nascente',22,33],['afluente',68,45],['curso',47,60],['margem',36,82],['foz',84,88]],rot,360,260);
-  D.nomear('nascente','a nascente'); D.nomear('curso','o curso do rio'); D.nomear('margem','a margem');
+    [['nasce_rio',22,33],['afluente',68,45],['curso',47,60],['margem',36,82],['foz',84,88]],rot,360,260);
+  D.nomear('nasce_rio','a nascente'); D.nomear('curso','o curso do rio'); D.nomear('margem','a margem');
   F.curso=F.rio_via; F.margem=r0(1,1,118,118,'#4fc3f7',18)+p0('M1 1h50q-20 50 10 117H19Q1 119 1 101z','#aedb8c')+em(6,34,.42,F['árvore'])+lin('M74 30q6-5 12 0t12 0M70 60q6-5 12 0t12 0M78 92q6-5 12 0t12 0','#e1f5fe',3)+lin('M52 8q-18 46 9 104','#8d6e63',5);
   D.relevo = (rot=false) => esquema(tela('380 230',r0(0,0,380,230,'#e3f4ff',22)+p0('M0 150L60 34l58 90h84q6-52 14-52h66q8 0 16 66h82v70q0 22-22 22H22Q0 230 0 208z','#c9945a')+p0('M60 34l24 37-14 7-12-9-14 8z','#fff')+p0('M118 124h84l-2 9h-76zM216 72h66l2 9h-70zM298 138h82v9H299z','#8bc34a')+p0('M0 150L20 111l10 20-30 40z','#8bc34a')+lin('M20 200q160-20 340 0','#a9764d',4)),
     [['montanha',16,42],['vale',42,66],['planalto',65,46],['planicie',90,74]],rot,380,230);
