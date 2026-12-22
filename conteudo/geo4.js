@@ -16,7 +16,7 @@ window.TRILHA_CONTEUDO.push(api=>{
     const ops=l===1?D.longe(c,ks,2,'mundo'):ks;
     return q({p:l<=2?`Toque ${D.em(artC(c))}.`:`${T[c]} Toque ${oc?'nesse oceano':'nesse continente'}.`,pic:D.mundo({toca:ops,nomes:l===1?ks.filter(k=>!ops.includes(k)):[],neutro:oc}),ans:c,ok:por,dica:T[c],ajuda:l===1?T[c]:''});
   });
-  const PV={'Venezuela':'Fica ao norte de Roraima.','Guiana':'Fica entre a Venezuela e o Suriname.','Suriname':'Fica entre a Guiana e a Guiana Francesa.','Guiana Francesa':'Fica ao lado do Amapá.','Colômbia':'Fica a oeste do Amazonas.','Peru':'Fica a oeste do Acre.','Bolívia':'Não tem mar e faz limite com Rondônia e Mato Grosso.','Paraguai':'Fica entre a Bolívia, a Argentina e o Brasil.','Argentina':'É o segundo maior país da América do Sul.','Uruguai':'É pequeno e fica ao sul do Rio Grande do Sul.'};
+  const PV={'Venezuela':'Fica ao norte de Roraima.','Guiana':'Fica entre a Venezuela e o Suriname.','Suriname':'Fica entre a Guiana e a Guiana Francesa.','Guiana Francesa':'Fica ao lado do Amapá.','Colômbia':'Faz limite com o Brasil só no Amazonas.','Peru':'Fica a oeste do Acre.','Bolívia':'Não tem mar e faz limite com Rondônia e Mato Grosso.','Paraguai':'Fica entre a Bolívia, a Argentina e o Brasil.','Argentina':'É o segundo maior país da América do Sul.','Uruguai':'É pequeno e fica ao sul do Rio Grande do Sul.'};
   const artP={'Venezuela':'a','Guiana':'a','Guiana Francesa':'a','Colômbia':'a','Bolívia':'a','Argentina':'a','Chile':'o','Equador':'o','Peru':'o','Suriname':'o','Paraguai':'o','Uruguai':'o'}, np=k=>artP[k]+' '+k;
   const bra4g=G(1,'bra4g','O Brasil e seus vizinhos','EF04GE05',[
     txt('O Brasil na América do Sul',D.amsul({marca:'Brasil',nomes:['Brasil']}),'O Brasil é o maior país da América do Sul.'),
