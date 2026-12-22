@@ -126,8 +126,9 @@ window.TRILHA_CONTEUDO.push(api => {
 
   D.longe = (certa,todas,n,tipo) => {   // n opções que não se encostam no mapa
     const xy = k => tipo==='pais'?AMSUL[k].c:tipo==='uf'?UF[k].c:[(CONT[k]?.[1]||OCEANOS[k])[0]*6.4,(CONT[k]?.[1]||OCEANOS[k])[1]*3.3], min = {pais:62,uf:o=>0,mundo:60}[tipo];
-    const lim = typeof min==='number'?min:58, L=[certa];
-    for (const k of api.shuffle(todas)) if (L.length<n&&L.every(j=>Math.hypot(xy(j)[0]-xy(k)[0],xy(j)[1]-xy(k)[1])>lim)) L.push(k);
+    const L=[certa];
+    for (let lim=typeof min==='number'?min:92; L.length<Math.min(n,todas.length)&&lim>30; lim-=17)   // começa longe; só aproxima se faltar opção
+      for (const k of api.shuffle(todas)) if (L.length<n&&L.every(j=>Math.hypot(xy(j)[0]-xy(k)[0],xy(j)[1]-xy(k)[1])>lim)) L.push(k);
     return L; };
   // miniaturas para as figuras
   api.MINI = {

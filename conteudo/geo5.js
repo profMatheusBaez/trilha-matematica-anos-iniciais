@@ -113,7 +113,7 @@ window.TRILHA_CONTEUDO.push(api=>{
     ['esgoto','A cidade joga esgoto sem tratar no rio.','A água fica com micróbios',['A água fica mais limpa','O rio fica mais fundo'],'Tratar o esgoto evita doenças.'],
     ['oleo_rio','O navio derrama petróleo no mar.','O óleo gruda nas aves e nos peixes',['Os peixes crescem mais','O mar fica doce'],'O óleo cobre a água e tira o oxigênio.'],
     ['agricultura:a plantação','A chuva leva o veneno da plantação para o rio.','Os peixes podem morrer',['A plantação some','O rio seca na hora'],'Por isso é preciso usar menos veneno e manter a mata ciliar.'],
-    ['garrafa_vaso:a garrafa plástica','O plástico jogado na rua chega ao mar.','As tartarugas podem comer plástico',['O plástico vira peixe','O mar fica quente'],'O plástico demora centenas de anos para sumir.'],
+    ['mar_plastico:o plástico no mar','O plástico jogado na rua chega ao mar.','As tartarugas podem comer plástico',['O plástico vira peixe','O mar fica quente'],'O plástico demora centenas de anos para sumir.'],
     ['mineracao','A barragem de lama da mineração se rompe.','A lama cobre o rio e as casas',['A lama vira ouro','O rio fica limpo'],'Barragens precisam de fiscalização. Isso já aconteceu em Minas Gerais.'],
     ['mata_ciliar','A comunidade replanta a mata do rio.','Menos terra cai na água',['O rio fica sem margem','A água fica salgada'],'As raízes seguram o barranco.']]);
   MOD(5,'Módulo 4 · Litoral e rios',[lit5g,bac5g,ene5g,pol5g],'geo');
@@ -172,7 +172,7 @@ window.TRILHA_CONTEUDO.push(api=>{
     ['canavial:a Zona da Mata','a faixa úmida do litoral, onde se planta cana há séculos','Nela ficam Recife e Salvador.'],['cabra:o Agreste','a faixa entre a Zona da Mata e o Sertão','Uma parte é úmida e outra é seca. Tem feiras famosas.'],['caatinga:o Sertão','a área mais seca, com clima semiárido','É a terra da Caatinga e do vaqueiro.'],['amazonia:o Meio-Norte','a área entre o Sertão e a Amazônia','Fica no Maranhão e em parte do Piauí. Tem a mata dos cocais.']]);
   const ser5g=P(8,'ser5g','A vida no Sertão','EF05GE10',[
     ['caatinga','Na seca, as plantas da Caatinga perdem as folhas.','Assim elas guardam água',['Assim elas morrem todas','Assim nascem frutos'],'Com menos folhas, a planta perde menos água.'],
-    ['planta_seca:o rio seco','Muitos rios do Sertão secam em parte do ano.','Rios temporários',['Rios congelados','Rios salgados'],'Na época da chuva, eles voltam a correr.','Como se chamam esses rios?'],
+    ['rio_seco:o rio seco','Muitos rios do Sertão secam em parte do ano.','Rios temporários',['Rios congelados','Rios salgados'],'Na época da chuva, eles voltam a correr.','Como se chamam esses rios?'],
     ['rio_via:o rio São Francisco','O rio São Francisco corre o ano inteiro, mesmo no Sertão.','Rio permanente',['Rio temporário','Rio seco'],'Ele nasce em Minas Gerais, onde chove mais.','Que tipo de rio ele é?'],
     ['chuva','A família junta a água da chuva em uma cisterna.','Tem água para beber na seca',['A chuva para de cair','A casa alaga'],'A cisterna guarda a água que cai do telhado.'],
     ['irrigacao','Perto do São Francisco, há irrigação.','Produz muitas frutas',['Produz neve','Não produz nada'],'Petrolina e Juazeiro vendem uvas e mangas para o mundo.','O que acontece ali?'],
