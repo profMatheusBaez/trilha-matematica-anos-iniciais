@@ -32,7 +32,7 @@ export function conferir({api,specs,mods}, disc, anos, ids, rodadas=200) {
         assert.ok(q.s.startsWith(q.p)&&palavras(q.s).every(w=>palavras(tela).includes(w)),`${onde}: a fala diz algo que não está na tela`);
         assert.ok(!/undefined|NaN|\{\w*\}/.test(JSON.stringify({...q,eq:''})),onde);
         assert.ok(q.ok&&q.dica,`${onde}: falta explicação`);
-        assert.ok(/^[«“"'(\p{Lu}\d_—–]/u.test(q.p),`${onde}: começa com minúscula`); assert.ok(/[.!?:…”"]$/.test(q.p.trim()),`${onde}: falta pontuação`);
+        assert.ok(/^[«“"'(\p{Lu}\d_—–]/u.test(q.p),`${onde}: começa com minúscula`); assert.ok(/[.!?:…”»"]$/.test(q.p.trim()),`${onde}: falta pontuação`);
         assert.ok(!/ {2}|(?<!\.)\.\.(?!\.)|\?\.|\.\?| [,.;?!]/.test(q.p+q.ok+q.dica),`${onde}: pontuação | ${q.ok} | ${q.dica}`);
         assert.ok(q.p.length<=190,`${onde}: enunciado longo (${q.p.length})`);
         assert.ok(/<svg|<img/.test((q.pic||'')+(q.opts||[]).map(o=>o.h).join('')),`${onde}: sem desenho`);

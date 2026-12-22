@@ -16,13 +16,14 @@ window.TRILHA_CONTEUDO.push(api => {
     const E=[...evs].sort((a,b)=>a[0]-b[0]), por=e=>`${e[0]}: ${e[1]}. ${e[3]||''}`.trim(), Of=e=>({v:it('x:'+e[1]).b,h:`${D.cie(e[2],150)}<small>${Cap(it('x:'+e[1]).b)}</small>`,a:e[1]}), val=e=>it('x:'+e[1]).b;
     const pag=E.length>4?[E.slice(0,Math.ceil(E.length/2)),E.slice(Math.ceil(E.length/2))]:[E,E.slice(0,2)];
     return U({ano,id,title,bncc,color:cor(m),intro:pag.map((p,i)=>txt(i?(E.length>4?'E depois...':'Quem está à esquerda veio antes'):title,D.tempo(p),p.map(por).join(' '))),gen(l){
+      if (o.mais&&rnd(0,2)===0) return o.mais(l);
       if (l===2) { const e=pick(E), out=shuffle([...new Set(E.map(x=>x[0]))].filter(a=>a!==e[0])).slice(0,2);
         return q({p:`Em que ano: ${e[1]}?`,pic:D.cie(e[2],170),opts:[e[0],...out].sort((a,b)=>a-b).map(a=>Otxt(String(a))),ans:String(e[0]),cls:'txt',ok:por(e),dica:`Foi no ano de ${e[0]}.`}); }
       if (l===3&&!o.semConta) {
         if (ano===5&&rnd(0,1)) { const e=pick(E), s=seculo(e[0]), op=[s-1,s,s+1].filter(x=>x<=21); if (op.length<3) op.unshift(s-2);
           return q({p:`O ano de ${e[0]} fica em que século?`,pic:D.tempo([e]),opts:op.map(x=>Otxt('Século '+ROM[x])),ans:'Século '+ROM[s],cls:'txt',ok:`${e[0]}: século ${ROM[s]}.`,dica:`O século ${ROM[s]} vai de ${s*100-99} a ${s*100}.`}); }
         let i=rnd(0,E.length-2), j=rnd(i+1,E.length-1); const a=E[i], b=E[j];
-        if (a[0]!==b[0]) { const p=`De ${a[0]} a ${b[0]}, quantos anos se passaram?`; return {t:'conta',pic:D.tempo([a,b]),p,s:p,eq:`${b[0]} − ${a[0]} = {?}`,ans:b[0]-a[0],ok:`Passaram ${b[0]-a[0]} anos.`,dica:`Do ano maior, tire o menor: ${b[0]} − ${a[0]}.`}; }
+        if (a[0]!==b[0]) { const p=`De ${a[0]} a ${b[0]}, quantos anos se passaram?`; return {t:'conta',pic:D.tempo([a,b]),p,s:p,eq:`${b[0]} − ${a[0]} = {?}`,ans:b[0]-a[0],ok:b[0]-a[0]>1?`Passaram ${b[0]-a[0]} anos.`:'Passou 1 ano.',dica:`Do ano maior, tire o menor: ${b[0]} − ${a[0]}.`}; }
       }
       const ult=l>1&&rnd(0,1)===1, n=l===1?2:3, ix=shuffle([...E.keys()]).slice(0,n).sort((a,b)=>a-b).filter((x,k,L)=>!k||E[x][0]!==E[L[k-1]][0]), sel=ix.map(i=>E[i]), c=ult?sel[sel.length-1]:sel[0];
       return q({p:`O que aconteceu ${ult?'por último':'primeiro'}?`,pic:l===1?D.tempo(sel):'',opts:shuffle(sel).map(Of),ans:val(c),cls:'figs',ok:`A ordem é: ${sel.map(e=>`${e[1]} (${e[0]})`).join(', ')}.`,dica:l===1?'Na linha do tempo, o que veio antes fica à esquerda.':sel.map(por).join(' '),ajuda:l===1?'O ano menor vem primeiro.':''});
@@ -44,7 +45,7 @@ window.TRILHA_CONTEUDO.push(api => {
     return U({ano,id,title,bncc,color:cor(m),intro:pag.map((l,i)=>txt(i?'E tem mais':title,`<div class="pares">${l.map(([a,b])=>D.faixa([a,b],true,o.sep||'→')).join('')}</div>`,l.map(x=>x[2]).join(' '))),gen(l){
       const x=pick(P), [a,b,por]=x;
       if (l===3) { const v=rnd(0,1)===1, outros=P.filter(y=>it(y[1]).b!==it(b).b), y=v?x:pick(outros); if (!v&&P.some(z=>it(z[0]).b===it(a).b&&it(z[1]).b===it(y[1]).b)) return this.gen(2);
-        return q({p:S(o.par,it(a).n,it(y[1]).n),pic:D.faixa([a,y[1]],true,''),opts:[Otxt('Sim'),Otxt('Não')],ans:v?'Sim':'Não',cls:'txt',ok:v?por:`O par certo é ${it(a).n} e ${it(b).n}. ${por}`,dica:por}); }
+        return q({p:S(o.par,it(a).n,it(y[1]).n),pic:D.faixa([a,y[1]],true,''),opts:[Otxt('Sim'),Otxt('Não')],ans:v?'Sim':'Não',cls:'txt',ok:v?por:`O par certo: ${it(a).n} e ${it(b).n}. ${por}`,dica:por}); }
       const volta=l===2||(l===4&&rnd(0,1)===1), i=volta?0:1, c=x[i], ref=x[1-i];
       const ruim=new Set(P.filter(y=>it(y[1-i]).b===it(ref).b).map(y=>it(y[i]).b)), cand=[...new Map(P.filter(y=>!ruim.has(it(y[i]).b)).map(y=>[it(y[i]).b,y[i]])).values()];
       const ops=shuffle([c,...shuffle(cand).slice(0,[1,2,2,3][l-1])]);
@@ -65,14 +66,15 @@ window.TRILHA_CONTEUDO.push(api => {
   }
 
   /* M: mapa do Brasil. casos = [[sigla, 'Pergunta sobre o fato?', 'Frase que explica.'],...] · 1 e 2 pelo nome, 3 e 4 pelo fato */
-  function mapa(ano,m,id,title,bncc,intro,casos,o={}) {
-    const nome=s=>D.estado(s), todas=o.so||Object.keys(D.EST);
-    return U({ano,id,title,bncc,color:cor(m),intro,gen(l){
+  function noMapa(casos,o={}) {   // só o gerador, para misturar em outra unidade com {mais:noMapa([...])}
+    const nome=s=>D.estado(s), todas=o.so||Object.keys(D.EST), dica=(s,por)=>`${por} A sigla é ${s}.`;
+    return l => {
       const [s,perg,por]=pick(casos), n=l===1?2:3, ops=D.longe(s,[...new Set([...casos.map(c=>c[0]),...todas])],n,'uf');
-      if (l===4&&rnd(0,1)) return q({p:perg,pic:D.brasil({pinta:{[s]:'#ffb300'},marca:s,tam:250}),opts:falso(s,casos.map(c=>c[0]).concat(['AM','RS','CE','GO']),3).map(x=>({v:x,h:Cap(nome(x).replace(/^(o|a) /,'')),a:nome(x)})),ans:s,cls:'txt cie-txt',ok:por,dica:`${por} A sigla é ${s}.`});
-      return q({p:l<=2?`Toque ${D.em(nome(s))}. A sigla é ${s}.`:perg,pic:D.brasil({toca:ops,letra:'sigla',tam:270}),ans:s,ok:por,dica:l<=2?`Procure a sigla ${s}.`:`${por} A sigla é ${s}.`,ajuda:l===1?por:''});
-    }});
+      if (l===4&&rnd(0,1)) return q({p:perg,pic:D.brasil({pinta:{[s]:'#ffb300'},marca:s,tam:250}),opts:falso(s,casos.map(c=>c[0]).concat(['AM','RS','CE','GO']),3).map(x=>({v:x,h:Cap(nome(x).replace(/^(o|a) /,'')),a:nome(x)})),ans:s,cls:'txt cie-txt',ok:por,dica:dica(s,por)});
+      return q({p:l<=2?`Toque ${D.em(nome(s))}. A sigla é ${s}.`:perg,pic:D.brasil({toca:ops,letra:'sigla',tam:270}),ans:s,ok:por,dica:l<=2?`Procure a sigla ${s}.`:dica(s,por),ajuda:l===1?por:''});
+    };
   }
+  const mapa = (ano,m,id,title,bncc,intro,casos,o={}) => U({ano,id,title,bncc,color:cor(m),intro,gen:noMapa(casos,o)});
 
   /* ---------- Rosa dos ventos e quadra ---------- */
   const PONTOS = { N:'Norte', S:'Sul', L:'Leste', O:'Oeste', NE:'Nordeste', NO:'Noroeste', SE:'Sudeste', SO:'Sudoeste' };
@@ -123,5 +125,5 @@ window.TRILHA_CONTEUDO.push(api => {
   // atalhos por ano: const {C,K,...} = api.HG.ano(4)
   const ano = a => { const f=fn=>(...x)=>fn(a,...x); return {C:f(CIE.conceitos),K:f(CIE.classifica),V:f(CIE.visual),W2:f(CIE.visualDuplo),S:f(CIE.sequencia),P:f(CIE.preve),B:f(CIE.banco),TQ:f(CIE.toque),T:f(tempo),A:f(acha),R:f(pares),E:f(certo),ROSA:f(rosaU),M:f(mapa),conto:CIE.conto,
     G:(m,id,title,bncc,intro,gen)=>U({ano:a,id,title,bncc,color:cor(m),intro,gen})}; };
-  api.HG = {ano,tempo,acha,pares,certo,rosaU,quadra,PONTOS,OPOSTO,ROM,seculo,fecha,LUG};
+  api.HG = {ano,noMapa,tempo,acha,pares,certo,rosaU,quadra,PONTOS,OPOSTO,ROM,seculo,fecha,LUG};
 });

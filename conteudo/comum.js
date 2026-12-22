@@ -100,21 +100,25 @@ window.TRILHA_CONTEUDO.push(api => {
       return q({p:l<=2?`Toque ${D.em(n)}.`:`Toque na ${parte} que ${sing(partes[c])}.`,pic:`<div class="esq-w">${D2(false)}${dicaFig}</div>`,ans:c,ok,dica:ok,ajuda:l===1?ok:''});
     }});
   }
-  const PESSOA = /^(o|a|os|as|um|uma) (pessoas?|comandante|autora?|príncipe|princesa|rei|rainha|imperador|imperatriz|navegador|marechal|baiana|baiano|líder|chefe|padres?|advogado|presidente|mulher|homem|homens|mulheres|moradores|primeiros moradores|primeiros habitantes|filhos|irmão|irmã|mãe|pai|trabalhador(a|es)?|povos?|grupo de pessoas|menino|menina|profissional|governador|ministro|cientista|astronauta|médico|professora?) /;
+  const PESSOA = /^(o|a|os|as|um|uma) (?:primeir[oa]s? |últim[oa]s? )?(pessoas?|comandante|autora?|príncipe|princesa|rei|rainha|imperador|imperatriz|navegador|marechal|baiana|baiano|líder|chefe|padres?|advogado|presidente|mulher|homem|homens|mulheres|moradores|primeiros moradores|primeiros habitantes|filhos|irmão|irmã|mãe|pai|trabalhador(a|es)?|povos?|menino|menina|profissional|servidora?|personagem|protetora?|dono|dona|bandeirantes?|governador-geral|governador|ministro|cientista|astronauta|médico|professora?) /;
   /* C: conceito. linhas = [item, definição com artigo, pista que não diz o nome] */
   function conceitos(ano,m,id,title,bncc,bank,o={}) {
-    const B=bank.map(([t,d,e,quem])=>({t,d,e,quem,...it(t)})), nomes=B.map(x=>x.b);
-    const def=x=>`${Cap(x.n)} ${eh(x.n)} ${x.d}.`;
-    const dia=x=>/^o dia \d/.test(x.n), gente=x=>x.quem??PESSOA.test(x.d);   // datas e pessoas pedem outra pergunta
-    const pede=x=>dia(x)?`Quando é ${x.d}?`:gente(x)?`Quem ${eh(x.n)} ${x.d}?`:`Que nome ${/^(os|as) /.test(x.d)?'têm':'tem'} ${x.d}?`;
+    const B=bank.map(([t,d,e,quem])=>({t,d,e,quem,...it(t)}));
+    const dia=x=>/^o dia \d/.test(x.n), gente=x=>x.quem??PESSOA.test(x.d), tipo=x=>dia(x)?'dia':gente(x)?'quem':'coisa';   // datas e pessoas pedem outra pergunta
+    const era=x=>/ de \d{4}$/.test(x.n)?'foi':'é';
+    const diz=(x,y)=>dia(x)?`${Cap(y.d)} ${era(x)} no ${x.n.slice(2)}.`:`${Cap(x.n)} ${eh(x.n)} ${y.d}.`, def=x=>diz(x,x);
+    const pede=x=>dia(x)?`Quando ${era(x)} ${x.d}?`:gente(x)?`Quem ${eh(x.n)} ${x.d}?`:`Que nome ${/^(os|as) /.test(x.d)?'têm':'tem'} ${x.d}?`;
     const fala=x=>dia(x)?'Que dia é?':gente(x)?'De quem estamos falando?':'De que estamos falando?';
+    const outros=(x,n)=>{ if (dia(x)) { const ds=B.filter(y=>dia(y)).map(y=>y.b); return falso(x.b,ds.length>=n?ds:[...ds,...['dia 25 de dezembro','dia 7 de setembro','dia 12 de outubro'].filter(d=>!ds.some(e=>e.startsWith(d)))],n).map(b=>({b})); } const r=shuffle(B.filter(y=>y.b!==x.b)); return shuffle([x,...r.filter(y=>tipo(y)===tipo(x)),...r.filter(y=>tipo(y)!==tipo(x))].slice(0,n)); };   // alternativas do mesmo tipo primeiro
+    const trocas=x=>B.filter(y=>y!==x&&tipo(y)===tipo(x)&&eh(y.n)===eh(x.n)), comTroca=B.filter(x=>trocas(x).length);
     const pag=[B.slice(0,2),B.slice(2,4),B.slice(4,6)].filter(x=>x.length);
     return U({ano,id,title,bncc,color:cores[m-1],intro:pag.map((p,i)=>txt(i?'E tem mais':title,D.faixa(p.map(x=>x.t),true,''),p.map(def).join(' '))),gen(l){
-      const x=pick(B);
-      if (l===1) return q({p:pede(x),pic:fig(x.t),opts:falso(x.b,nomes,2).map(Otxt),ans:x.b,cls:'txt cie-txt',ok:def(x),dica:def(x),ajuda:x.e});
+      if (o.mais&&rnd(0,2)===0) return o.mais(l);   // o.mais: outro gerador misturado (mapa, linha do tempo...)
+      let x=pick(B);
+      if (l===1) return q({p:pede(x),pic:fig(x.t),opts:outros(x,2).map(y=>Otxt(y.b)),ans:x.b,cls:'txt cie-txt',ok:def(x),dica:def(x),ajuda:x.e});
       if (l===2) { const ops=falso(x.t,B.map(y=>y.t),3); return q({p:`Qual figura mostra ${x.n}?`,opts:ops.map(t=>Ofig(t,false)),ans:x.b,cls:'figs',ok:def(x),dica:def(x)}); }
-      if (l===3) { const v=rnd(0,1)===1, y=v?x:pick(B.filter(z=>z!==x&&eh(z.n)===eh(x.n)).concat(B.filter(z=>z!==x)).slice(0,3)); return q({p:`${Cap(x.n)} ${eh(x.n)} ${y.d}. Verdadeiro ou falso?`,pic:fig(x.t),opts:[Otxt('Verdadeiro'),Otxt('Falso')],ans:v?'Verdadeiro':'Falso',cls:'txt cie-txt',ok:def(x),dica:def(x)}); }
-      return q({p:`${x.e} ${fala(x)}`,pic:fig(x.t),opts:falso(x.b,nomes,3).map(Otxt),ans:x.b,cls:'txt cie-txt',ok:def(x),dica:def(x)});
+      if (l===3) { const v=rnd(0,1)===1; if (comTroca.length) x=pick(comTroca); const y=v?x:pick(comTroca.length?trocas(x):B.filter(z=>z!==x)); return q({p:`${diz(x,y)} Verdadeiro ou falso?`,pic:fig(x.t),opts:[Otxt('Verdadeiro'),Otxt('Falso')],ans:v?'Verdadeiro':'Falso',cls:'txt cie-txt',ok:def(x),dica:def(x)}); }
+      return q({p:`${x.e} ${fala(x)}`,pic:fig(x.t),opts:outros(x,3).map(y=>Otxt(y.b)),ans:x.b,cls:'txt cie-txt',ok:def(x),dica:def(x)});
     }});
   }
   /* P: previsão. casos = [item, situação, resultado, [errados], porquê, pergunta?] */
