@@ -366,7 +366,7 @@ button.pc:hover{transform:translateY(-3px)}
 .gopts.lin{flex-direction:column;align-items:stretch;gap:12px}.gopts.lin .gopt{flex-direction:row;justify-content:flex-start;gap:16px;min-height:0;text-align:left;padding:8px 20px;flex:none}.gopts.lin .dsn{width:calc(56px*var(--z))!important;flex:none}.op-c{width:calc(50px*var(--z));flex:none;display:block}
 .gopts.palavras{gap:calc(8px*var(--z));max-width:1100px}.gopts.palavras .gopt{min-width:0;min-height:calc(56px*var(--z));padding:6px calc(14px*var(--z));font-size:calc(26px*var(--z));flex:none;border-radius:16px}
 .nq{white-space:nowrap}.gopts.sinais .gopt{min-width:clamp(100px,11vw,190px)}.sinal{font-size:calc(46px*var(--z));line-height:1;min-height:1em}.gopts.sinais small{font-size:calc(15px*var(--z))}
-@media (orientation:portrait),(max-width:820px){.por:not(.fala){flex-direction:column}.por .cx{font-size:21px;padding:10px 14px}.por .cara{width:76px}.pilha .por:not(.fala){flex-direction:row}.pilha .cx{font-size:18px}.gopts.txt .gopt{min-width:104px}.gopts.curto{flex-wrap:nowrap;width:100%}.gopts.curto .gopt{flex:0 1 108px;min-width:0;padding:8px 4px;font-size:24px}.cheia .gopts.figs .gopt{flex:1 1 28%;max-width:32%}.cheia .gopts.figs .gopt .dsn{width:min(100%,96px)!important}.pilha .por .dsn{width:76px!important}.gopts.lin .gopt{padding:7px 12px;gap:10px;flex:none!important}.gopts.palavras .gopt{font-size:22px;min-height:52px}.gopts.sinais .gopt{flex:1 1 28%;padding:8px 2px}}
+@media (orientation:portrait),(max-width:820px){.por:not(.fala){flex-direction:column}.por .cx{font-size:21px;padding:10px 14px}.por .cara{width:76px}.pilha .por:not(.fala){flex-direction:row}.pilha .cx{font-size:18px}.gopts.txt .gopt{min-width:104px}.gopts.curto{flex-wrap:nowrap;width:100%}.gopts.curto .gopt{flex:0 1 108px;min-width:0;padding:8px 4px;font-size:24px}.gopts.cenas .gopt{flex-basis:40%;max-width:48%}.cheia .gopts.cenas .gopt{flex-basis:28%}.gopts.cenas .gopt .dsn{width:100%!important;max-width:130px}.perto .crianca{width:78px!important}.perto .gopt{padding:0;border-width:3px}.perto .gopt .dsn{width:50px!important}.cheia .track{height:58px;margin-bottom:2px}.cheia .gopts.figs .gopt{flex:1 1 28%;max-width:32%}.cheia .gopts.figs .gopt .dsn{width:min(100%,96px)!important}.pilha .por .dsn{width:76px!important}.gopts.lin .gopt{padding:7px 12px;gap:10px;flex:none!important}.gopts.palavras .gopt{font-size:22px;min-height:52px}.gopts.sinais .gopt{flex:1 1 28%;padding:8px 2px}}
 /* desenhos do conteúdo (conteudo/desenhos.js) */
 .armada{border-collapse:collapse;font-size:clamp(36px,4.4vw,72px);font-weight:900;font-family:ui-monospace,monospace}
 .armada td{width:.8em;text-align:center;padding:0 .04em;line-height:1.15}.armada td.op{color:#e53935;width:.9em}
@@ -1702,18 +1702,21 @@ function gres(ok, q, v){
   const txt = ok ? (q.ok ? `<br>${q.ok}` : '') : `<br>${typeof q.dica==='function' ? q.dica(v) : (q.dica||'')}`;
   result(ok, ok ? pick(['Mandou bem!','Isso aí!','Acertou!','Muito bem!']) : 'Quase!', txt);
 }
+// não coube na tela: a corrida e as figuras encolhem (classe .cheia)
+function ajusta(){ const sc = $('scene'); sc.classList.remove('cheia'); if (sc.scrollHeight > sc.clientHeight + 2) sc.classList.add('cheia'); }
 RENDER.G = (q) => {
   const ph = L.ph, first = L.done===0 && !q.retry;
   const help = q.ajuda && (ph.lvl===1 || q.retry) ? `<div class="ajuda">${q.ajuda}</div>` : '';
   if (q.t==='conta'){
     numScreen(`${q.pic||''}${help}`, q.eq ? q.eq.replace('{?}', box) : '', q.p, q.s, false);
     const eqEl = document.querySelector('#scene .eq'); if (eqEl){ const n = eqEl.textContent.length; if (n>14) eqEl.classList.add(n>24?'longo2':'longo'); }
+    ajusta();
   } else {
     $('stage').classList.add('full'); $('panel').hidden = true;
     const opts = q.opts ? `<div class="gopts ${q.cls||''}">${q.opts.map(o=>`<button class="gopt" data-v="${o.v}" aria-label="${o.a||String(o.v)}">${o.h ?? o.v}</button>`).join('')}</div>` : '';
     $('scene').innerHTML = `${raceHtml()}<div class="addscene gscene">${q.pic||''}${help}${opts}</div>`;
     setPrompt(q.p, (q.retry?'Vamos tentar esta de novo. ':'') + q.s);
-    const sc = $('scene'); sc.classList.toggle('cheia', false); if (sc.scrollHeight > sc.clientHeight + 2) sc.classList.add('cheia');   // não coube: figuras menores, três por linha
+    ajusta();
     document.querySelectorAll('#scene [data-v]').forEach(b => b.addEventListener('click', () => {
       if (L.state!=='pergunta') return;
       const v = b.dataset.v, ok = v===String(q.ans);
