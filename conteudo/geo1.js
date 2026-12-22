@@ -152,7 +152,7 @@ window.TRILHA_CONTEUDO.push(api=>{
 
   /* ---------- 9 · Comunicação e mapas ---------- */
   const cmu1g=A(9,'cmu1g','Meios de comunicação','EF01GE01',[
-    ['celular','Serve para ligar, escrever e mandar fotos.'],['tv_nova','Mostra imagens e sons para muita gente.'],['rádio','Dá música e notícias só com o som.'],['carta','É escrita no papel e vai no envelope.'],['jornal','Traz as notícias de cada dia.'],['computador','Tem teclado e tela, e serve para pesquisar.']],{quem:'O que é?'});
+    ['celular','Serve para ligar, escrever e mandar fotos.'],['tv_nova','Mostra imagens e sons para muita gente.'],['rádio','Dá música e notícias só com o som.'],['carta','É escrita no papel e vai no envelope.'],['jornal','Traz as notícias de cada dia.'],['computador_mesa:o computador','Tem teclado e tela, e serve para pesquisar.']],{quem:'O que é?'});
   const qua1g=R(9,'qua1g','Qual usar?','EF01GE01',{ab:'O que usar para {}?',ba:'Para que serve {}?',par:'Para {a}, usamos {b}?'},[
     ['avo_f:falar com a avó que mora longe','celular','Com o celular falamos com quem está longe.'],['tv_antiga:ver um desenho animado','tv_nova','A televisão mostra desenhos.'],['ouvir_musica:ouvir música no carro','rádio','O rádio toca música.'],['ler:ler as notícias','jornal','O jornal traz notícias.'],['cartinha:mandar um papel pelo correio','carta','A carta vai pelo correio.']]);
   const CIMA=[['mesa','mesa_cima'],['cadeira','cadeira_cima'],['cama','cama_cima'],['casa','casa_cima'],['carro','carro_cima'],['árvore','arvore_cima'],['copo:o copo','copo_cima'],['panela','panela_cima']];
