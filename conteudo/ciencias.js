@@ -148,13 +148,18 @@ depois do banheiro:apos_banheiro|secar a água parada:secar_poca|planta no escur
   const contrai = (n,m,prep) => /^(os|as|o|a) /.test(n) ? n.replace(/^(os|as|o|a) /,(_,a)=>m[a]+' ') : prep+' '+n;
   D.em = n => contrai(n,{o:'no',a:'na',os:'nos',as:'nas'},'em');   // D.em('a raiz') = 'na raiz'
   D.de = n => contrai(n,{o:'do',a:'da',os:'dos',as:'das'},'de');   // D.de('a raiz') = 'da raiz'
-  D.Cap = s => s.replace(/[\p{L}]/u,c=>c.toUpperCase());
+  D.Cap = s => /^\d/.test(s) ? s : s.replace(/[\p{L}]/u,c=>c.toUpperCase());
 
   /* ---------- Cartões do calendário ---------- */
   const cartao = (topo,meio,cor) => rect(10,14,100,98,'#ffffff',10)+path('M10 44V24q0-10 10-10h80q10 0 10 10v20z',cor)+tubo('M34 6v16M86 6v16','#90a4ae',5)+`<text x="60" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" stroke="none">${topo}</text>`+meio;
   dias.forEach(([k,n],i) => F['dia_'+k]=cartao(n.split('-')[0].toUpperCase(),dias.map((_,j)=>j===i?circle(24+j*12,92,7,'#ffca28'):c0(24+j*12,92,4,'#cfd8dc')).join('')+em(43,48,.3,[F.sol,F.livro,F['bola'],F['lápis']||F.flor,F.sino,F.sopa,F.pipa][i]),['#ef5350','#42a5f5','#66bb6a','#ab47bc','#ff9f43','#26a69a','#ec407a'][i]));
   const simb = ['sol','palhaço','folhas_caindo','folha_seca','flor','fogo','pipa','vento','jardim','dado','nuvem','estrela'];
-  meses.forEach((m,i) => F['mes_'+m.slice(0,3)]=cartao(m.toUpperCase().slice(0,3),`<text x="60" y="94" text-anchor="middle" font-size="46" font-weight="900" fill="#33434f" stroke="none">${i+1}</text>`,['#ef5350','#ff9f43','#ffb300','#8bc34a','#43a047','#26a69a','#29b6f6','#42a5f5','#5c6bc0','#ab47bc','#ec407a','#e53935'][i]));
+  const corMes = ['#ef5350','#ff9f43','#ffb300','#8bc34a','#43a047','#26a69a','#29b6f6','#42a5f5','#5c6bc0','#ab47bc','#ec407a','#e53935'];
+  const folhinha = (i,num) => cartao(meses[i].toUpperCase().slice(0,3),`<text x="60" y="94" text-anchor="middle" font-size="46" font-weight="900" fill="#33434f" stroke="none">${num}</text>`,corMes[i]);
+  meses.forEach((m,i) => F['mes_'+m.slice(0,3)]=folhinha(i,i+1));   // mes_abr: número do mês
+  // dia_abr_18: folhinha de uma data. Data nova entra nesta lista.
+  const DATAS = {abr:[18,19,21,22],ago:[22],fev:[29],jun:[5],mai:[1,13],nov:[15,19,20],set:[7,21]};
+  meses.forEach((m,i) => (DATAS[m.slice(0,3)]||[]).forEach(d => { const k=`dia_${m.slice(0,3)}_${d}`; F[k]=folhinha(i,d); N[k]=`dia ${d===1?'1º':d} de ${m}`; }));
   ['ontem','hoje','amanha'].forEach((k,i) => F[k]=cartao(['ONTEM','HOJE','AMANHÃ'][i],[0,1,2].map(j=>j===i?circle(30+j*30,76,14,'#ffca28'):circle(30+j*30,76,9,'#dfe7ec')).join('')+lin('M22 100h76m-8-6l8 6-8 6','#90a4ae',3.4),['#90a4ae','#43a047','#42a5f5'][i]));
   F.cabeca = `<g transform="translate(60 66) scale(2.5)">${api.cabeca('Bia')}</g>`;
   F.tronco = path('M30 22q30 12 60 0l22 18-12 20-12-8v58H32V52l-12 8L8 40z','#f06292')+p0('M44 24q16 14 32 0l-4-4H48z','#f2c29b');
@@ -168,6 +173,7 @@ depois do banheiro:apos_banheiro|secar a água parada:secar_poca|planta no escur
   /* ---------- Esquemas de tocar: desenho + botões HTML ---------- */
   const esquema = (figura,spots,rotulo,w,h) => `<div class="esq" style="width:min(92%,calc(${w}px*var(--z)));aspect-ratio:${w}/${h}">${figura}${spots.map(([k,x,y])=>rotulo?`<span class="esq-n" style="left:${x}%;top:${y}%">${D.Cap(D.cieNome(k))}</span>`:`<button class="gopt esq-b" data-v="${k}" aria-label="${T_esc(D.cieNome(k))}" style="left:${x}%;top:${y}%">?</button>`).join('')}</div>`;
   const tela = (vb,corpo) => T.pronto(`<svg viewBox="0 0 ${vb}" aria-hidden="true">${T.g(corpo)}</svg>`);
+  api.esquema = esquema; api.tela = tela;
   D.planta = (rot=false) => esquema(tela('300 300',r0(0,0,300,300,'#e3f4ff',22)+p0('M0 214q150-14 300 0v64q0 22-22 22H22Q0 300 0 278z','#a9764d')+p0('M0 214q150-14 300 0v12q-150-14-300 0z','#8bc34a')
     +tubo('M150 218v54M150 222l-44 40M150 222l44 40M150 240l-24 42M150 240l24 42M118 250l-22 6M182 250l22 6','#d8ab7c',6)+tubo('M150 216V78','#66bb6a',12)
     +path('M150 176Q78 176 54 118q76-10 96 58z','#81c784')+lin('M68 126q50 14 76 44','#4a9950',3)+path('M150 146q8-50 74-58 0 58-74 66z','#81c784')+lin('M216 96q-40 14-60 48','#4a9950',3)
@@ -203,5 +209,5 @@ depois do banheiro:apos_banheiro|secar a água parada:secar_poca|planta no escur
   D.cadeia = () => D.faixa(['capim','gafanhoto','sapo','cobra']);
   N.fecundacao='a fecundação'; N.gestacao='a gestação'; N.ovulo='o óvulo'; N.espermatozoide='o espermatozoide';
   D.reproducao = () => D.faixa(['ovulo','espermatozoide','fecundacao','gestacao'],true,'');
-  D.nomear = (k,n) => { N[k]=n; };
+  D.nomear = (k,n) => { N[k]=n; }; D.temNome = k => !!N[k];
 });

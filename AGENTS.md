@@ -24,6 +24,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Responda ao professo
 - `conteudo/desenhos.js`: desenhos SVG reutilizáveis em `api.D` (relógio, dinheiro, frações, malha, gráficos, sólidos, balança...).
 - `conteudo/ano1.js` … `ano5.js`: unidades de cada ano usando o **motor genérico**.
 - Português e Ciências: escreva **linhas de dados** nos padrões de `letras.js` (`api.POR`) e `comum.js` (`api.CIE`), não geradores soltos. Exemplo: `['gelo','O gelo é ___.','frio',['quente','seco'],'Frio diz como é o gelo.']`.
+- História e Geografia (1º ao 5º prontos): mesmas linhas de dados, com `api.HG.ano(N)` (`hg-comum.js`). Além dos padrões de `comum.js`, há linha do tempo, pares (antes e hoje), achar pela pista, certo ou errado, mapa (`D.mapa`), rosa dos ventos e quadra. Figuras em `epocas.js` (História) e `lugares.js` (Geografia); contornos em `mapas.js`. Item = `'figura:o nome'`. Não retrate pessoas reais, confira todo fato e data, use linguagem respeitosa e não opine sobre governos recentes.
 - Figura: só de `api.F` (`D.cie`). Nunca use emoji, figura repetida como enfeite nem figura que não mostre o que o texto diz. Se faltar uma, desenhe em `cenas.js` com os pincéis de `tracos.js` e **olhe o resultado** antes de usar.
 - Leia em voz alta uma amostra das frases de cada unidade antes de publicar: concordância, artigo (o/a) e duas respostas possíveis são os erros mais comuns.
 - `sw.js`: PWA (offline). Ao adicionar arquivo novo, inclua em `FILES` e suba o número do `CACHE`.
@@ -54,6 +55,7 @@ window.TRILHA_CONTEUDO.push(api => {
 ```bash
 npm i playwright   # se precisar
 node testes/fuzz.mjs                 # gera milhares de questões e confere respostas/opções (N=200 para mais)
+ANO=3 node testes/historia.mjs        # confere História (ou geografia.mjs); ANO de 1 a 5
 ANO=3 SHOTS=0 node testes/jogador.mjs          # joga todas as fases do 3º ano no PC e no celular
 UNID=tab3,div4 DEV=pc node testes/jogador.mjs  # só algumas unidades; prints em testes/prints/
 ```
