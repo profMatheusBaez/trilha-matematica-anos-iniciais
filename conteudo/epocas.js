@@ -202,7 +202,7 @@ window.TRILHA_CONTEUDO.push(api => {
     levantar_mao: sala()+em(66,6,.42,F.lousa)+gente('Ana',{x:42,y:44,s:1,b2:[[16,10],[16,-10]],semPernas:1})+rect(12,90,72,8,'#c99a6a',3),
     gritar_sala: sala()+em(66,6,.42,F.lousa)+gente('Léo',{x:40,y:44,s:1,boca:'o',b1:[[-22,18],[-14,6]],b2:[[22,18],[14,6]],semPernas:1})+rect(8,90,72,8,'#c99a6a',3)+lin('M66 50l10-6M68 60h12M66 70l10 6','#ef5350',4),
     riscar_parede: sala()+gente('Davi',{x:38,y:30,b2:[[18,24],[34,20]]})+lin('M76 24q8-14 14 0t14 0M80 46l24 10-20 8 24 10','#ef5350',4),
-    subir_mesa: sala()+gente('Caio',{x:58,y:12,s:.8,boca:'rindo'})+rect(18,76,84,8,'#c99a6a',3)+r0(26,84,7,26,'#a1663a')+r0(86,84,7,26,'#a1663a'),
+    subir_mesa: sala()+gente('Caio',{x:58,y:23,s:.67,boca:'rindo'})+rect(18,76,84,8,'#c99a6a',3)+r0(26,84,7,26,'#a1663a')+r0(86,84,7,26,'#a1663a'),
     trabalho_fora: null, lixo_no_lixo: fundo()+gente('Nina',{x:36,y:30,b2:[[20,30],[32,34]]})+em(62,34,.16,F.papel)+em(62,58,.5,F.lixeira_verde),
     crianca_estuda: sala()+gente('Nina',{x:60,y:32,s:1.05,b1:[[-16,36],[-6,48]],b2:[[16,36],[8,48]],semPernas:1})+rect(10,84,100,9,'#c99a6a',3)+em(40,66,.3,F.caderno)+r0(18,93,7,22,'#a1663a')+r0(95,93,7,22,'#a1663a'),
     votar: sala('#e8eaf6','#c5cae9')+gente('Mamãe',{x:34,y:26,s:1.02,b2:[[18,32],[34,28]]})+rect(66,60,44,48,'#cfd8dc',5)+r0(74,68,28,18,'#90caf9',2)+[0,1,2].map(i=>c0(78+i*10,96,3,'#546e7a')).join('')+r0(62,40,18,14,'#fff',1),
