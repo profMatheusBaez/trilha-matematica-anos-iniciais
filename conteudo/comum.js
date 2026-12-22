@@ -116,6 +116,7 @@ window.TRILHA_CONTEUDO.push(api => {
       if (o.mais&&rnd(0,2)===0) return o.mais(l);   // o.mais: outro gerador misturado (mapa, linha do tempo...)
       let x=pick(B);
       if (l===1) return q({p:pede(x),pic:fig(x.t),opts:outros(x,2).map(y=>Otxt(y.b)),ans:x.b,cls:'txt cie-txt',ok:def(x),dica:def(x),ajuda:x.e});
+      if (l===2&&/\d[hg]$/.test(id)) { const ops=falso(x.t,B.map(y=>y.t),3); return q({p:pede(x),opts:ops.map(t=>Ofig(t)),ans:x.b,cls:'figs',ok:def(x),dica:def(x)}); }   // História e Geografia: ideias não se reconhecem só pelo desenho
       if (l===2) { const ops=falso(x.t,B.map(y=>y.t),3); return q({p:`Qual figura mostra ${x.n}?`,opts:ops.map(t=>Ofig(t,false)),ans:x.b,cls:'figs',ok:def(x),dica:def(x)}); }
       if (l===3) { const v=rnd(0,1)===1; if (comTroca.length) x=pick(comTroca); const y=v?x:pick(comTroca.length?trocas(x):B.filter(z=>z!==x)); return q({p:`${diz(x,y)} Verdadeiro ou falso?`,pic:fig(x.t),opts:[Otxt('Verdadeiro'),Otxt('Falso')],ans:v?'Verdadeiro':'Falso',cls:'txt cie-txt',ok:def(x),dica:def(x)}); }
       return q({p:`${x.e} ${fala(x)}`,pic:fig(x.t),opts:outros(x,3).map(y=>Otxt(y.b)),ans:x.b,cls:'txt cie-txt',ok:def(x),dica:def(x)});
