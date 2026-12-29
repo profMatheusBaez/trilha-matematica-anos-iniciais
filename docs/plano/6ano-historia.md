@@ -11,8 +11,8 @@ A BNCC não divide a habilidade em lições nem dá ordem. **A divisão abaixo �
 
 | Unidade | Ideia única | Habilidade | Estado |
 |---|---|---|---|
-| 1. Linha do tempo | antes e depois, em ordem numa linha | EF02HI06, base da EF06HI01 | pronta para avaliar |
-| 2. Década e século | contar o tempo em grupos de 10 e de 100 anos | EF02HI07 e EF05HI08 | planejada |
+| 1. Linha do tempo | antes e depois, em ordem numa linha | EF02HI06, base da EF06HI01 | pronta; "gostei da trilha" (29/12/2026) |
+| 2. Década e século | contar o tempo em grupos de 10 e de 100 anos | EF02HI07 e EF05HI08 | pronta para avaliar |
 | 3. Mudou ou continuou? | continuidade e ruptura, na mesma rua | EF04HI01, EF06HI01 | planejada |
 | 4. Dividir a História | períodos são escolhas; outros povos contam de outro jeito | EF05HI08, EF06HI01 | planejada |
 
@@ -26,3 +26,12 @@ Sem ajuda (Brasil), Desafio (cinco datas). Questão errada volta uma vez no fim 
 
 Datas do Brasil: 1500 chegada de Cabral, 1822 Independência, 1888 Lei Áurea, 1889 República, 1960 inauguração de Brasília.
 A tela avisa que povos indígenas já viviam aqui antes de 1500. A rua e a Bia são inventadas; a rua é avisada na tela.
+
+## Unidade 2
+Três cores, um papel cada: branco = ano, laranja = década, azul = século. Dez quadradinhos formam a barra, dez barras
+formam o quadro de cem. Fases: Conheça, Faça igual (rua), Varie (rua, Bia e Brasil), Sem ajuda e Desafio (Brasil).
+Ficou de fora o número do século (século XX, século XXI): é outra ideia e pede uma lição própria, a combinar.
+
+## Fundo do mapa
+É a rua das lições mudando de 1920 a 2020, e o caminho das fases é a linha do tempo. Correção do Matheus: "que seja um
+fundo real, conectado ao tema a ser ensinado". Mudar o tema do módulo pede outro fundo.

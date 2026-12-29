@@ -60,7 +60,7 @@ footer.ok{background:#d9f7e3}footer.nao{background:#ffe7da}
 .uni{border-radius:20px;padding:clamp(8px,1.6vh,18px) clamp(10px,1.2vw,22px);background:#fff;box-shadow:0 4px 0 #c4dae8;font-weight:900;font-size:clamp(17px,min(1.5vw,2.8vh),27px);line-height:1.15;display:flex;gap:.6em;align-items:center}
 .uni b{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff}
 .uni small{display:block;font-size:max(18px,.7em);color:#4d6f88}
-.uni.breve{background:#e6f0f6;color:#4b6c84;box-shadow:none}.uni.breve b{background:#9db6c6}
+.uni{text-align:left}.uni.atual{box-shadow:0 0 0 5px var(--teal)}.uni.breve{background:#e6f0f6;color:#4b6c84;box-shadow:none}.uni.breve b{background:#9db6c6}
 @media(max-aspect-ratio:1/1){.unis{grid-template-columns:1fr 1fr}.uni b{display:none}.uni small{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.a,.risca,.pula,.some,.flash{animation-delay:0s!important;animation-duration:.01s!important}.mao,.pisca{animation:none}}
 </style></head><body>
@@ -190,7 +190,7 @@ function fila(itens, op = {}) {
 
 /* ================= estado ================= */
 const CHAVE = 'trilha-his6-v1';
-let P = { feitas: 0, livre: false }; try { P = { ...P, ...JSON.parse(localStorage.getItem(CHAVE) || '{}') }; } catch {}
+let P = { u: 0, f: [0, 0], livre: false }; try { const g = JSON.parse(localStorage.getItem(CHAVE) || '{}'); P = { ...P, ...g }; if (g.feitas && !g.f) P.f = [g.feitas, 0]; } catch {}
 const guarda = () => { try { localStorage.setItem(CHAVE, JSON.stringify(P)); } catch {} };
 let faseAtual = 0, passos = [], passo = 0, tempo = 0, livre = false, redesenha = null, pular = null, acertos = 0, total = 0;
 const dizer = (t, cl = '') => { $('#fala').textContent = t; pe.className = cl; };
@@ -318,15 +318,124 @@ const FASES = [
   { nome: 'Sem ajuda', treino: () => [G.qual(BRASIL, 'antes', { titulo: 'No Brasil, o que veio antes?' }), G.enc(BRASIL, 4, { ajuda: '' }), G.ord(BRASIL, 3, T), G.qual(BRASIL, 'depois', { titulo: 'No Brasil, o que veio depois?' }), G.int(BRASIL, 4), G.ord(BRASIL, 4, T)] },
   { nome: 'Desafio', treino: () => [G.int(BRASIL, 5), G.enc(BRASIL, 5, { ajuda: '' }), G.int(RUAS, 5), G.enc(BIA, 5, { ajuda: '' }), G.ord(BRASIL, 5, { ...T, fim: 'Você montou a linha do Brasil!' })] },
 ];
+
+/* ================= unidade 2: década e século ================= */
+// três cores, um papel cada: branco = ano, laranja = década, azul = século
+const cel = (x, y, c, cor, t = '', cl = '', d = 0) => `<g class="${cl}" style="--d:${d}s"><rect x="${x + 3}" y="${y + 3}" width="${c - 6}" height="${c - 6}" rx="${c * .12}" fill="${cor}"/>${t === '' ? '' : `<text x="${x + c / 2}" y="${y + c * .62}" text-anchor="middle" font-size="${c * .36}" font-weight="900" fill="#103765">${t}</text>`}</g>`;
+const bloco = (n, x, y, c, cor) => { let g = ''; const col = n === 100 ? 10 : 1, lin = n === 1 ? 1 : 10; for (let i = 0; i < col; i++) for (let j = 0; j < lin; j++) g += `<rect x="${x + i * c + 1.5}" y="${y + j * c + 1.5}" width="${c - 3}" height="${c - 3}" rx="${c * .12}" fill="${cor}"/>`; return g; };
+const giz = (t, x, y, f, cor = GIZ, cl = '', d = 0, anc = 'middle') => `<text class="${cl}" style="--d:${d}s" x="${x}" y="${y}" text-anchor="${anc}" font-size="${f}" font-weight="900" fill="${cor}">${t}</text>`;
+const folhinha = (ano, x, y, w, cl = '') => `<g class="${cl}"><rect x="${x}" y="${y}" width="${w}" height="${w * .86}" rx="22" fill="#fff"/><path d="M${x} ${y + w * .26}V${y + 22}q0 -22 22 -22H${x + w - 22}q22 0 22 22V${y + w * .26}Z" fill="#e2483d"/>${[.25, .75].map(k => `<rect x="${x + w * k - 11}" y="${y - 24}" width="22" height="60" rx="11" fill="#d5dde2" stroke="#7b8b97" stroke-width="4"/>`).join('')}<text x="${x + w / 2}" y="${y + w * .68}" text-anchor="middle" font-size="${w * .34}" font-weight="900" fill="#103765">${ano}</text></g>`;
+const FOTOS = [[0, 1923], [0, 1927], [1, 1954], [1, 1958], [4, 1973], [4, 1976], [2, 1992], [2, 1997], [3, 2021], [3, 2024]].map(([i, ano]) => ({ ano, svg: RUAS[i].svg }));
+const cent = [BRASIL[1], BRASIL[2], BRASIL[3], RUAS[0]];
+
+// os 10 anos em quadradinhos: fila no computador, duas filas no celular
+function dez(n, op = {}) {
+  const { W } = tam(), v = emPe(), c = v ? 146 : op.x0 ? 104 : 196, col = v || !op.x0 ? 5 : 10, x0 = op.x0 || (W - c * col) / 2, y0 = op.y; let g = '';
+  if (op.junta) g += `<rect class="${op.anima ? 'pula' : ''}" x="${x0 - 10}" y="${y0 - 10}" width="${c * col + 20}" height="${c * Math.ceil(10 / col) + 20}" rx="26" fill="${ANTES}"/>`;
+  for (let i = 0; i < 10; i++) { const x = x0 + (i % col) * c, y = y0 + (i / col | 0) * c, a = 2020 + i;
+    g += i < n ? op.ult ? `<rect x="${x + 3}" y="${y + 3}" width="${c - 6}" height="${c - 6}" rx="${c * .12}" fill="#fff"/><text x="${x + c / 2}" y="${y + c * .62}" text-anchor="middle" font-size="${c * .36}" font-weight="900" fill="#103765">202<tspan class="${op.anima ? 'a' : ''}" style="--d:${.3 + i * .15}s" fill="#d2460a">${i}</tspan></text>` : cel(x, y, c, '#fff', a, op.novo && i === n - 1 ? 'pula' : '') : `<rect x="${x + 6}" y="${y + 6}" width="${c - 12}" height="${c - 12}" rx="14" fill="none" stroke="#7fa893" stroke-width="5" stroke-dasharray="12 10"/>`; }
+  return g;
+}
+// toca para juntar; depois do 4º toque o resto vem em animação
+function juntar(op) {
+  let n = op.ini, roda = 0; base(true, op.titulo); const meu = passo;
+  const pinta = novo => { const { W, H } = tam(); palco.innerHTML = svg(`<g class="clica" ${bot('mais', op.dica)}><rect width="${W}" height="${H}" fill="#0000"/>${op.desenho(n, novo === true)}</g>`); };
+  const mais = () => { n++; nota(360 + n * 45, 0, .09); pinta(true); if (n >= 10) { clearInterval(roda); acerto(); libera(op.ok, 'ok'); } };
+  mostra(() => pinta(false)); dizer(op.dica); let toques = 0;
+  tocar(() => { if (n >= 10 || roda) return; mais(); if (++toques === 4) { dizer(''); roda = setInterval(() => (passo !== meu || $('#licao').hidden) ? clearInterval(roda) : mais(), 330); } });
+}
+const barras = (n, novo) => { const { W, H } = tam(), v = emPe(), c = v ? 62 : 56, x0 = v ? 70 : 770, y0 = v ? 470 : 80; let g = '';
+  for (let i = 0; i < 10; i++) g += i < n ? `<g class="${novo && i === n - 1 ? 'pula' : ''}">${bloco(10, x0 + i * c, y0, c, ANTES)}</g>` : `<rect x="${x0 + i * c + 4}" y="${y0 + 4}" width="${c - 8}" height="${c * 10 - 8}" rx="10" fill="none" stroke="#7fa893" stroke-width="4" stroke-dasharray="12 10"/>`;
+  return g; };
+
+// qual desenho é um ano, uma década ou um século?
+function qualBloco(pede, op = {}) {
+  const T = { 1: ['um ano', GIZ], 10: ['uma década', ANTES], 100: ['um século', DEPOIS] }, lista = mistura([1, 10, 100]); let marca = {};
+  base(true, `Qual desenho é ${T[pede][0]}?`);
+  const pinta = () => { const { W, H } = tam(), v = emPe(), c = v ? 30 : 46;
+    palco.innerHTML = svg(lista.map((n, i) => { const lw = v ? 700 : 500, lh = v ? 350 : 660, x = v ? 30 : 25 + i * 525, y = v ? 15 + i * 370 : 30, w = n === 100 ? c * 10 : c, h = n === 1 ? c : c * 10, m = marca[i];
+      return `<g class="${livre ? '' : 'clica'} ${m === 'x' ? 'treme' : ''}" ${bot(i, `${n} quadradinho${n > 1 ? 's' : ''}`)}><rect class="mold" x="${x}" y="${y}" width="${lw}" height="${lh}" rx="26" fill="#2b6e56" stroke="${m === 'v' ? '#35d07a' : m ? '#ef7a45' : '#7fa893'}" stroke-width="${m ? 12 : 5}"/>${bloco(n, x + (lw - w) / 2 - (livre && v ? 160 : 0), y + (lh - h) / 2 - (livre && !v ? 30 : 0), c, livre ? T[n][1] : GIZ)}${livre ? giz(n === 1 ? '1 ano' : n + ' anos', v ? x + lw - 170 : x + lw / 2, v ? y + lh / 2 + 20 : y + lh - 34, 62, T[n][1]) : ''}</g>`; }).join('')); };
+  mostra(pinta); dizer(op.ajuda ?? 'Cada quadradinho é 1 ano.');
+  tocar(t => { if (livre) return; const i = +t; if (lista[i] === pede) { marca = { [i]: 'v' }; livre = true; pinta(); acerto(); libera(pede === 1 ? 'Um quadradinho, um ano.' : pede === 10 ? 'Década: 10 anos.' : 'Século: 100 anos.', 'ok'); } else { marca = { [i]: 'x' }; pinta(); erro(); op.errou && op.errou(); dizer(`Este tem ${lista[i]} ${lista[i] > 1 ? 'anos' : 'ano'}. ${pede === 100 ? 'Século tem 100.' : pede === 10 ? 'Década tem 10.' : ''}`, 'nao'); } });
+}
+
+// de que década é a foto? troca o último número por 0
+function decadaDe(it, op = {}) {
+  const certo = Math.floor(it.ano / 10) * 10, lista = op.lista || mistura([certo, certo + 10, certo - 10]); let marca = {};
+  base(true, 'De que década é a foto?');
+  const pinta = () => { const { W, H } = tam(), v = emPe(), w = v ? 560 : 640, h = alturaFoto(w, { nome: !!it.nome }), x = v ? 100 : 60, y = v ? 20 : (H - h) / 2, a = String(it.ano);
+    let s = foto(it, x, y, w);
+    if (livre) s += v ? giz(`${a.slice(0, 3)}<tspan fill="${ANTES}">0</tspan>`, 380, 800, 190, GIZ, 'pula') + giz(`década de ${certo}`, 380, 940, 78, ANTES, 'a', .4) : giz(`${a.slice(0, 3)}<tspan fill="${ANTES}">0</tspan>`, 1130, 370, 230, GIZ, 'pula') + giz(`década de ${certo}`, 1130, 510, 88, ANTES, 'a', .4);
+    else lista.forEach((d, i) => { const bw = v ? 230 : 640, bh = v ? 250 : 180, bx = v ? 15 + i * 250 : 820, by = v ? 720 : 60 + i * 205, m = marca[i]; s += `<g class="clica${m ? ' treme' : ''}" ${bot(i, 'Década de ' + d)}><rect class="mold" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="26" fill="#fff" stroke="${m ? '#ef7a45' : '#c9d8e2'}" stroke-width="${m ? 12 : 5}"/><text x="${bx + bw / 2}" y="${by + bh / 2 + 32}" text-anchor="middle" font-size="${v ? 88 : 100}" font-weight="900" fill="#103765">${d}</text></g>${op.mao && d === certo ? mao(bx + bw * .6, by + bh * .5, 1.1) : ''}`; });
+    palco.innerHTML = svg(s); };
+  mostra(pinta); dizer(op.ajuda ?? '');
+  tocar(t => { if (livre) return; const i = +t; if (lista[i] === certo) { livre = true; pinta(); acerto(); libera(`De ${certo} a ${certo + 9}.`, 'ok'); } else { marca = { [i]: 'x' }; pinta(); erro(); op.errou && op.errou(); dizer(`Troque o último número de ${it.ano} por 0.`, 'nao'); } });
+}
+
+// linha com saltos iguais
+const arcos = (xs, y0, cor, anim) => xs.slice(1).map((x, i) => { const a = xs[i], d = i * .45; return `<path class="${anim ? 'risca' : ''}" style="--d:${d}s;--t:.4s" pathLength="1" d="M${a} ${y0 - 26}Q${(a + x) / 2} ${y0 - 132} ${x} ${y0 - 26}" fill="none" stroke="${cor}" stroke-width="12" stroke-linecap="round"/>`; }).join('');
+const eixo = (y0, W) => `<path d="M14 ${y0}H${W - 20}M${W - 54} ${y0 - 30}L${W - 18} ${y0}L${W - 54} ${y0 + 30}" fill="none" stroke="${GIZ}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" filter="url(#po)"/>`;
+function saltar(it, k, un, op = {}) {
+  const cor = un === 10 ? ANTES : DEPOIS, nome = un === 10 ? (Math.abs(k) > 1 ? 'décadas' : 'década') : (Math.abs(k) > 1 ? 'séculos' : 'século');
+  const N = 5, a0 = k > 0 ? 0 : -k, b0 = k > 0 ? N - 1 - k : N - 1, cabe = Math.min(b0, Math.max(a0, N - 1 - Math.floor((2039 - it.ano) / un))), // sem anos lá no futuro
+    ini = cabe + (Math.random() * (b0 - cabe + 1) | 0), anos = [...Array(N)].map((_, i) => it.ano + (i - ini) * un), alvo = ini + k; let ruim = -1;
+  base(true, `Ande ${Math.abs(k)} ${nome} para ${k > 0 ? 'a frente' : 'trás'}.`);
+  const pinta = novo => { const { W, H } = tam(), v = emPe(), y0 = v ? 800 : 560, X = i => (i + .5) * (W - 60) / N, w = v ? 560 : 390, h = alturaFoto(w, { nome: !!it.nome }), x = Math.max(8, Math.min(W - w - 8, X(ini) - w / 2)), y = y0 - 150 - h;
+    let s = eixo(y0, W) + `<path d="M${X(ini)} ${y0}V${y0 - 154}" stroke="${GIZ}" stroke-width="8"/>` + foto(it, x, y, w);
+    if (livre) { const xs = []; for (let i = ini; i !== alvo + Math.sign(k); i += Math.sign(k)) xs.push(X(i)); s += arcos(xs, y0, cor, novo === true); }
+    anos.forEach((a, i) => { const eu = i === ini, ok = livre && i === alvo; s += `<g class="${eu || livre ? '' : 'clica'}${ruim === i ? ' treme' : ''}" ${eu ? '' : bot(i, a)}><rect x="${X(i) - 70}" y="${y0 - 50}" width="140" height="160" fill="#0000"/><circle cx="${X(i)}" cy="${y0}" r="${eu ? 22 : 40}" fill="${eu ? GIZ : ok ? '#35d07a' : ruim === i ? '#ef7a45' : '#ffc83d'}"/>${giz(a, X(i), y0 + 100, v ? 50 : 66, ok ? '#7df0ab' : GIZ)}</g>`; });
+    if (op.mao && !livre) s += `<g transform="translate(${X(alvo)} ${y0 - 26}) scale(1 -1)">${mao(0, 0, .95)}</g>`;
+    palco.innerHTML = svg(s); };
+  mostra(pinta); dizer(op.ajuda ?? (un === 10 ? 'Década: 10 anos.' : 'Século: 100 anos.'));
+  tocar(t => { if (livre) return; const i = +t; if (i === alvo) { livre = true; ruim = -1; pinta(true); acerto(); libera(`${it.ano} ${k > 0 ? '+' : '−'} ${Math.abs(k) * un} = ${anos[alvo]}.`, 'ok'); } else { ruim = i; pinta(); erro(); op.errou && op.errou(); const n = Math.abs(i - ini); dizer((i - ini) * k < 0 ? `${k > 0 ? 'Para a frente, o ano aumenta' : 'Para trás, o ano diminui'}.` : `Até ${anos[i]} ${n > 1 ? 'são' : 'é'} ${n} ${un === 10 ? (n > 1 ? 'décadas' : 'década') : (n > 1 ? 'séculos' : 'século')}.`, 'nao'); } });
+}
+// quantas décadas entre duas fotos?
+function quantas(a, b, op = {}) {
+  const n = (b.ano - a.ano) / 10, lista = mistura([n, n + 1, n - 1]); let ruim = -1; base(true, 'Quantas décadas se passaram?');
+  const pinta = novo => { const { W, H } = tam(), v = emPe(), y0 = v ? 640 : 560, x1 = v ? 190 : 270, x2 = v ? 540 : 1290, w = v ? 340 : 430, h = alturaFoto(w), y = y0 - 150 - h, xs = [...Array(n + 1)].map((_, i) => x1 + (x2 - x1) * i / n);
+    let s = eixo(y0, W) + [[a, x1], [b, x2]].map(([f, x]) => `<path d="M${x} ${y0}V${y0 - 154}" stroke="${GIZ}" stroke-width="8"/><circle cx="${x}" cy="${y0}" r="22" fill="${GIZ}"/>` + foto(f, x - w / 2, y, w)).join('');
+    xs.slice(1, -1).forEach((x, i) => s += `<circle cx="${x}" cy="${y0}" r="15" fill="${ANTES}"/>${livre || !op.dificil ? giz(a.ano + 10 * (i + 1), x, y0 + 80, v ? 42 : 54, ANTES) : ''}`);
+    if (livre) s += arcos(xs, y0, ANTES, novo === true) + (v ? giz(`${n} décadas`, 380, 900, 110, ANTES, 'a', .3) : giz(`${n} décadas`, 780, 330, 92, ANTES, 'a', .3));
+    else lista.forEach((q, i) => { const x = v ? 150 + i * 230 : 620 + i * 160, yb = v ? 900 : 300, R = v ? 92 : 68; s += `<g class="clica${ruim === i ? ' treme' : ''}" ${bot(i, `${q}`)}><circle class="mold" cx="${x}" cy="${yb}" r="${R}" fill="#fff" stroke="${ruim === i ? '#ef7a45' : '#c9d8e2'}" stroke-width="${ruim === i ? 12 : 5}"/><text x="${x}" y="${yb + R * .4}" text-anchor="middle" font-size="${R * 1.15}" font-weight="900" fill="#103765">${q}</text></g>`; });
+    palco.innerHTML = svg(s); };
+  mostra(pinta); dizer(op.ajuda ?? 'Conte os saltos de 10 anos.');
+  tocar(t => { if (livre) return; const i = +t; if (lista[i] === n) { livre = true; pinta(true); acerto(); libera(`${n * 10} anos são ${n} décadas.`, 'ok'); } else { ruim = i; pinta(); erro(); op.errou && op.errou(); dizer(`Conte de 10 em 10: ${a.ano}, ${a.ano + 10}...`, 'nao'); } });
+}
+const DEC = [
+  () => juntar({ ini: 1, titulo: 'Faça os anos passarem.', dica: 'Toque no calendário.', ok: 'Passaram 10 anos.', desenho: (n, novo) => { const { H } = tam(), v = emPe(); return folhinha(2019 + n, v ? 170 : 40, v ? 90 : 150, v ? 420 : 430, novo ? 'pula' : '') + (n < 10 ? mao(v ? 440 : 330, v ? 400 : 420, 1.3) : '') + dez(n, { y: v ? 640 : 270, x0: v ? 15 : 520, novo }); } }),
+  () => { base(true, '10 anos juntos formam uma década.'); mostra(p => { const { W } = tam(), v = emPe(); palco.innerHTML = svg(dez(10, { y: v ? 330 : 34, junta: true, anima: p === true }) + giz('década', W / 2, v ? 860 : 560, v ? 170 : 150, ANTES, 'a', .7) + giz('10 anos', W / 2, v ? 980 : 670, 84, GIZ, 'a', 1.4)); }); anima(2.2, () => libera()); },
+  () => { base(true, 'Só o último número muda.'); mostra(p => { const { W } = tam(), v = emPe(); palco.innerHTML = svg(dez(10, { y: v ? 330 : 34, junta: true, ult: true, anima: p === true }) + giz('década de 2020', W / 2, v ? 860 : 590, v ? 94 : 130, ANTES, 'a', 2)); }); anima(2.8, () => libera('De 2020 a 2029.')); },
+  () => decadaDe({ ...RUAS[1], ano: 1954 }, { lista: [1940, 1950, 1960], ajuda: 'Troque o último número por 0.' }),
+  () => juntar({ ini: 1, titulo: 'Agora junte as décadas.', dica: 'Toque no quadro.', ok: '10 décadas: 100 anos.', desenho: (n, novo) => { const v = emPe(); return barras(n, novo) + giz(n * 10, v ? 380 : 390, v ? 260 : 360, v ? 230 : 270, ANTES, novo ? 'pula' : '') + giz('anos', v ? 380 : 390, v ? 370 : 480, 100, GIZ) + (n < 10 ? mao(v ? 190 + n * 40 : 860 + n * 30, v ? 700 : 330, 1.3) : ''); } }),
+  () => { base(true, '10 décadas juntas formam um século.'); mostra(() => { const v = emPe(), c = v ? 62 : 60; palco.innerHTML = svg(`<g class="a">${bloco(100, v ? 70 : 90, v ? 60 : 60, c, DEPOIS)}</g>` + giz('século', v ? 380 : 1150, v ? 880 : 370, 200, DEPOIS, 'a', .8) + giz('100 anos', v ? 380 : 1150, v ? 1010 : 500, 100, GIZ, 'a', 1.6)); }); anima(2.4, () => libera()); },
+  () => { base(true, 'Compare os tamanhos.'); mostra(() => { const v = emPe(), c = v ? 48 : 50; palco.innerHTML = svg(v ? bloco(1, 60, 560, c, GIZ) + giz('ano', 85, 700, 58, GIZ) + bloco(10, 160, 110, c, ANTES) + giz('década', 180, 780, 58, ANTES) + bloco(100, 255, 110, c, DEPOIS) + giz('século', 505, 700, 90, DEPOIS) : bloco(1, 210, 520, c, GIZ) + giz('ano', 235, 660, 84, GIZ) + bloco(10, 560, 70, c, ANTES) + giz('década', 585, 660, 84, ANTES) + bloco(100, 920, 70, c, DEPOIS) + giz('século', 1170, 660, 84, DEPOIS)); }); libera('Ano, década e século.'); },
+  () => qualBloco(100),
+  () => saltar(RUAS[1], 1, 10, { mao: true }),
+  () => saltar(RUAS[0], 1, 100, { mao: true }),
+  () => { base(true, 'Você já sabe contar em décadas e séculos!'); mostra(() => { const { W } = tam(), v = emPe(), x = v ? [60, 700] : [130, 1430], y0 = v ? 720 : 560, w = v ? 350 : 460, h = alturaFoto(w), xs = [...Array(11)].map((_, i) => x[0] + (x[1] - x[0]) * i / 10); palco.innerHTML = svg(eixo(y0, W) + foto(RUAS[0], v ? 10 : 20, y0 - 130 - h, w) + foto(RUAS[3], v ? 400 : 1090, y0 - 130 - h, w) + arcos(xs, y0, ANTES, true) + giz('1 século', W / 2, v ? 880 : 300, v ? 120 : 110, DEPOIS)); }); acerto(); libera('Fase completa!', 'ok'); },
+];
+const um = l => l[Math.random() * l.length | 0];
+const TD = (b, op = {}) => { const it = um(b); return x => decadaDe(it, { ...op, ...x }); }, TS = (b, ks, un, op = {}) => { const it = um(b), k = um(ks); return x => saltar(it, k, un, { ...op, ...x }); }, TQ = (op = {}) => { const [i, j] = um([[0, 1], [1, 4], [4, 2], [1, 2], [2, 3]]); return x => quantas(RUAS[i], RUAS[j], { ...op, ...x }); }, TB = (n, op = {}) => x => qualBloco(n, { ...op, ...x });
+const FASES2 = [
+  { passos: () => DEC.map(f => () => f()) },
+  { treino: () => [TB(10), TD(FOTOS.slice(0, 5), { mao: true, ajuda: 'Troque o último número por 0.' }), TS(RUAS.slice(1, 3), [1], 10, { mao: true }), TD(FOTOS.slice(5), { ajuda: 'Troque o último número por 0.' }), TB(100), TS(RUAS.slice(0, 2), [2, 3], 10)] },
+  { treino: () => [TQ(), TS(RUAS.slice(1), [-1, -2], 10), TD(BIA.slice(1)), TS(cent, [1], 100), TQ()] },
+  { treino: () => [TD(BRASIL.slice(1, 4), {}), TS(BRASIL.slice(1), [-1], 100, { ajuda: '' }), TQ({ ajuda: '', dificil: true }), TS([BRASIL[0]], [2, 3, 4], 100, { ajuda: '' }), TD(FOTOS)] },
+  { treino: () => [TS(BRASIL.slice(1), [2, 3, -2], 10, { ajuda: '' }), TD(BRASIL.slice(1, 4)), TS(BRASIL.slice(1), [-2, -3], 100, { ajuda: '' }), TQ({ ajuda: '', dificil: true }), TB(um([10, 100]), { ajuda: '' })] },
+].map((f, i) => ({ ...f, nome: FASES[i].nome }));
+const TRILHA = [
+  { fases: FASES, banco: k => k === 1 ? RUAS : k === 2 ? BIA : BRASIL, msg: { 3: 'Povos indígenas já viviam aqui antes de 1500.', 4: 'Você terminou a unidade 1!' } },
+  { fases: FASES2, banco: k => k < 3 ? RUAS : BRASIL, msg: { 4: 'Você terminou a unidade 2!' } },
+];
 function abre(k) {
   faseAtual = k; $('#mapa').hidden = true; $('#licao').hidden = false; acertos = 0;
-  const f = FASES[k];
+  const un = TRILHA[P.u], f = un.fases[k];
   if (f.passos) passos = f.passos();
   else { // questão errada volta no fim da fila, uma vez
     passos = []; const q = f.treino(); total = q.length;
     const faz = (g, rev) => () => { let errou = false; g({ errou: () => { if (!errou && !rev) passos.splice(-1, 0, faz(g, true)); errou = true; } }); };
     passos = q.map(g => faz(g, false));
-    passos.push(() => { base(true, 'Fase completa!'); const b = k === 1 ? RUAS : k === 2 ? BIA : BRASIL; mostra(() => palco.innerHTML = svg(fila([...b].sort((x, y) => x.ano - y.ano)))); acerto(); libera(k === 3 ? 'Povos indígenas já viviam aqui antes de 1500.' : k === 4 ? 'Você terminou a unidade 1!' : 'Muito bem!', 'ok'); });
+    passos.push(() => { base(true, 'Fase completa!'); const b = un.banco(k); mostra(() => palco.innerHTML = svg(fila([...b].sort((x, y) => x.ano - y.ano)))); acerto(); libera(un.msg[k] || 'Muito bem!', 'ok'); });
   }
   ir(0);
 }
@@ -337,7 +446,7 @@ function ir(n) {
   $('#barra i').style.width = passo / (passos.length - 1) * 100 + '%';
   passos[passo]();
 }
-const avanca = () => { if (!livre) return; if (passo === passos.length - 1) { P.feitas = Math.max(P.feitas, faseAtual + 1); guarda(); mapa(); } else ir(passo + 1); };
+const avanca = () => { if (!livre) return; if (passo === passos.length - 1) { P.f[P.u] = Math.max(P.f[P.u], faseAtual + 1); guarda(); mapa(); } else ir(passo + 1); };
 palco.addEventListener('click', () => { if (pular && !livre) pular(); });
 vai.onclick = avanca; $('#volta').onclick = () => ir(passo - 1); $('#rever').onclick = () => ir(passo); $('#sai').onclick = () => mapa();
 $('#som').onclick = () => { mudo = !mudo; $('#ondas').style.opacity = mudo ? 0 : 1; };
@@ -345,21 +454,38 @@ addEventListener('keydown', e => { if ($('#licao').hidden) return; if (e.key ===
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => $('#licao').hidden ? mapa() : redesenha && redesenha(false), 150); });
 
 /* ================= mapa da trilha ================= */
-const UNIDADES = [['Linha do tempo', ''], ['Década e século', 'Em breve'], ['Mudou ou continuou?', 'Em breve'], ['Dividir a História', 'Em breve']];
+const UNIDADES = [['Linha do tempo', ''], ['Década e século', ''], ['Mudou ou continuou?', 'Em breve'], ['Dividir a História', 'Em breve']];
 const ICONE = { ok: '<path d="M-26 2L-8 20L28 -18" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>', vai: '<path d="M-15 -26L28 0L-15 26Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>', nao: '<rect x="-22" y="-6" width="44" height="34" rx="7" fill="#fff"/><path d="M-13 -6V-16a13 13 0 0 1 26 0V-6" fill="none" stroke="#fff" stroke-width="8"/>' };
+// O fundo do mapa é a rua da lição, uma época por fase. O caminho das fases é a própria linha do tempo.
+const EPOCAS = [{ casa: 0, chao: 0, arv: .2, carro: 'carroca', poste: 0 }, { casa: 1, chao: 1, arv: .5, carro: 'anos50' }, { casa: 1, chao: 2, arv: .66, carro: 'anos70', antena: 1 }, { casa: 2, chao: 2, arv: .82, carro: 'anos90' }, { casa: 3, chao: 3, arv: .98, carro: 'atual', poste: 3 }];
+const longe = (W, y, h) => `<rect width="${W}" height="${y}" fill="url(#ceu)"/><g transform="translate(0 ${y - h}) scale(${W / 800} ${h / 260})"><path d="M0 170L110 54L190 126L300 10L430 140L540 50L660 146L740 90L800 140V260H0Z" fill="#8fb7a6"/><path d="M0 200Q160 140 330 190T800 170V260H0Z" fill="#a9cf8f"/></g>`;
+const predios = (e, s, x, y) => `<g transform="translate(${x} ${y}) scale(${s}) translate(-400 -404)"><g transform="translate(-112 0)">${IGREJA}</g>${CASA[e.casa](e.antena)}${e.poste == null ? '' : `<g transform="translate(-24 0)">${POSTE[e.poste]()}</g>`}<g transform="translate(66 -8)">${arvore(e.arv)}</g></g>`;
+const chao = (e, x, y, w, h, vw) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 400 ${vw} 128" preserveAspectRatio="none">${CHAO[e.chao]()}</svg>`;
+const tempoCor = (W, H, pe) => `<linearGradient id="tc" ${pe ? 'x2="0" y2="1"' : ''}><stop stop-color="#b98a4a"/><stop offset=".17" stop-color="#b98a4a"/><stop offset=".25" stop-color="#8a8a8a"/><stop offset=".36" stop-color="#8a8a8a"/><stop offset=".46" stop-color="#8a8a8a" stop-opacity="0"/></linearGradient><rect width="${W}" height="${H}" fill="url(#tc)" style="mix-blend-mode:color"/>`;
+function cenaDeitada(W, H) {
+  const y = H * .47, s = y / 415, p = W / 5, ny = H * .69, pts = EPOCAS.map((_, i) => [p * (i + .5), ny]);
+  return { pts, fundo: longe(W, y + 4, y * .72) + EPOCAS.map((e, i) => chao(e, i * p, y - 2, p + 1, H - y + 2, 330)).join('') + EPOCAS.map((e, i) => predios(e, s, p * (i + .5), y + 3)).join('')
+    + EPOCAS.map((e, i) => `<g transform="translate(${p * (i + .5) + p * .34} ${y + 62}) scale(${s * .62}) translate(-440 -528)">${VEICULO[e.carro]}</g>`).join('') + tempoCor(W, H)
+    + `<path d="M20 ${ny}H${W - 24}M${W - 62} ${ny - 32}L${W - 22} ${ny}L${W - 62} ${ny + 32}" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>` };
+}
+function cenaEmPe(W, H) {
+  const h = H / 5, c = 200, pts = EPOCAS.map((_, i) => [c / 2, h * (i + .5)]), s = h / 400;
+  return { pts, fundo: EPOCAS.map((e, i) => `<svg x="0" y="${h * i}" width="${W}" height="${h + 1}" viewBox="0 0 ${W} ${h}">${longe(W, h * .72, h * .5)}${chao(e, 0, h * .7, W, h * .3 + 2, 640)}${predios(e, s * (i === 4 ? .7 : .92), W * .71, h * .74)}<g transform="translate(${W * .6} ${h * .97}) scale(${s * .5}) translate(-440 -528)">${VEICULO[e.carro]}</g></svg>`).join('') + tempoCor(W, H, 1)
+    + `<path d="M${c / 2} 16V${H - 18}M${c / 2 - 28} ${H - 48}L${c / 2} ${H - 16}L${c / 2 + 28} ${H - 48}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>` };
+}
 function mapa() {
   clearTimeout(tempo); $('#licao').hidden = true; const m = $('#mapa'); m.hidden = false;
-  const abre1 = Math.min(P.feitas, 4);
-  m.innerHTML = `<h1><span><small>História · 6º ano</small>O tempo na História</span><button class="ic" id="prof" aria-label="${P.livre ? 'Fases liberadas' : 'Professor: liberar todas as fases'}" aria-pressed="${P.livre}" style="width:auto;padding:0 16px;font-size:18px;font-weight:900;${P.livre ? 'background:#d9f7e3' : ''}">${P.livre ? 'Tudo liberado' : 'Sou professor'}</button></h1><div class="vista"></div><div class="unis">${UNIDADES.map(([n, s], i) => `<div class="uni ${s ? 'breve' : ''}"><b>${i + 1}</b><span>${n}<small>${s || `${P.feitas} de 5 fases`}</small></span></div>`).join('')}</div>`;
+  const feitas = P.f[P.u], abre1 = Math.min(feitas, 4), podeU = i => TRILHA[i] && (P.livre || !i || P.f[i - 1] >= 5);
+  m.innerHTML = `<h1><span><small>História · 6º ano</small>O tempo na História</span><button class="ic" id="prof" aria-label="${P.livre ? 'Fases liberadas' : 'Professor: liberar todas as fases'}" aria-pressed="${P.livre}" style="width:auto;padding:0 16px;font-size:18px;font-weight:900;${P.livre ? 'background:#d9f7e3' : ''}">${P.livre ? 'Tudo liberado' : 'Sou professor'}</button></h1><div class="vista"></div><div class="unis">${UNIDADES.map(([n, s], i) => `<button class="uni ${podeU(i) ? '' : 'breve'} ${i === P.u ? 'atual' : ''}" data-u="${i}" ${podeU(i) ? '' : 'disabled'} ${i === P.u ? 'aria-current="true"' : ''}><b>${i + 1}</b><span>${n}<small>${s || `${P.f[i]} de 5 fases`}</small></span></button>`).join('')}</div>`;
   const cx = m.querySelector('.vista'), v = cx.clientHeight > cx.clientWidth, W = v ? 760 : 1600, H = Math.max(v ? 1080 : 480, W * cx.clientHeight / cx.clientWidth);
-  const pts = FASES.map((_, i) => v ? [[190, 570, 190, 570, 380][i], H * (.115 + i * .185)] : [160 + i * 320, H * (i % 2 ? .66 : .36)]);
-  const cam = 'M' + pts.map((p, i) => i ? (v ? `C${pts[i - 1][0]} ${(pts[i - 1][1] + p[1]) / 2} ${p[0]} ${(pts[i - 1][1] + p[1]) / 2} ${p[0]} ${p[1]}` : `C${(pts[i - 1][0] + p[0]) / 2} ${pts[i - 1][1]} ${(pts[i - 1][0] + p[0]) / 2} ${p[1]} ${p[0]} ${p[1]}`) : p.join(' ')).join('');
-  cx.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="url(#ceu)"/><path d="M0 ${H * .5}L${W * .16} ${H * .28}L${W * .3} ${H * .46}L${W * .5} ${H * .2}L${W * .72} ${H * .46}L${W * .86} ${H * .3}L${W} ${H * .46}V${H}H0Z" fill="#9cc6b4"/><path d="M0 ${H * .62}Q${W * .3} ${H * .46} ${W * .6} ${H * .58}T${W} ${H * .54}V${H}H0Z" fill="#a9cf8f"/><path d="${cam}" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round"/><path d="${cam}" fill="none" stroke="#e3b878" stroke-width="28" stroke-linecap="round"/>
-${pts.map(([x, y], i) => { const feita = i < P.feitas, da = P.livre || i <= P.feitas, cor = feita ? '#35b56a' : da ? '#0097a7' : '#8fa6b5', r = i === abre1 && !feita ? 82 : 72; return `<g class="no ${da ? '' : 'fechado'}" ${da ? bot(i, `Fase ${i + 1}: ${FASES[i].nome}`) : ''} transform="translate(${x} ${y})">${i === abre1 && !feita ? `<circle class="pisca" r="${r + 18}" fill="none" stroke="#ffc83d" stroke-width="13"/>` : ''}<circle r="${r}" cy="9" fill="#00000033"/><circle r="${r}" fill="${cor}" stroke="#fff" stroke-width="10"/><g transform="scale(1.35)">${ICONE[feita ? 'ok' : da ? 'vai' : 'nao']}</g><g transform="translate(0 ${r + 50})"><rect x="-128" y="-30" width="256" height="62" rx="31" fill="#fff"/><text y="17" text-anchor="middle" font-size="42" font-weight="900" fill="#103765">${FASES[i].nome}</text></g></g>`; }).join('')}</svg>`;
+  const { fundo, pts } = v ? cenaEmPe(W, H) : cenaDeitada(W, H);
+  cx.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${fundo}
+${pts.map(([x, y], i) => { const feita = i < feitas, da = P.livre || i <= feitas, cor = feita ? '#35b56a' : da ? '#0097a7' : '#8fa6b5', r = 70; return `<g class="no ${da ? '' : 'fechado'}" ${da ? bot(i, `Fase ${i + 1}: ${FASES[i].nome}`) : ''} transform="translate(${x} ${y})">${i === abre1 && !feita ? `<circle class="pisca" r="${r + 18}" fill="none" stroke="#ffc83d" stroke-width="13"/>` : ''}${v ? '<rect x="0" y="-60" width="364" height="130" fill="#0000"/>' : ''}<circle r="${r}" cy="9" fill="#00000033"/><circle r="${r}" fill="${cor}" stroke="#fff" stroke-width="10"/><g transform="scale(1.35)">${ICONE[feita ? 'ok' : da ? 'vai' : 'nao']}</g><g transform="${v ? 'translate(236 40)' : `translate(0 ${r + 50})`}"><rect x="-128" y="-30" width="256" height="62" rx="31" fill="#fff"/><text y="17" text-anchor="middle" font-size="42" font-weight="900" fill="#103765">${FASES[i].nome}</text></g></g>`; }).join('')}</svg>`;
   cx.onclick = cx.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest('[data-t]'); if (b) { nota(520); abre(+b.dataset.t); } };
+  m.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { P.u = +b.dataset.u; guarda(); nota(520); mapa(); });
   m.querySelector('#prof').onclick = () => { P.livre = !P.livre; guarda(); mapa(); };
 }
-window.__licao = { ir, abre, mapa, estado: () => ({ fase: faseAtual, passo, livre, total: passos.length, feitas: P.feitas, titulo: $('#titulo').textContent }) };
+window.__licao = { ir, abre, unidade: u => { P.u = u; mapa(); }, mapa, estado: () => ({ fase: faseAtual, passo, livre, total: passos.length, feitas: P.f, titulo: $('#titulo').textContent }) };
 mapa(); document.fonts && document.fonts.ready.then(() => $('#licao').hidden && mapa());
 }
 </script></body></html>
