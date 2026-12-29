@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>O tempo na História</title>
+<meta name="claude:search" content="Trilha interativa de História do 6º ano, em português, no estilo Duolingo. Primeira unidade: a linha do tempo. O aluno faz uma rua mudar com o tempo, põe as fotos em ordem em um varal e vê o varal virar uma linha do tempo no quadro. Depois treina com a vida da Bia e com a História do Brasil.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONTES*/
+:root{color-scheme:light;--tinta:#103765;--teal:#0097a7;--antes:#ff9d2e;--depois:#6cc6ff;--giz:#f6f4ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:700;color:var(--tinta);background:linear-gradient(160deg,#f4fbff,#dff2fb);height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:5px solid #ffc83d;outline-offset:3px}
+[hidden]{display:none!important}
+/* ---- lição ---- */
+#licao{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:clamp(10px,1.4vw,20px);padding:min(2.4vh,24px) clamp(12px,4vw,72px) 0}
+#barra{flex:1;height:18px;border-radius:18px;background:#cfe2ee;overflow:hidden}#barra i{display:block;height:100%;width:0;border-radius:18px;background:var(--teal);transition:width .5s}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:0 3px 0 #bdd4e3;display:grid;place-items:center;padding:0}
+.ic svg{width:24px;height:24px;fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:0;padding:min(1.8vh,18px) clamp(14px,4vw,72px) min(1.6vh,16px);font-weight:900;font-size:clamp(25px,min(3.3vw,5.6vh),60px);line-height:1.12;display:flex;align-items:center;min-height:2.1em}
+#palco{flex:1;min-height:0;margin:0 clamp(10px,4vw,72px);border-radius:26px;background:#eaf6fd;box-shadow:0 5px 0 #c4dae8;overflow:hidden;position:relative}
+#palco.quadro{background:#1f5a45;border:clamp(7px,.8vw,14px) solid #a8713d;box-shadow:0 5px 0 #7d5128}
+#palco>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+footer{min-height:clamp(84px,12.5vh,130px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(12px,4vw,72px) calc(12px + env(safe-area-inset-bottom))}
+#fala{font-size:clamp(17px,min(1.7vw,3vh),30px);font-weight:900;line-height:1.2}
+.ok #fala{color:#127a3e}.nao #fala{color:#b4380a}
+footer.ok{background:#d9f7e3}footer.nao{background:#ffe7da}
+.bt{flex:none;min-height:56px;padding:0 clamp(20px,2.6vw,48px);border-radius:18px;background:var(--teal);color:#fff;font-weight:900;font-size:clamp(18px,1.4vw,26px);box-shadow:0 5px 0 #00707c}
+.bt:active{transform:translateY(4px);box-shadow:0 1px 0 #00707c}
+#volta{background:#fff;color:var(--teal);box-shadow:0 4px 0 #bdd4e3;padding:0 18px}
+.lados{display:flex;gap:12px;flex:none}
+/* animação: atraso em --d; "pronto" pula para o fim */
+.a{animation:surge .45s both;animation-delay:var(--d,0s)}
+.risca{stroke-dasharray:1;animation:risca var(--t,.9s) linear both;animation-delay:var(--d,0s)}
+.pula{transform-box:fill-box;transform-origin:center;animation:pula .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+.some{animation:some .6s both;animation-delay:var(--d,0s)}
+.flash{animation:some .6s ease-out both}
+.pisca{animation:pisca 1s ease-in-out infinite}
+.treme{transform-box:fill-box;animation:treme .4s}
+.clica{cursor:pointer}.clica:hover .mold{stroke:#ffc83d}
+.mao{pointer-events:none;animation:toca 1.1s ease-in-out infinite}
+@keyframes surge{from{opacity:0}}@keyframes some{to{opacity:0}}
+@keyframes pula{from{opacity:0;transform:scale(.3)}}
+@keyframes risca{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes pisca{50%{opacity:.68}}@keyframes toca{50%{transform:translate(8px,10px)}}
+@keyframes treme{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+.pronto .a,.pronto .risca,.pronto .pula,.pronto .some{animation-delay:0s;animation-duration:.01s}
+@media(max-width:600px){footer{gap:10px}.lados{gap:8px}h1{min-height:2.4em}#volta{padding:0 14px}}
+/* ---- mapa ---- */
+#mapa{height:100%;overflow:auto;padding:clamp(12px,2.6vh,30px) clamp(12px,4vw,72px);display:grid;gap:clamp(12px,2.2vh,24px);grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+#mapa h1{padding:0;min-height:0;justify-content:space-between;gap:16px}#mapa h1 small{font-size:max(18px,.5em);color:#3d6a8c;display:block;font-weight:900}
+.vista{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 6px 0 #b9d3e2;min-height:0;background:#a9dcf8}
+.vista>svg{position:absolute;inset:0;width:100%;height:100%}
+.no{font-weight:900;cursor:pointer}
+.no.fechado{cursor:default}
+.unis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,22px)}
+.uni{border-radius:20px;padding:clamp(8px,1.6vh,18px) clamp(10px,1.2vw,22px);background:#fff;box-shadow:0 4px 0 #c4dae8;font-weight:900;font-size:clamp(17px,min(1.5vw,2.8vh),27px);line-height:1.15;display:flex;gap:.6em;align-items:center}
+.uni b{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff}
+.uni small{display:block;font-size:max(18px,.7em);color:#4d6f88}
+.uni.breve{background:#e6f0f6;color:#4b6c84;box-shadow:none}.uni.breve b{background:#9db6c6}
+@media(max-aspect-ratio:1/1){.unis{grid-template-columns:1fr 1fr}.uni b{display:none}.uni small{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.a,.risca,.pula,.some,.flash{animation-delay:0s!important;animation-duration:.01s!important}.mao,.pisca{animation:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="defs"></svg>
+<div id="mapa"></div>
+<div id="licao" hidden>
+<header><button class="ic" id="sai" aria-label="Voltar para a trilha"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="barra" role="progressbar" aria-label="Progresso da fase"><i></i></div>
+<button class="ic" id="rever" aria-label="Ver esta etapa de novo"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5"/></svg></button>
+<button class="ic" id="som" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="ondas" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button></header>
+<h1 id="titulo"></h1><main id="palco"></main>
+<footer id="pe"><div id="fala" aria-live="polite"></div><div class="lados"><button class="bt" id="volta" aria-label="Voltar uma etapa">←</button><button class="bt" id="vai">Continuar</button></div></footer>
+</div>
+<script>
+{
+/*DESENHOS*/
+/* ================= motor ================= */
+const $ = s => document.querySelector(s), palco = $('#palco'), pe = $('#pe'), vai = $('#vai');
+$('#defs').innerHTML = DEFS;
+let ac = null, mudo = false;
+function nota(f, ini = 0, dur = .12, tipo = 'sine') {
+  if (mudo) return;
+  try { ac = ac || new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + ini;
+    o.type = tipo; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.14, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .05); } catch {}
+}
+const acerto = () => { nota(660); nota(880, .1, .2); }, erro = () => nota(200, 0, .2, 'triangle');
+const mistura = l => { const r = [...l]; for (let i = r.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const fora = (l, n) => { let r; do r = mistura(l); while (r.every((x, i) => !i || r[i - 1].ano < x.ano)); return n ? r.slice(0, n) : r; }; // nunca devolve já em ordem
+const escolhe = (l, n) => mistura(l).slice(0, n).sort((a, b) => a.ano - b.ano);
+const GIZ = '#f6f4ea', ANTES = '#ff9d2e', DEPOIS = '#6cc6ff';
+const CORPO = (() => { const p = [['M54,24 V100', 30], ['M22,86 Q30,110 52,116', 26], ['M80,76 V100', 25], ['M101,81 V104', 23], ['M118,90 V106', 18], ['M72,106 H98', 58]];
+  const t = (q, w, c) => q.map(([d, l]) => `<path d="${d}" stroke="${c}" stroke-width="${l + w}"/>`).join('');
+  return t(p, 10, '#103765') + t(p, 0, '#fff') + '<path d="M67.500,78 V90 M91,80 V92 M111,87 V97" stroke="#103765" stroke-width="5"/>' + t([['M54,148 H106', 23]], 10, '#103765') + t([['M54,148 H106', 23]], 0, '#fff'); })();
+const mao = (x, y, e = 1) => `<g transform="translate(${x} ${y})"><g class="mao"><g transform="rotate(-14) scale(${e}) translate(-54,-9)" fill="none" stroke-linecap="round" stroke-linejoin="round">${CORPO}</g></g></g>`;
+
+/* tamanho do desenho: deitado no computador, em pé no celular */
+const emPe = () => palco.clientHeight > palco.clientWidth;
+const tam = () => emPe() ? { W: 760, H: 1120 } : { W: 1600, H: 720 };
+const svg = g => { const { W, H } = tam(); return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`; };
+const alturaFoto = (w, op) => w * .95 * .7 + w * .05 + legenda(w, op);
+const legenda = (w, op = {}) => op.semAno ? w * .06 : op.nome ? w * .32 : w * .19;
+// foto em papel. op: { semAno, nome, anoClasse, borda, classe, attr, prega }
+function foto(it, x, y, w, op = {}) {
+  const nome = it.nome && !op.semNome, q = { ...op, nome }, h = alturaFoto(w, q), m = w * .025, iw = w - 2 * m, ih = iw * .7;
+  const fim = m + ih;
+  return `<g class="${op.classe || ''}" ${op.attr || ''}><rect class="mold" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff" stroke="${op.borda || '#c9d8e2'}" stroke-width="${op.borda ? 10 : 4}"/>
+<svg x="${x + m}" y="${y + m}" width="${iw}" height="${ih}" viewBox="0 0 800 560">${it.svg}</svg>
+${op.semAno ? '' : `<text class="${op.anoClasse || ''}" style="--d:${op.anoD || 0}s" x="${x + w / 2}" y="${y + fim + w * .145}" text-anchor="middle" font-size="${w * .155}" font-weight="900" fill="#103765">${it.ano}</text>`}
+${nome ? `<text x="${x + w / 2}" y="${y + fim + w * (op.semAno ? .1 : .272)}" text-anchor="middle" font-size="${Math.min(w * .125, w * 1.7 / it.nome.length)}" font-weight="900" fill="#103765">${it.nome}</text>` : ''}
+${op.prega ? `<g transform="translate(${x + w / 2} ${y})"><rect x="-11" y="-30" width="22" height="58" rx="6" fill="#e0a458" stroke="#a8713d" stroke-width="4"/><path d="M-11 -6H11" stroke="#8b959c" stroke-width="6"/></g>` : ''}</g>`;
+}
+// lugares das fotos: em fila no computador; em cima e embaixo da linha no celular
+function lugares(n, op = {}) {
+  const { W, H } = tam(), v = emPe(), M = v ? 6 : 30, G = v ? 10 : 30;
+  const pontos = [...Array(n)].map((_, i) => (i + .5) / n * W);
+  if (!v) { const w = Math.min(op.max || 372, (W - 2 * M - G * (n - 1)) / n); const y0 = op.linha ?? (H + alturaFoto(w, op) + 32) / 2; return { y0, w, fotos: pontos.map(x => ({ x: x - w / 2, cima: true, px: x })) }; }
+  const k = Math.ceil(n / 2), w = Math.min(op.max || 420, (W - 2 * M - G * (k - 1)) / k);
+  const y0 = op.linha ?? 560; if (op.varal) return { y0, w, fotos: pontos.map((px, i) => ({ x: (i % k + .5) / k * W - w / 2, cima: i < k, px })) }; return { y0, w, fotos: pontos.map((px, i) => { const c = i % 2 === 0, m = c ? k : Math.floor(n / 2), j = i >> 1; return { x: (j + .5) / m * W - w / 2, cima: c, px }; }) };
+}
+function fila(itens, op = {}) {
+  const { W } = tam(), L = lugares(itens.length, { ...op, nome: itens[0]?.nome && !op.semNome }), d = op.risca, giz = op.giz !== false;
+  let s = giz ? `<g fill="none" stroke="${GIZ}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" filter="url(#po)"><path class="${d == null ? '' : 'risca'}" style="--d:${d}s;--t:1.4s" pathLength="1" d="M14 ${L.y0}H${W - 24}"/><path class="${d == null ? '' : 'a'}" style="--d:${d + 1.4}s" d="M${W - 56} ${L.y0 - 30}L${W - 20} ${L.y0}L${W - 56} ${L.y0 + 30}"/></g>` : '';
+  itens.forEach((it, i) => {
+    const f = L.fotos[i], o = { ...op, ...(op.cada ? op.cada(i) : {}) }, h = it ? alturaFoto(L.w, { ...o, nome: it.nome && !o.semNome }) : L.w * .9, y = f.cima ? L.y0 - 52 - h : L.y0 + 52;
+    if (giz) s += `<g class="${d == null ? '' : 'pula'}" style="--d:${d + 1.6 + i * .3}s"><path d="M${f.px} ${L.y0}V${f.cima ? L.y0 - 54 : L.y0 + 54}" stroke="${o.cor || GIZ}" stroke-width="8"/><circle cx="${f.px}" cy="${L.y0}" r="20" fill="${o.cor || GIZ}"/></g>`;
+    s += it ? foto(it, f.x, y, L.w, o) : `<rect x="${f.x + 4}" y="${y}" width="${L.w - 8}" height="${h}" rx="14" fill="${giz ? 'none' : '#fff'}" fill-opacity=".5" stroke="${giz ? GIZ : '#7fa9c4'}" stroke-width="6" stroke-dasharray="20 16" class="${o.alvo ? 'pisca' : ''}"/>`;
+  });
+  return s;
+}
+
+/* ================= estado ================= */
+const CHAVE = 'trilha-his6-v1';
+let P = { feitas: 0, livre: false }; try { P = { ...P, ...JSON.parse(localStorage.getItem(CHAVE) || '{}') }; } catch {}
+const guarda = () => { try { localStorage.setItem(CHAVE, JSON.stringify(P)); } catch {} };
+let faseAtual = 0, passos = [], passo = 0, tempo = 0, livre = false, redesenha = null, pular = null, acertos = 0, total = 0;
+const dizer = (t, cl = '') => { $('#fala').textContent = t; pe.className = cl; };
+const libera = (t, cl = '') => { livre = true; pular = null; if (t != null) dizer(t, cl); vai.hidden = false; };
+const base = (quadro, t) => { palco.className = quadro ? 'quadro' : ''; $('#titulo').textContent = t; dizer(''); };
+const mostra = f => { redesenha = f; f(true); };
+// animação que o aluno pode pular tocando no quadro
+const anima = (s, f) => { clearTimeout(tempo); const fim = () => { clearTimeout(tempo); f(); }; pular = () => { palco.classList.add('pronto'); fim(); }; tempo = setTimeout(fim, s * 1000); };
+const tocar = f => { const vaiE = e => { const b = e.target.closest('[data-t]'); if (b) f(b.dataset.t, b); }; palco.onclick = vaiE; palco.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); vaiE(e); } }; };
+const bot = (t, rot) => `data-t="${t}" role="button" tabindex="0" aria-label="${rot}"`;
+const rot = it => it.nome ? `${it.nome}, ${it.ano}` : `Foto de ${it.ano}`;
+
+/* ================= mecânicas ================= */
+// pôr em ordem, do mais antigo ao mais recente
+function ordenar(cartas, op = {}) {
+  const certo = [...cartas].sort((a, b) => a.ano - b.ano), resto = op.fixo || fora(cartas), postas = []; let ruim = null;
+  const n = certo.length, tit = () => postas.length === 0 ? (op.t1 || 'Qual é a mais antiga?') : (op.t2 || 'E qual veio depois dela?');
+  base(!op.varal, tit());
+  const pinta = () => {
+    const { W, H } = tam(), v = emPe(), cheio = postas.length === n; let s = '';
+    if (cheio) { s = fila(certo, { ...op.ver, giz: !op.varal, prega: op.varal, varal: op.varal, linha: op.varal ? 520 : undefined }); if (op.varal) s = corda(certo.length, 520, 1) + s; }
+    else {
+      // em cima: lugares; embaixo: cartas para tocar
+      const wL = Math.min(v ? 176 : 250, (W - 40) / n - 12), yL = v ? 40 : 24, hL = alturaFoto(wL, { ...op.ver, nome: !!certo[0].nome && !op.varal });
+      s += op.varal ? `<path d="M0 ${yL - 6}Q${W / 2} ${yL + 26} ${W} ${yL - 6}" stroke="#a8713d" stroke-width="7" fill="none"/>` : `<g stroke="${GIZ}" stroke-width="11" fill="none" stroke-linecap="round" filter="url(#po)"><path d="M14 ${yL + hL + 24}H${W - 24}M${W - 50} ${yL + hL}L${W - 20} ${yL + hL + 24}L${W - 50} ${yL + hL + 48}"/></g>`;
+      for (let i = 0; i < n; i++) { const x = (i + .5) / n * W - wL / 2; s += postas[i] ? foto(postas[i], x, yL + 14, wL, { ...op.ver, prega: op.varal, classe: i === postas.length - 1 ? 'pula' : '' }) : `<rect class="${i === postas.length ? 'pisca' : ''}" x="${x}" y="${yL + 14}" width="${wL}" height="${hL - 14}" rx="12" fill="${op.varal ? '#fff' : 'none'}" stroke="${i === postas.length ? '#ffc83d' : op.varal ? '#9cc0d6' : '#7fa893'}" stroke-width="7" stroke-dasharray="18 14"/>`; }
+      const y1 = yL + hL + (op.varal ? 34 : 66), alt = H - y1 - 14, col = v ? 2 : n, lin = Math.ceil(n / col), fat = alturaFoto(1, { ...op.ver, nome: !!certo[0].nome });
+      const w = Math.min((W - 24) / col - 20, (alt / lin - 18) / fat, 470), h = w * fat;
+      resto.forEach((it, i) => { if (postas.includes(it)) return; const c = i % col, l = Math.floor(i / col), naL = l === lin - 1 ? n - l * col : col, x = W / 2 + (c - (naL - 1) / 2) * (w + 20) - w / 2, y = y1 + (alt - lin * (h + 18)) / 2 + l * (h + 18);
+        s += foto(it, x, y, w, { ...op.ver, classe: 'clica' + (ruim === it ? ' treme' : ''), borda: ruim === it ? '#ef7a45' : '', attr: bot(i, op.varal ? 'Foto da rua ' + (i + 1) : rot(it)) });
+        if (op.mao && !postas.length && it === certo[0]) s += mao(x + w * .6, y + h * .55, 1.1); });
+    }
+    palco.innerHTML = svg(s);
+  };
+  mostra(pinta); dizer(op.dica1 || 'Toque na foto.');
+  tocar(t => { if (livre) return; const it = resto[+t], alvo = certo[postas.length]; if (!it || postas.includes(it)) return;
+    if (it !== alvo) { ruim = it; pinta(); erro(); op.errou && op.errou(); return dizer(op.porque ? op.porque(it, alvo) : `${it.ano} veio depois de ${alvo.ano}. Procure o ano menor.`, 'nao'); }
+    ruim = null; postas.push(it); nota(420 + postas.length * 80);
+    if (postas.length === n - 1) postas.push(certo[n - 1]);
+    if (postas.length === n) { $('#titulo').textContent = op.fim || 'Tudo em ordem!'; pinta(); acerto(); libera(op.ok || 'Do mais antigo ao mais recente.', 'ok'); }
+    else { $('#titulo').textContent = tit(); pinta(); dizer(''); } });
+}
+const corda = (n, y0, op) => { const { W } = tam(), v = emPe(), L = lugares(n, { linha: y0 }), a = alturaFoto(L.w, { semAno: true }); const y = y0 - 52 - a - 6, c = yy => `<path class="${op === 1 ? '' : 'some'}" style="--d:.8s" d="M0 ${yy}Q${W / 2} ${yy + 14} ${W} ${yy}" stroke="#a8713d" stroke-width="8" fill="none"/>`; return v && op !== 1 ? c(y0) : c(y) + (v ? c(y0 + 46) : ''); };
+
+// duas ou mais fotos: qual veio antes / depois
+function qual(cartas, pede, op = {}) {
+  const ord = [...cartas].sort((a, b) => a.ano - b.ano), certa = pede === 'antes' ? ord[0] : ord.at(-1), lista = op.fixo || mistura(cartas); let marca = {};
+  base(true, op.titulo || (pede === 'antes' ? 'O que veio antes?' : 'O que veio depois?'));
+  const pinta = () => { const { W, H } = tam(), v = emPe(), n = lista.length, fat = alturaFoto(1, { nome: !!lista[0].nome && !op.ver?.semNome, ...op.ver });
+    const w = v ? Math.min(W - 60, (H / n - 40) / fat) : Math.min(W / n - 60, (H - 50) / fat), h = w * fat;
+    palco.innerHTML = svg(lista.map((it, i) => { const x = v ? (W - w) / 2 : (i + .5) * W / n - w / 2, y = v ? (i + .5) * H / n - h / 2 : (H - h) / 2, m = marca[i];
+      return foto(it, x, y, w, { ...op.ver, classe: livre ? '' : 'clica' + (m === 'x' ? ' treme' : ''), borda: m ? (m === 'v' ? '#35d07a' : '#ef7a45') : '', attr: bot(i, rot(it)) }) + (op.mao && it === certa && !livre ? mao(x + w * .62, y + h * .5, 1.2) : ''); }).join('')); };
+  mostra(pinta); dizer(op.ajuda || '');
+  tocar(t => { if (livre) return; const i = +t; if (lista[i] === certa) { marca = { [i]: 'v' }; livre = true; pinta(); acerto(); libera(op.ok ? op.ok(ord) : `${ord[0].ano} veio antes de ${ord.at(-1).ano}.`, 'ok'); } else { marca = { [i]: 'x' }; pinta(); erro(); op.errou && op.errou(); dizer(op.porque || `Compare: ${ord[0].ano} é menor que ${ord.at(-1).ano}.`, 'nao'); } });
+}
+
+// a linha está pronta; falta encaixar uma foto
+function encaixar(todas, nova, op = {}) {
+  const ord = [...todas].sort((a, b) => a.ano - b.ano), linha = ord.filter(x => x !== nova), alvo = ord.indexOf(nova), n = linha.length; let ruim = -1;
+  base(true, op.titulo || `Onde entra ${nova.ano}?`);
+  const pinta = () => { const { W, H } = tam(), v = emPe(); if (livre) return palco.innerHTML = svg(fila(ord, { cada: i => i === alvo ? { borda: '#35d07a', classe: 'pula', cor: '#35d07a' } : {}, linha: undefined }));
+    const y0 = v ? 690 : 640, nome = !!nova.nome, wn = v ? 250 : nome ? 262 : 290, hn = alturaFoto(wn, { nome }), L = lugares(n, { linha: y0, max: v ? 330 : nome ? 270 : 300 });
+    let s = fila(linha, { linha: y0, max: v ? 330 : nome ? 270 : 300 }) + `<g class="pula">${foto(nova, W / 2 - wn / 2, v ? 8 : 10, wn, { borda: '#ffc83d' })}</g>`;
+    for (let i = 0; i <= n; i++) { const x = Math.max(56, Math.min(W - (v ? 70 : 90), i / n * W)); s += `<g class="clica${ruim === i ? ' treme' : ''}" ${bot(i, i === 0 ? `Antes de ${linha[0].ano}` : i === n ? `Depois de ${linha[n - 1].ano}` : `Entre ${linha[i - 1].ano} e ${linha[i].ano}`)}><circle cx="${x}" cy="${y0}" r="${v ? 50 : 42}" fill="${ruim === i ? '#ef7a45' : '#ffc83d'}" class="${ruim === i ? '' : 'pisca'}"/><path d="M${x - 19} ${y0}h38M${x} ${y0 - 19}v38" stroke="#103765" stroke-width="9" stroke-linecap="round"/></g>`; }
+    palco.innerHTML = svg(s); };
+  mostra(pinta); dizer(op.ajuda ?? 'Toque no + do lugar certo.');
+  tocar(t => { if (livre) return; const i = +t; if (i === alvo) { livre = true; pinta(); acerto(); const a = ord[alvo - 1], b = ord[alvo + 1]; libera(a && b ? `${nova.ano} fica entre ${a.ano} e ${b.ano}.` : a ? `${nova.ano} veio depois de ${a.ano}.` : `${nova.ano} veio antes de ${b.ano}.`, 'ok'); }
+    else { ruim = i; pinta(); erro(); op.errou && op.errou(); const viz = i < alvo ? linha[i] : linha[i - 1]; dizer(`${nova.ano} veio ${i < alvo ? 'depois' : 'antes'} de ${viz.ano}.`, 'nao'); } });
+}
+
+// uma foto está no lugar errado
+function intruso(itens, op = {}) {
+  const ord = [...itens].sort((a, b) => a.ano - b.ano), fim = Math.random() < .5, lista = fim ? [...ord.slice(1), ord[0]] : [ord.at(-1), ...ord.slice(0, -1)], certo = fim ? lista.length - 1 : 0; let ruim = -1;
+  base(true, 'Qual está no lugar errado?');
+  const pinta = () => { const v = emPe(); palco.innerHTML = svg(livre ? fila(ord, { cada: i => ord[i] === lista[certo] ? { borda: '#35d07a', cor: '#35d07a', classe: 'pula' } : {} }) : fila(lista, { cada: i => ({ classe: 'clica' + (ruim === i ? ' treme' : ''), borda: ruim === i ? '#ef7a45' : '', attr: bot(i, rot(lista[i])) }) })); };
+  mostra(pinta); dizer('Toque na foto errada.');
+  tocar(t => { if (livre) return; const i = +t; if (i === certo) { livre = true; pinta(); acerto(); libera(`${lista[certo].ano} é ${fim ? 'o mais antigo: vai no começo' : 'o mais recente: vai no fim'}.`, 'ok'); } else { ruim = i; pinta(); erro(); op.errou && op.errou(); dizer('Leia os anos em ordem. Onde ela quebra?', 'nao'); } });
+}
+
+/* ================= fase 1: Conheça ================= */
+const R = RUA, SEM = { semAno: true };
+const MIST = [R[2], R[0], R[3], R[1]];
+const TREE = (it, alvo) => R.indexOf(it) > R.indexOf(alvo) ? 'Olhe a árvore: aqui ela já está maior.' : 'Olhe a árvore.';
+const CONHECA = [
+  () => { let e = 0, on = true; base(false, 'Faça o tempo passar nesta rua.');
+    const pinta = novo => { const { W, H } = tam(), v = emPe(), w = v ? 748 : 960, h = w * .7, x = v ? 6 : 10, y = v ? 150 : (H - h) / 2;
+      const mini = [0, 1, 2, 3].map(i => { const mw = v ? 176 : 268, mx = v ? 8 + i * 189 : 996 + (i % 2) * 292, my = v ? 760 : 130 + Math.floor(i / 2) * 250; return i <= e ? foto(R[i], mx, my, mw, { ...SEM, classe: novo && i === e ? 'pula' : '' }) : `<rect x="${mx}" y="${my}" width="${mw}" height="${mw * .78}" rx="12" fill="#fff" stroke="#9cc0d6" stroke-width="6" stroke-dasharray="18 14"/>`; }).join('');
+      palco.innerHTML = svg(`<g class="${e < 3 ? 'clica' : ''}" ${bot('rua', 'Rua')}><clipPath id="cr"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22"/></clipPath><g clip-path="url(#cr)"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 800 560">${R[e].svg}</svg>${novo ? `<rect class="flash" x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/>` : ''}</g></g>${mini}${e < 3 ? mao(x + w * .5, y + h * .3, 1.5) : ''}`); };
+    mostra(() => pinta(false)); pinta(true); dizer('Toque na rua. Ela é inventada, para treinar.');
+    tocar(() => { if (e > 2 || !on) return; on = false; setTimeout(() => on = true, 350); e++; nota(300, 0, .06, 'square'); nota(500 + e * 80, .08); pinta(true); redesenha = () => pinta(false); if (e === 3) libera('A árvore cresceu e a rua mudou.', 'ok'); else dizer('Toque de novo.'); }); },
+  () => ordenar(R, { varal: true, ver: SEM, fixo: MIST, t1: 'As fotos caíram. Qual é a mais antiga?', dica1: 'Dica: olhe a árvore.', porque: TREE, fim: 'Fotos em ordem no varal.', ok: 'Da mais antiga para a mais recente.' }),
+  () => { base(true, 'No quadro, o varal vira uma linha.'); mostra(p => palco.innerHTML = svg(corda(4, 520, 0) + fila(R, { ...SEM, risca: 1.4 }))); anima(4.4, () => libera()); },
+  () => { let k = -1; base(true, 'O que veio antes e o que veio depois?');
+    const pinta = novo => { const { W } = tam(), v = emPe(), L = lugares(4, { linha: 520 }), y = v ? 1040 : 650, p = k < 0 ? 0 : L.fotos[k].px, a = novo === true && k >= 0, c = i => i < k ? ANTES : DEPOIS;
+      let s = fila(R, { ...SEM, linha: 520, cada: i => ({ classe: 'clica', attr: bot(i, `Foto ${i + 1} da rua`), ...(k < 0 ? {} : i === k ? { borda: '#fff' } : { borda: c(i), cor: c(i) }) }) });
+      if (k < 0) s += mao(L.fotos[1].x + L.w * .6, 520 + (v ? 200 : -150), 1.2);
+      const lado = (cor, d, t, x, anc, at) => `<path class="${a ? 'risca' : ''}" style="--d:${at}s;--t:.7s" pathLength="1" stroke="${cor}" stroke-width="15" stroke-linecap="round" fill="none" d="${d}"/><text class="${a ? 'a' : ''}" style="--d:${at + .5}s" x="${x}" y="${y}" text-anchor="${anc}" font-size="84" font-weight="900" fill="${cor}">${t}</text>`;
+      if (k > 0) s += lado(ANTES, `M${p - 34} 520H24`, 'antes', v ? 24 : Math.max(150, p / 2), v ? 'start' : 'middle', .1);
+      if (k >= 0 && k < 3) s += lado(DEPOIS, `M${p + 34} 520H${W - 30}`, 'depois', v ? W - 24 : Math.min(W - 160, (p + W) / 2), v ? 'end' : 'middle', k > 0 ? 1 : .1);
+      palco.innerHTML = svg(s); };
+    mostra(() => pinta()); dizer('Toque em uma foto do meio.');
+    tocar(t => { k = +t; nota(480 + k * 60); pinta(true); libera(k === 0 ? 'Nada antes dela: é a mais antiga.' : k === 3 ? 'Nada depois dela: é a mais recente.' : 'Esquerda: antes. Direita: depois.'); }); },
+  () => { base(true, 'Cada foto ganha o seu ano.'); mostra(() => palco.innerHTML = svg(fila(R, { cada: i => ({ anoClasse: 'pula', anoD: .5 + i * .8 }) }))); anima(3.6, () => libera('1920 veio antes de 1950.')); },
+  () => { base(true, 'Isto é uma linha do tempo.');
+    mostra(() => { const { W } = tam(), v = emPe(), y = v ? 1060 : 655; palco.innerHTML = svg(fila(R, { linha: 540 }) + `<text class="a" style="--d:.5s" x="24" y="${y}" font-size="${v ? 58 : 66}" font-weight="900" fill="${ANTES}">mais antigo</text><text class="a" style="--d:1.5s" x="${W - 24}" y="${y}" text-anchor="end" font-size="${v ? 58 : 66}" font-weight="900" fill="${DEPOIS}">mais recente</text>`); });
+    anima(2.2, () => libera()); },
+  () => encaixar([...R, RUA70], RUA70, { titulo: 'Onde entra a foto de 1970?' }),
+  () => qual([R[1], R[2]], 'antes', { titulo: 'Qual foto veio antes?', fixo: [R[2], R[1]] }),
+  () => intruso([R[0], R[1], R[3]]),
+  () => { base(true, 'Você já sabe ler uma linha do tempo!'); mostra(() => palco.innerHTML = svg(fila([R[0], R[1], RUA70, R[2], R[3]]))); acerto(); libera('Fase completa!', 'ok'); },
+];
+
+/* ================= fases 2 a 5: treino. A ajuda some aos poucos ================= */
+const G = {
+  ord: (b, n, op) => { const c = escolhe(b, n); return x => ordenar(c, { ...op, ...x }); },
+  qual: (b, p, op) => { const c = escolhe(b, 2); return x => qual(c, p, { ...op, ...x }); },
+  enc: (b, n, op) => { const c = escolhe(b, n), k = c[Math.random() * n | 0]; return x => encaixar(c, k, { ...op, ...x }); },
+  int: (b, n) => { const c = escolhe(b, n); return x => intruso(c, x); },
+};
+const RUAS = [...R, RUA70], AJ = { ajuda: 'O ano menor veio antes.' }, T = { t1: 'O que veio primeiro?', t2: 'E depois?', dica1: '' };
+const FASES = [
+  { nome: 'Conheça', passos: () => CONHECA.map(f => () => f()) },
+  { nome: 'Faça igual', treino: () => [G.qual(RUAS, 'antes', { ...AJ, mao: true, titulo: 'Qual foto veio antes?' }), G.qual(RUAS, 'depois', { ajuda: 'O ano maior veio depois.', titulo: 'Qual foto veio depois?' }), G.ord(RUAS, 3, { mao: true, dica1: 'Comece pelo ano menor.' }), G.enc(RUAS, 4), G.ord(RUAS, 4, { dica1: 'Comece pelo ano menor.' })] },
+  { nome: 'Varie', treino: () => [G.qual(BIA, 'antes', { titulo: 'Na vida da Bia, o que veio antes?' }), G.ord(BIA, 3, { ...T, dica1: 'Esta é a vida da Bia.' }), G.enc(BIA, 4), G.qual(BIA, 'depois', { titulo: 'Na vida da Bia, o que veio depois?' }), G.int(BIA, 4), G.ord(BIA, 4, T)] },
+  { nome: 'Sem ajuda', treino: () => [G.qual(BRASIL, 'antes', { titulo: 'No Brasil, o que veio antes?' }), G.enc(BRASIL, 4, { ajuda: '' }), G.ord(BRASIL, 3, T), G.qual(BRASIL, 'depois', { titulo: 'No Brasil, o que veio depois?' }), G.int(BRASIL, 4), G.ord(BRASIL, 4, T)] },
+  { nome: 'Desafio', treino: () => [G.int(BRASIL, 5), G.enc(BRASIL, 5, { ajuda: '' }), G.int(RUAS, 5), G.enc(BIA, 5, { ajuda: '' }), G.ord(BRASIL, 5, { ...T, fim: 'Você montou a linha do Brasil!' })] },
+];
+function abre(k) {
+  faseAtual = k; $('#mapa').hidden = true; $('#licao').hidden = false; acertos = 0;
+  const f = FASES[k];
+  if (f.passos) passos = f.passos();
+  else { // questão errada volta no fim da fila, uma vez
+    passos = []; const q = f.treino(); total = q.length;
+    const faz = (g, rev) => () => { let errou = false; g({ errou: () => { if (!errou && !rev) passos.splice(-1, 0, faz(g, true)); errou = true; } }); };
+    passos = q.map(g => faz(g, false));
+    passos.push(() => { base(true, 'Fase completa!'); const b = k === 1 ? RUAS : k === 2 ? BIA : BRASIL; mostra(() => palco.innerHTML = svg(fila([...b].sort((x, y) => x.ano - y.ano)))); acerto(); libera(k === 3 ? 'Povos indígenas já viviam aqui antes de 1500.' : k === 4 ? 'Você terminou a unidade 1!' : 'Muito bem!', 'ok'); });
+  }
+  ir(0);
+}
+function ir(n) {
+  clearTimeout(tempo); passo = Math.max(0, Math.min(passos.length - 1, n)); livre = false; pular = null; palco.onclick = palco.onkeydown = null; redesenha = null;
+  vai.hidden = true; vai.textContent = passo === passos.length - 1 ? 'Voltar' : 'Continuar'; palco.classList.remove('pronto');
+  $('#volta').hidden = !passo || faseAtual > 0; $('#rever').hidden = faseAtual > 0;
+  $('#barra i').style.width = passo / (passos.length - 1) * 100 + '%';
+  passos[passo]();
+}
+const avanca = () => { if (!livre) return; if (passo === passos.length - 1) { P.feitas = Math.max(P.feitas, faseAtual + 1); guarda(); mapa(); } else ir(passo + 1); };
+palco.addEventListener('click', () => { if (pular && !livre) pular(); });
+vai.onclick = avanca; $('#volta').onclick = () => ir(passo - 1); $('#rever').onclick = () => ir(passo); $('#sai').onclick = () => mapa();
+$('#som').onclick = () => { mudo = !mudo; $('#ondas').style.opacity = mudo ? 0 : 1; };
+addEventListener('keydown', e => { if ($('#licao').hidden) return; if (e.key === 'ArrowRight') avanca(); if (e.key === 'ArrowLeft' && passo && !faseAtual) ir(passo - 1); if (e.key === 'Escape') mapa(); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => $('#licao').hidden ? mapa() : redesenha && redesenha(false), 150); });
+
+/* ================= mapa da trilha ================= */
+const UNIDADES = [['Linha do tempo', ''], ['Década e século', 'Em breve'], ['Mudou ou continuou?', 'Em breve'], ['Dividir a História', 'Em breve']];
+const ICONE = { ok: '<path d="M-26 2L-8 20L28 -18" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>', vai: '<path d="M-15 -26L28 0L-15 26Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>', nao: '<rect x="-22" y="-6" width="44" height="34" rx="7" fill="#fff"/><path d="M-13 -6V-16a13 13 0 0 1 26 0V-6" fill="none" stroke="#fff" stroke-width="8"/>' };
+function mapa() {
+  clearTimeout(tempo); $('#licao').hidden = true; const m = $('#mapa'); m.hidden = false;
+  const abre1 = Math.min(P.feitas, 4);
+  m.innerHTML = `<h1><span><small>História · 6º ano</small>O tempo na História</span><button class="ic" id="prof" aria-label="${P.livre ? 'Fases liberadas' : 'Professor: liberar todas as fases'}" aria-pressed="${P.livre}" style="width:auto;padding:0 16px;font-size:18px;font-weight:900;${P.livre ? 'background:#d9f7e3' : ''}">${P.livre ? 'Tudo liberado' : 'Sou professor'}</button></h1><div class="vista"></div><div class="unis">${UNIDADES.map(([n, s], i) => `<div class="uni ${s ? 'breve' : ''}"><b>${i + 1}</b><span>${n}<small>${s || `${P.feitas} de 5 fases`}</small></span></div>`).join('')}</div>`;
+  const cx = m.querySelector('.vista'), v = cx.clientHeight > cx.clientWidth, W = v ? 760 : 1600, H = Math.max(v ? 1080 : 480, W * cx.clientHeight / cx.clientWidth);
+  const pts = FASES.map((_, i) => v ? [[190, 570, 190, 570, 380][i], H * (.115 + i * .185)] : [160 + i * 320, H * (i % 2 ? .66 : .36)]);
+  const cam = 'M' + pts.map((p, i) => i ? (v ? `C${pts[i - 1][0]} ${(pts[i - 1][1] + p[1]) / 2} ${p[0]} ${(pts[i - 1][1] + p[1]) / 2} ${p[0]} ${p[1]}` : `C${(pts[i - 1][0] + p[0]) / 2} ${pts[i - 1][1]} ${(pts[i - 1][0] + p[0]) / 2} ${p[1]} ${p[0]} ${p[1]}`) : p.join(' ')).join('');
+  cx.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="url(#ceu)"/><path d="M0 ${H * .5}L${W * .16} ${H * .28}L${W * .3} ${H * .46}L${W * .5} ${H * .2}L${W * .72} ${H * .46}L${W * .86} ${H * .3}L${W} ${H * .46}V${H}H0Z" fill="#9cc6b4"/><path d="M0 ${H * .62}Q${W * .3} ${H * .46} ${W * .6} ${H * .58}T${W} ${H * .54}V${H}H0Z" fill="#a9cf8f"/><path d="${cam}" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round"/><path d="${cam}" fill="none" stroke="#e3b878" stroke-width="28" stroke-linecap="round"/>
+${pts.map(([x, y], i) => { const feita = i < P.feitas, da = P.livre || i <= P.feitas, cor = feita ? '#35b56a' : da ? '#0097a7' : '#8fa6b5', r = i === abre1 && !feita ? 82 : 72; return `<g class="no ${da ? '' : 'fechado'}" ${da ? bot(i, `Fase ${i + 1}: ${FASES[i].nome}`) : ''} transform="translate(${x} ${y})">${i === abre1 && !feita ? `<circle class="pisca" r="${r + 18}" fill="none" stroke="#ffc83d" stroke-width="13"/>` : ''}<circle r="${r}" cy="9" fill="#00000033"/><circle r="${r}" fill="${cor}" stroke="#fff" stroke-width="10"/><g transform="scale(1.35)">${ICONE[feita ? 'ok' : da ? 'vai' : 'nao']}</g><g transform="translate(0 ${r + 50})"><rect x="-128" y="-30" width="256" height="62" rx="31" fill="#fff"/><text y="17" text-anchor="middle" font-size="42" font-weight="900" fill="#103765">${FASES[i].nome}</text></g></g>`; }).join('')}</svg>`;
+  cx.onclick = cx.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest('[data-t]'); if (b) { nota(520); abre(+b.dataset.t); } };
+  m.querySelector('#prof').onclick = () => { P.livre = !P.livre; guarda(); mapa(); };
+}
+window.__licao = { ir, abre, mapa, estado: () => ({ fase: faseAtual, passo, livre, total: passos.length, feitas: P.feitas, titulo: $('#titulo').textContent }) };
+mapa(); document.fonts && document.fonts.ready.then(() => $('#licao').hidden && mapa());
+}
+</script></body></html>
