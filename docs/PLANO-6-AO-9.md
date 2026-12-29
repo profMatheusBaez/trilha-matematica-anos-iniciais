@@ -21,7 +21,7 @@ Esses arquivos **não** estão no repositório, porque têm direitos autorais. P
 1. **Cada módulo tem 4 unidades.**
    - Cada unidade tem 5 fases: **Conheça → Faça igual → Varie → Sem ajuda → Desafio**. Isso dá **20 fases por módulo**.
    - O motor já monta as 5 fases sozinho. Você só escreve `U({...})` com `intro` (o Conheça) e `gen(nível)` para os níveis 1 a 4.
-   - Nível 1 = Faça igual (com `ajuda`), 2 = Varie, 3 = Sem ajuda, 4 = Desafio (corrida de kart).
+   - Nível 1 = Faça igual (com `ajuda`), 2 = Varie, 3 = Sem ajuda, 4 = Desafio (sem corrida de kart do 6º ao 9º ano, correção de 29/12/2026).
 2. **90% dos alunos jogam sem som.**
    - `p`, o texto da tela, tem que ter TODA a informação de `s`, a fala.
    - Rode `node testes/audio.mjs` e corrija o que ele listar.

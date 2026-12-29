@@ -97,41 +97,36 @@ Como ler cada unidade:
 
 ## Módulo 3 · Frações · cor `#ef6c00`
 
-### `fre6` · Ideia de fração, tipos e número misto · EF06MA07
-- **Livro** CF6 p.68–73: completar a fração da figura (p68 #1–3), pintar a fração (p69 #4), ler frações (p70 #5), própria/imprópria/aparente (p70–71 #6–7), problemas simples (p71 #8), misto ↔ imprópria (p72–73 #10–11).
-- **Modelo**: `fra4` (ano4.js:122), `fra5`.
-- **Conheça**: 1) p "Pizza em 8 pedaços, comi 3" html `D.pizza(3,8)` s "Comi três oitavos: 3 é o numerador (quantas partes peguei), 8 o denominador (em quantas partes dividi)." 2) p "Própria: menor que 1 inteiro. Imprópria: maior ou igual a 1." 3) p "7/4 = 1 inteiro e 3/4" html duas pizzas.
-- **N1** conta. Figura `D.pizza(n,d)` ou `D.barraFr(n,d)`; p "Quantas partes estão pintadas? Escreva a fração" eq `${D.fr('{?}',d)}`.
-- **N2** opc `txt`. "Como se lê 5/12?" opções "cinco doze avos", "doze quintos", "cinco doze" (p70 #5).
-- **N3** opc Própria/Imprópria/Aparente (p71 #7).
-- **N4** conta. Misto → imprópria: `2 ³⁄₄ = {?}/4` (ans 11), ou o contrário pedindo o inteiro.
+> **Refeito em 29/12/2026.** O Matheus reprovou a primeira versão do `fre6`: três conceitos em três telas de texto, desenho pequeno e legenda comprida. Agora é uma ideia por unidade, começando pela revisão dos anos anteriores.
+> Copie o ritmo de [`docs/modelos/licao-fracao.html`](../modelos/licao-fracao.html) (aguardando a avaliação dele).
+> **As habilidades vêm da BNCC. A ordem e a divisão em unidades são sugestão da IA, para o Matheus aprovar.**
 
-### `fcm6` · Equivalentes, simplificação e comparação · EF06MA07
-- **Livro** CF6 p.73–76: completar equivalentes (p73 #12, p74 #13), simplificar (p74–75 #14–15), > ou < (p75 #16), regra "mesmo numerador/mesmo denominador" (p76 #17).
-- **Modelo**: `fra5` N1 e N3.
-- **Conheça**: 1) p "1/2 da barra = 2/4 da barra" html `D.barraFr(1,2)` + `D.barraFr(2,4)`. 2) p "Simplificar: dividir em cima e embaixo pelo mesmo número" html `<div class="eqbig">12/18 ÷6 → 2/3</div>`.
-- **N1** conta. `3/4 = {?}/12` com barras no `pic`.
-- **N2** conta. Simplificar uma vez: `8/12 = {?}/3` (ans 2).
-- **N3** conta. Forma irredutível: pede numerador com o denominador final dado (`18/24 = {?}/4`).
-- **N4** opc com 2 frações de denominadores diferentes; "Qual é a maior?" (botões com `D.fr`); dica "Deixe com o mesmo denominador".
+São dois módulos de 4 unidades: primeiro a revisão, depois o conteúdo do 6º ano.
 
-### `fso6` · Somar e subtrair frações · EF06MA10
-- **Livro** CF6 p.76–77: mesmo denominador (p76 #18), denominadores diferentes com mmc (p77 #19); expressões e associar o valor (p79 #23).
-- **Modelo**: `fsm5` (extra5.js:62).
-- **Conheça**: 1) p "2/8 de pizza + 3/8 = 5/8" html pizzas. 2) p "1/2 + 1/3: troque por sextos" html `<div class="eqbig">3/6 + 2/6 = 5/6</div>` s "Use o MMC dos denominadores: seis."
-- **N1** conta. Mesmo denominador, soma ≤ 1: `2/7 + 3/7 = {?}/7`.
-- **N2** conta. Subtração de mesmo denominador.
-- **N3** conta. Denominadores em que um é múltiplo do outro (2 e 4, 3 e 6, 5 e 10): `1/2 + 1/4 = {?}/4`.
-- **N4** conta. Denominadores primos entre si (2 e 3, 3 e 4, 2 e 5): `1/3 + 1/4 = {?}/12`.
+### Módulo 3A · Relembrar frações (revisão)
 
-### `fqt6` · Fração de quantidade, × e ÷ de frações · EF06MA09
-- **Livro** CF6 p.78–86: multiplicar (p78 #20), dividir (p78–79 #21–22), potência de fração (p80 #24), problemas "3/4 de 160", "turma de 40, vieram 7/8" (p82–86 #26–43).
-- **Modelo**: `frq4` (extra4.js:77), `fra5` N2.
-- **Conheça**: 1) p "Turma de 40 alunos; 3/4 vieram" s "Quarenta dividido por quatro é dez; dez vezes três, trinta." html `D.grupos(4,10)` com 3 grupos pintados. 2) p "Multiplicar frações: em cima × em cima, embaixo × embaixo".
-- **N1** conta. `3/4 de 20 = {?}` (total múltiplo do denominador); ajuda "20 ÷ 4 = 5".
-- **N2** conta. Multiplicação `2/3 × 4/5 = {?}/15`.
-- **N3** conta. Divisão por inversão: `1/2 ÷ 1/4 = {?}`.
-- **N4** conta. Problema de 2 frações (p85 #38): "60 balas; 1/3 no 1º dia e 1/4 no 2º. Quantas comidas?".
+| Unidade | Ideia única | Habilidade | O aluno vê ou faz |
+|---|---|---|---|
+| `fre6` | Fração é um pedaço de algo dividido em partes iguais. Em cima, as pintadas; embaixo, o total | EF02MA08, EF03MA09, EF05MA03 | Corta a pizza, pega pedaços, vê virar desenho de giz e fração. **Pronta no modelo** |
+| `frl6` | Ler e escrever uma fração | EF04MA09, EF05MA03 | O desenho muda e o nome acompanha: meio, terço, quarto, décimo |
+| `frr6` | A fração tem um lugar na reta | EF04MA09, EF05MA03 | A barra se deita sobre a reta de 0 a 1 e o pedaço marca o ponto |
+| `frm6` | Pode passar de 1 inteiro | EF05MA03 | Completa uma pizza com quartos e continua na segunda: 5/4 |
+
+### Módulo 3B · Frações do 6º ano
+
+| Unidade | Ideia única | Habilidade | O aluno vê ou faz |
+|---|---|---|---|
+| `fcm6` | Frações diferentes, mesma quantidade | EF05MA04 (revisa), EF06MA07 | Corta de novo a mesma barra: 1/2 vira 2/4 sem mudar o tamanho |
+| `fcp6` | Qual é a maior? | EF05MA05 (revisa), EF06MA07 | Duas barras do mesmo tamanho, uma sobre a outra |
+| `fqt6` | Fração de uma quantidade | EF06MA09 | Reparte 20 figurinhas em 4 grupos e pega 3 |
+| `fso6` | Somar e subtrair | EF06MA10 | Junta pedaços iguais; depois recorta para ficarem iguais |
+
+- `fso6` com denominadores diferentes depende de múltiplos (Módulo 2). Revise na própria unidade.
+- **Fora do 6º ano:** multiplicar e dividir frações é EF07MA11, do 7º ano. A versão antiga pedia isso em `fqt6`.
+- "Própria", "imprópria" e "aparente" não aparecem como nomes de fração no texto da BNCC. Trabalhe a ideia (menor ou maior que 1); os nomes só se o Matheus pedir.
+- Exercícios do livro CF6 p.68–86 servem de fonte de situações, depois de separar o que é do 7º ano.
+- Fração e decimal (EF06MA08) continuam no Módulo 4.
+- **Pendente:** com um módulo a mais, o ano passa de 9 para 10 módulos. O Matheus decide se mantém ou se junta outro.
 
 ---
 

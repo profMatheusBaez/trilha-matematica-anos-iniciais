@@ -2,6 +2,17 @@
 
 Leia este arquivo inteiro antes de mexer em qualquer coisa. Responda ao professor sempre em **português do Brasil**, curto e conversacional.
 
+## 0. Correções do Matheus que vencem o resto (29/12/2026)
+Valem para o 6º ao 9º ano e para qualquer lição nova. Se um plano em `docs/` disser o contrário, siga esta lista e avise.
+1. **Uma ideia por lição**, em etapas bem elementares: uma por tela, devagar, como no quadro.
+2. **Suponha que o aluno não lembra o básico.** Levante as habilidades da BNCC desde o primeiro ano do assunto até o ano da turma e comece pela revisão.
+3. **Explique desenhando**, com uma cor para cada papel. Exemplo: `docs/modelos/licao-fracao.html`.
+4. **A fala não vira legenda.** Do 6º ano em diante, `p` tem uma frase curta e `s` pode dizer mais. O motor ainda mostra o `s` como `.legenda` em `showStep()` (`index.html`): corrigir isso antes de publicar o 6º ano.
+5. **O desenho que ensina é a maior coisa da tela.** Nada de miniatura.
+6. **Sem a corrida de kart do 6º ao 9º ano.** Ele achou o carrinho genérico e mal desenhado.
+7. Animação ou interação: escolha por etapa. Interação só quando mexer ajuda a aprender.
+8. Código e texto de habilidade saem do documento oficial, nunca da memória.
+
 ## 1. O que é
 "Duolingo de matemática dos anos iniciais" do professor **Matheus** (GitHub `profMatheusBaez`).
 - Alunos do 1º ao 5º ano (6 a 11 anos). O 1º ano **não lê**: toda tela tem narração por voz.
@@ -11,7 +22,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Responda ao professo
 
 ## 2. Método (obrigatório) — veja `skills/trilha-gamificada-escolar/SKILL.md`
 - Trilha estilo Duolingo. **Cada módulo = 4 unidades × 5 fases = 20 fases** (pedido do Matheus em 20/12/2026).
-- As 5 fases de toda unidade: **Conheça → Faça igual → Varie → Sem ajuda → Desafio** (a ajuda some aos poucos; o Desafio tem a corrida de kart).
+- As 5 fases de toda unidade: **Conheça → Faça igual → Varie → Sem ajuda → Desafio** (a ajuda some aos poucos; o Desafio tem a corrida de kart só até o 5º ano).
 - **Vidas**: 5 corações por fase; errar perde um; acabou, a fase recomeça. Não perde vida no "Conheça". O professor pode desligar na tela inicial. (Isso substitui a regra antiga "sem vidas" da skill.)
 - Com sons e voz; sem timer; sem modal com blur; nunca mostrar "aperte 1 2 3" nas opções.
 - Nenhuma fase exige arrastar: tocar e depois tocar no destino.

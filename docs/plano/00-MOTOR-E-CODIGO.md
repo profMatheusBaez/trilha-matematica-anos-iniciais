@@ -81,7 +81,7 @@ O motor monta sozinho as 5 fases:
 | Faça igual | `gen(1)` | 1 | `ajuda` aparece na tela. Mão fantasma se a questão tiver `mao`. |
 | Varie | `gen(2)` | 2 | `ajuda` só aparece quando a questão errada volta. |
 | Sem ajuda | `gen(3)` | 3 | Idem. |
-| Desafio | `gen(4)` | 4 | Corrida de kart (o kart anda a cada acerto). |
+| Desafio | `gen(4)` | 4 | Corrida de kart até o 5º ano. Do 6º ao 9º ano, sem kart (correção do Matheus, 29/12/2026). |
 
 Erro: perde 1 coração (são 5) e a questão volta no fim da fila com `ajuda`.
 
